@@ -179,15 +179,14 @@ const SITUATIONEN = [
 export function OrtPasstLanding({ slug, ort, src }: { slug: string; ort: string; src: string }) {
   const lage = ORTE_LAGE[slug]
   const de = (n: number) => n.toLocaleString('de-DE')
-  // OFFEN, VOR DEM MERGE KLÄREN (09.11.2026): Seit die Karte „Mobilität“ weggefallen ist, zeigt VoraussetzungenListe drei
-  // Karten, die Einleitung nennt aber „vier Dinge“. Vorschlag „vier Dinge“ → „drei Dinge“ (auch OrtWannSinnvoll.tsx:78),
-  // Wortlaut braucht Martins Freigabe. Ohne Freigabe nicht mit der Streichung von „Mobilität“ ausliefern.
+  // Seit die Karte „Mobilität“ weggefallen ist, zeigt VoraussetzungenListe drei Karten. „Keine Intensivpflege“ ist nichts, was
+  // das Zuhause braucht, daher „drei Voraussetzungen“ (OpenAI-Prüfung, Martin 09.11.2026: „Passt, mach so“).
   return (
     <Sektion
       id="passt-zu-ihnen"
       augenbraue="Passt das?"
       titel="Passt 24-Stunden-Pflege zu Ihrer Situation?"
-      einleitung="Vier Situationen, in denen Familien sich für Betreuung zu Hause entscheiden — und vier Dinge, die das Zuhause dafür braucht."
+      einleitung="Vier Situationen, in denen Familien sich für Betreuung zu Hause entscheiden — und drei Voraussetzungen, die dafür erfüllt sein müssen."
       ton="weiss"
     >
       <h3 className={SEKTION_H3}>Wann Betreuung zu Hause sinnvoll ist</h3>

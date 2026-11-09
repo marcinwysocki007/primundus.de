@@ -75,8 +75,8 @@ export function OrtPasstZuIhnen({ slug, ort }: { slug: string; ort: string }) {
   return (
     <Abschnitt id="passt-zu-ihnen" titel="Passt 24-Stunden-Pflege zu Ihrer Situation?">
       <Text>
-        Vier Situationen, in denen Familien sich für Betreuung zu Hause entscheiden — und vier Dinge, die das Zuhause
-        dafür braucht.
+        Vier Situationen, in denen Familien sich für Betreuung zu Hause entscheiden — und drei Voraussetzungen, die dafür
+        erfüllt sein müssen.
       </Text>
       <h3 className={H3}>Wann Betreuung zu Hause sinnvoll ist</h3>
       <WannSinnvollInhalt slug={slug} ort={ort} />
