@@ -179,6 +179,9 @@ const SITUATIONEN = [
 export function OrtPasstLanding({ slug, ort, src }: { slug: string; ort: string; src: string }) {
   const lage = ORTE_LAGE[slug]
   const de = (n: number) => n.toLocaleString('de-DE')
+  // OFFEN, VOR DEM MERGE KLÄREN (09.11.2026): Seit die Karte „Mobilität“ weggefallen ist, zeigt VoraussetzungenListe drei
+  // Karten, die Einleitung nennt aber „vier Dinge“. Vorschlag „vier Dinge“ → „drei Dinge“ (auch OrtWannSinnvoll.tsx:78),
+  // Wortlaut braucht Martins Freigabe. Ohne Freigabe nicht mit der Streichung von „Mobilität“ ausliefern.
   return (
     <Sektion
       id="passt-zu-ihnen"

@@ -93,6 +93,12 @@ const schemaMarkup = JSON.stringify([
   }
 ])
 
+/** Wertzelle der Pflegegeld-Tabelle unter 640 px: Beschriftung (data-label = Spaltenkopf) links, Wert rechts in einer Zeile.
+ *  Die Beschriftung darf umbrechen, der Wert nicht („3.539 €“ bleibt zusammen). Im data-label steht nach „/“ ein unsichtbares
+ *  Leerzeichen (U+200B): WebKit trennt sonst nicht nach dem Schrägstrich, und bei 320 px stieß „…/JAHR“ an den Wert. */
+const WERT_HANDY =
+  'max-sm:grid max-sm:grid-cols-[minmax(0,1fr)_auto] max-sm:items-baseline max-sm:gap-x-4 max-sm:px-0 max-sm:pb-0 max-sm:pt-1.5 max-sm:whitespace-nowrap max-sm:before:content-[attr(data-label)] max-sm:before:whitespace-normal max-sm:before:text-left max-sm:before:text-[12px] max-sm:before:font-semibold max-sm:before:uppercase max-sm:before:tracking-wider max-sm:before:text-pm-body/80'
+
 export default function Page() {
   return (
     <>
@@ -119,29 +125,32 @@ export default function Page() {
         <section className={ABSCHNITT}>
           <div className={SPALTE}>
             <p className={AUGENBRAUE}>Kosten & Finanzierung</p>
-            {/* „24-Stunden“ zusammenhalten: am Handy brach die H2 sonst nach „24-“ um (Text unverändert) */}
+            {/* Das Wort zusammenhalten (Text unverändert): ab 360 px ganz „24-Stunden-Pflege?“ in einer Zeile, darunter nur nach
+                „24-Stunden-“ trennen, nie nach „24-“ (wie in components/start/Startseite.tsx) */}
             <h2 className={H2}>
-              Was kostet <span className="whitespace-nowrap">24-Stunden</span>-Pflege?
+              Was kostet <span className="min-[360px]:whitespace-nowrap"><span className="whitespace-nowrap">24-Stunden</span>-Pflege?</span>
             </h2>
             <p className={`${EINLEITUNG} !max-w-article`}>
               Die Kosten für eine 24-Stunden-Betreuung beginnen bei <strong className="text-pm-ink">2.150 € pro Monat</strong>, je nach Pflegebedarf und Qualifikation der Betreuungskraft. Was viele nicht wissen: Die Pflegekasse übernimmt je nach Pflegegrad einen erheblichen Teil. Nach Abzug von Pflegegeld, Entlastungsbudget und Steuerermäßigung liegt der tatsächliche <strong className="text-pm-ink">Eigenanteil bei Pflegegrad 3 ab ca. 923 € monatlich</strong> — und damit häufig deutlich unter den Kosten eines Pflegeheims.
             </p>
 
-            {/* Tabelle Pflegegeld */}
+            {/* Tabelle Pflegegeld. Unter 640 px je Pflegegrad ein Block statt drei Spalten: Die Tabelle war am Handy 530 px breit,
+                der Rahmen 280–350 px, die dritte Spalte nur durch Wischen zu sehen. Dieselbe Tabelle, Werte und Wörter unverändert;
+                die Spaltenköpfe stehen am Handy als Beschriftung vor jedem Wert (data-label), der Kopf ist dort ausgeblendet. */}
             <div className="mt-6 max-w-article bg-white rounded-2xl overflow-hidden mb-8">
               <div className="px-5 py-4 border-b border-pm-line">
                 <p className="text-[13px] font-bold text-pm-ink uppercase tracking-wide">Pflegegeld 2026 — Zuschuss nach Pflegegrad</p>
               </div>
               <div className="overflow-x-auto">
-                <table className="w-full text-[14px]">
-                  <thead>
-                    <tr className="text-[12px] text-pm-mute uppercase tracking-wider border-b border-pm-line">
+                <table className="w-full text-[14px] max-sm:block">
+                  <thead className="max-sm:hidden">
+                    <tr className="text-[12px] text-pm-body/80 uppercase tracking-wider border-b border-pm-line">
                       <th className="text-left px-5 py-3 font-semibold">Pflegegrad</th>
                       <th className="text-right px-5 py-3 font-semibold">Pflegegeld/Monat</th>
                       <th className="text-right px-5 py-3 font-semibold">Entlastungsbudget/Jahr</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-pm-line">
+                  <tbody className="divide-y divide-pm-line max-sm:block">
                     {[
                       { grad: 'Pflegegrad 1', geld: '—', entlastung: '—' },
                       { grad: 'Pflegegrad 2', geld: '347 €', entlastung: '3.539 €' },
@@ -149,10 +158,10 @@ export default function Page() {
                       { grad: 'Pflegegrad 4', geld: '800 €', entlastung: '3.539 €' },
                       { grad: 'Pflegegrad 5', geld: '990 €', entlastung: '3.539 €' },
                     ].map((row, i) => (
-                      <tr key={i} className="hover:bg-pm-paper transition-colors">
-                        <td className="px-5 py-3 font-medium text-pm-ink whitespace-nowrap">{row.grad}</td>
-                        <td className="px-5 py-3 text-right text-pm-green font-semibold">{row.geld}</td>
-                        <td className="px-5 py-3 text-right text-pm-green font-semibold">{row.entlastung}</td>
+                      <tr key={i} className="hover:bg-pm-paper transition-colors max-sm:block max-sm:px-5 max-sm:py-3.5">
+                        <td className="px-5 py-3 font-medium text-pm-ink whitespace-nowrap max-sm:block max-sm:p-0">{row.grad}</td>
+                        <td data-label={'Pflegegeld/\u200BMonat'} className={`px-5 py-3 text-right text-pm-green font-semibold ${WERT_HANDY}`}>{row.geld}</td>
+                        <td data-label={'Entlastungsbudget/\u200BJahr'} className={`px-5 py-3 text-right text-pm-green font-semibold ${WERT_HANDY}`}>{row.entlastung}</td>
                       </tr>
                     ))}
                   </tbody>

@@ -26,7 +26,8 @@ function Haken({ farbe = 'text-pm-coral' }: { farbe?: string }) {
 
 function Kreuz() {
   return (
-    <svg className="w-5 h-5 mt-[3px] flex-none text-pm-coral-ink/70" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" aria-hidden="true">
+    // Grau wie im Rechner (ComparisonSection): Koralle nur für Knöpfe (ruhiger Look, 09.11.2026)
+    <svg className="w-5 h-5 mt-[3px] flex-none text-pm-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" aria-hidden="true">
       <path d="M7 7l10 10M17 7L7 17" />
     </svg>
   )
@@ -151,8 +152,9 @@ export function WasIst() {
     <section className={ABSCHNITT}>
       <div className={SPALTE}>
         <p className={AUGENBRAUE}>Das Betreuungskonzept</p>
-        {/* „24-Stunden“ zusammenhalten: am Handy brach die H2 sonst nach „24-“ um (Text unverändert) */}
-        <h2 className={H2}>Was ist <span className="whitespace-nowrap">24-Stunden</span>-Pflege?</h2>
+        {/* Das Wort zusammenhalten (Text unverändert): ab 360 px ganz „24-Stunden-Pflege?“ in einer Zeile, darunter ist es breiter
+            als die Spalte (290 px bei 280 px) und darf nur nach „24-Stunden-“ umbrechen, nie nach „24-“ */}
+        <h2 className={H2}>Was ist <span className="min-[360px]:whitespace-nowrap"><span className="whitespace-nowrap">24-Stunden</span>-Pflege?</span></h2>
         {/* 15.10.2026: Fließtext-Link auf die Themenseite, nur das vorhandene Wort verlinkt (Text unverändert) */}
         <p className={EINLEITUNG}>
           Bei der <a href="/24-stunden-pflege" className="font-semibold text-pm-ink underline decoration-pm-taupe/40 underline-offset-4 hover:decoration-pm-taupe-ink transition-colors">24-Stunden-Betreuung</a> zieht eine Betreuungskraft bei Ihrem pflegebedürftigen Angehörigen ein und unterstützt ihn im Alltag – im vertrauten Zuhause und bei Bedarf auch nachts.
@@ -183,7 +185,8 @@ export function Voraussetzungen() {
     <section className={ABSCHNITT}>
       <div className={SPALTE}>
         <p className={AUGENBRAUE}>Voraussetzungen</p>
-        <h2 className={H2}>Ist 24-Stunden-Pflege für Sie geeignet?</h2>
+        {/* Wie bei „Was ist 24-Stunden-Pflege?“: das Wort nicht trennen (Text unverändert) */}
+        <h2 className={H2}>Ist <span className="min-[360px]:whitespace-nowrap"><span className="whitespace-nowrap">24-Stunden</span>-Pflege</span> für Sie geeignet?</h2>
         <p className={EINLEITUNG}>
           Die meisten Familien erfüllen die Voraussetzungen problemlos. Prüfen Sie selbst, ob die 24-Stunden-Betreuung für Ihre Situation passt:
         </p>
@@ -233,11 +236,13 @@ export function HeimVergleich() {
             </ul>
             <div className="mt-6 border-t border-pm-line pt-5">
               <p className="text-[15px] text-pm-body">Eigenanteil im Schnitt pro Monat</p>
-              <p className="mt-1 text-[40px] font-extrabold tracking-[-0.02em] text-pm-coral-ink">3.364 €</p>
+              {/* Grau wie im Rechner (ComparisonSection: #8B8B8B), Koralle nur für Knöpfe; 40 px fett erfüllt mit 3,4:1 die Grenze für großen Text */}
+              <p className="mt-1 text-[40px] font-extrabold tracking-[-0.02em] text-pm-mute">3.364 €</p>
             </div>
           </div>
           <div className={`relative ${KARTE}`}>
-            <span className="absolute -top-3.5 right-6 rounded-full bg-pm-green px-4 py-1 text-[12.5px] font-bold uppercase tracking-[0.08em] text-white">Empfohlen</span>
+            {/* Pille an der linken Innenkante wie Bestpreis und Testsieger (eine Kante), nicht mehr rechts */}
+            <span className="absolute -top-3.5 left-6 rounded-full bg-pm-green px-4 py-1 text-[12.5px] font-bold uppercase tracking-[0.08em] text-white">Empfohlen</span>
             <p className="text-[22px] font-bold text-pm-ink">24h-Pflege zu Hause</p>
             <ul className="mt-5 grid gap-2.5">
               {['Im gewohnten Zuhause bleiben', '1:1-Betreuung, bei Bedarf auch nachts', 'Familie bleibt in der Nähe', 'Individuelle Tagesgestaltung'].map((p) => (
@@ -251,7 +256,8 @@ export function HeimVergleich() {
             </div>
           </div>
         </div>
-        <p className="mt-6 text-[14.5px] leading-[1.6] text-pm-mute max-w-[44rem]">
+        {/* text-pm-body/80 statt pm-mute: Grau #8B8B8B hat auf pm-grund nur 3,0:1, so ca. 6,6:1 */}
+        <p className="mt-6 text-[14.5px] leading-[1.6] text-pm-body/80 max-w-[44rem]">
           Pflegeheim: bundesweiter Durchschnitt, vdek, Stand 1. Juli 2026. 24-Stunden-Pflege: eine Person, nach Pflegegeld, Entlastungsbudget und Steuerermäßigung, Werte aus unserem Kostenrechner; zzgl. An- und Abreise.
         </p>
         <div className="mt-8">

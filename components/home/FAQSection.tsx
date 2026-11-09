@@ -76,7 +76,8 @@ export function FAQSection() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5 lg:gap-6">
+        {/* items-start: Die offene Frage streckt die Karte daneben nicht mehr zu einem leeren weißen Block */}
+        <div className="grid grid-cols-1 md:grid-cols-2 items-start gap-4 md:gap-5 lg:gap-6">
           {faqs.map((faq, index) => (
             <div
               key={index}
@@ -121,12 +122,13 @@ export function FAQSection() {
         </div>
 
         <div className="mt-8">
-          <p className="text-sm text-pm-mute mb-4">
+          {/* Auf pm-grund dunkler als vorher: pm-mute 3,0:1 → pm-body/80 ca. 6,6:1, pm-taupe 4,0:1 → pm-taupe-ink 5,9:1 */}
+          <p className="text-sm text-pm-body/80 mb-4">
             Weitere Fragen? Wir beraten Sie gerne persönlich.
           </p>
           <a
             href="tel:+4989200000830"
-            className="inline-flex items-center gap-2 text-pm-taupe font-semibold text-[15px] hover:text-pm-taupe-ink transition-colors"
+            className="inline-flex items-center gap-2 text-pm-taupe-ink font-semibold text-[15px] hover:text-pm-ink transition-colors"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />

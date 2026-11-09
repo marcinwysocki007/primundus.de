@@ -543,7 +543,8 @@ export function VertrauensKarten({
   raster?: boolean
   ruhig?: boolean
 }) {
-  const pille = 'absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full px-4 py-1 text-[12.5px] font-bold uppercase tracking-[0.08em]'
+  // ruhig: Pille an der linken Innenkante der Karte (p-6 md:p-8) wie im Rechner-Entwurf, sonst mittig wie bisher
+  const pille = `absolute -top-3.5 ${ruhig ? 'left-6 md:left-8' : 'left-1/2 -translate-x-1/2'} whitespace-nowrap rounded-full px-4 py-1 text-[12.5px] font-bold uppercase tracking-[0.08em]`
   // raster: nur die zwei Karten nebeneinander, ohne eigene Sektion — für Sektionen der Landingpage-Form (24.09.)
   const Huelle = eingebettet || raster ? 'div' : 'section'
   return (
