@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { ABSCHNITT, AUGENBRAUE, EINLEITUNG, H2, SPALTE } from "@/components/start/stil";
 
 // answer traegt seit dem 23.09.2026 Markup statt reinem Text — Grund unten bei der Preis-Frage.
 interface FAQItem {
@@ -58,17 +59,19 @@ export function FAQSection() {
     setOpenIndex(openIndex === index ? null : index);
   };
 
+  // 09.11.2026 (Martin: „Überschriften linksbündig“): Kopf links an der Kante der übrigen Abschnitte, Zeile darüber und H2
+  // im Stil der Startseite (components/start/stil.ts), weiße Karten ohne Rahmen auf pm-grund, Farben als Tokens.
   return (
-    <section className="py-16 md:py-18 lg:py-20 px-5 bg-gradient-to-b from-white to-[#FAFAF9]">
-      <div className="max-w-[640px] md:max-w-[900px] lg:max-w-wide mx-auto">
-        <div className="text-center mb-12">
-          <p className="text-xs md:text-sm font-bold uppercase tracking-wider text-pm-taupe-light mb-3">
+    <section className={ABSCHNITT}>
+      <div className={SPALTE}>
+        <div className="mb-8">
+          <p className={AUGENBRAUE}>
             Häufige Fragen
           </p>
-          <h2 className="text-[32px] md:text-[36px] lg:text-[42px] leading-[1.2] font-bold text-pm-ink mb-4">
+          <h2 className={H2}>
             Noch Fragen? Hier sind Antworten.
           </h2>
-          <p className="text-[15px] md:text-[16px] lg:text-[17px] text-pm-mute max-w-[480px] md:max-w-[600px] mx-auto">
+          <p className={EINLEITUNG}>
             Wir beantworten die wichtigsten Fragen zur 24-Stunden-Pflege
           </p>
         </div>
@@ -77,17 +80,17 @@ export function FAQSection() {
           {faqs.map((faq, index) => (
             <div
               key={index}
-              className="bg-white border border-pm-line rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300"
+              className="bg-white rounded-[20px] overflow-hidden"
             >
               <button
                 onClick={() => toggleFAQ(index)}
-                className="w-full flex items-center justify-between px-6 py-5 text-left hover:bg-[#FAFAF9] transition-colors duration-200"
+                className="w-full flex items-center justify-between px-6 py-5 text-left hover:bg-pm-paper transition-colors duration-200"
               >
                 <span className="font-semibold text-[16px] text-pm-ink pr-4 leading-[1.4]">
                   {faq.question}
                 </span>
-                <div className={`w-8 h-8 rounded-full bg-[#F5F3F0] flex items-center justify-center flex-shrink-0 transition-all duration-300 ${
-                  openIndex === index ? "bg-pm-taupe rotate-180" : ""
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 transition-all duration-300 ${
+                  openIndex === index ? "bg-pm-taupe rotate-180" : "bg-pm-line-soft"
                 }`}>
                   <svg
                     className={`w-5 h-5 transition-colors duration-300 ${
@@ -117,13 +120,13 @@ export function FAQSection() {
           ))}
         </div>
 
-        <div className="mt-10 text-center">
+        <div className="mt-8">
           <p className="text-sm text-pm-mute mb-4">
             Weitere Fragen? Wir beraten Sie gerne persönlich.
           </p>
           <a
             href="tel:+4989200000830"
-            className="inline-flex items-center gap-2 text-pm-taupe font-semibold text-[15px] hover:text-[#6B5738] transition-colors"
+            className="inline-flex items-center gap-2 text-pm-taupe font-semibold text-[15px] hover:text-pm-taupe-ink transition-colors"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />

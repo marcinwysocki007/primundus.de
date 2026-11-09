@@ -47,6 +47,9 @@ const config: Config = {
           mute: '#8B8B8B',
           taupe: { DEFAULT: '#8B7355', light: '#A89279', deep: '#7D6E5D', ink: '#6B5A44' },
           paper: '#F8F7F5',
+          // Grund von Formular, Kundenportal und Rechner-Startseite (Martin 09.11.2026: Startseite im ruhigen Look „wie
+          // Formular und Portal“). Bisher nur auf der Startseite unter dem Kopf; paper bleibt, wo es ist (192 Dateien).
+          grund: '#F2F1EE',
           shell: '#F2EDE6',
           line: { DEFAULT: '#E5E3DF', soft: '#F0EDE8' },
           green: { DEFAULT: '#3D7A5C', deep: '#2A5C3F', nacht: '#123222' },

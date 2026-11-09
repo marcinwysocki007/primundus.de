@@ -1,13 +1,17 @@
-// Die vier Voraussetzungen — EINE Quelle für Startseite und Ortsseiten (24.09.2026).
+// Die Voraussetzungen — EINE Quelle für Startseite und Ortsseiten (24.09.2026).
 //
 // Wortlaut wie im Rechner (RequirementsSection) und auf der Startseite seit 17.09. Martin 24.09. zur Ortsseite:
 // „Was ist 24-Stunden-Pflege? Welche Voraussetzungen gibt es? Wie läuft das ab?" — die Voraussetzungen fehlten dort
 // ganz. Ändert sich der Wortlaut, ändert er sich hier, und beide Seitenarten folgen.
+//
+// 09.11.2026 (Martin): „Die Karte ‚Mobilität‘ fällt weg.“ — auch auf primundus.de. Der Rechner fragt die Mobilität
+// selbst ab (Mobil / Rollator / Rollstuhl / Bettlägerig), und die Seiten nennen Bettlägerigkeit als möglichen Fall
+// (/kosten). Die Karte „gewisse Grundmobilität“ widersprach dem; auf der Rechner-Startseite ist der Abschnitt deshalb
+// schon entfernt. Drei Karten: nebeneinander erst ab lg, darunter untereinander (keine einzelne Karte in Reihe zwei).
 
 export const VORAUSSETZUNGEN = [
   { titel: 'Eigenes Zimmer', text: 'Die Betreuungskraft benötigt ein eigenes, abschließbares Zimmer mit Bett.' },
   { titel: 'Grundausstattung', text: 'Küche, Bad/WC und Internetanschluss sollten vorhanden sein.' },
-  { titel: 'Mobilität', text: 'Ihr Angehöriger sollte noch eine gewisse Grundmobilität haben, z. B. mit Unterstützung gehen können.' },
   { titel: 'Keine Intensivpflege', text: 'Medizinische Behandlungspflege übernimmt ein ambulanter Pflegedienst.' },
 ]
 
@@ -19,10 +23,10 @@ function Haken() {
   )
 }
 
-/** Die vier Punkte als Karten, zwei nebeneinander ab sm — für die Textspalte der Vorlagen-Seiten. */
+/** Die Punkte als Karten, drei nebeneinander ab lg — für die Textspalte der Vorlagen-Seiten. */
 export function VoraussetzungenListe() {
   return (
-    <ul className="grid gap-4 sm:grid-cols-2">
+    <ul className="grid gap-4 lg:grid-cols-3">
       {VORAUSSETZUNGEN.map((v) => (
         <li key={v.titel} className="flex gap-3 rounded-[18px] bg-white p-5 shadow-lift md:p-6">
           <Haken />

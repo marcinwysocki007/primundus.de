@@ -391,6 +391,7 @@ export function SchlussKasten({ src }: { src: string }) {
  * Rahmen und Pille wie live (17.09., „wie im Rechner"). */
 function VertrauensKarte({
   rahmen,
+  ruhig = false,
   pille,
   siegel,
   reihe,
@@ -399,6 +400,8 @@ function VertrauensKarte({
   link,
 }: {
   rahmen: string
+  /** ohne Farbrahmen (Startseite seit 09.11.2026), die Pille bleibt */
+  ruhig?: boolean
   pille: ReactNode
   siegel: ReactNode
   /** Siegel und Zeilen nebeneinander: das schmale WELT-Siegel immer, das breite Bestpreis-Siegel erst ab 1.024 px (Martin 18.09.) */
@@ -408,7 +411,7 @@ function VertrauensKarte({
   link: ReactNode
 }) {
   return (
-    <div className={`relative flex flex-col rounded-[20px] border-2 bg-white p-6 pt-8 md:p-8 md:pt-9 ${rahmen}`}>
+    <div className={`relative flex flex-col rounded-[20px] bg-white p-6 pt-8 md:p-8 md:pt-9 ${ruhig ? '' : `border-2 ${rahmen}`}`}>
       {pille}
       <div className={`flex lg:min-h-[116px] ${reihe}`}>
         {siegel}
@@ -528,16 +531,27 @@ export function VorteileKasten() {
   )
 }
 
-/** eingebettet: dieselben zwei Karten untereinander in der Textspalte einer Vorlagen-Seite (z. B. /ueber-uns) */
-export function VertrauensKarten({ eingebettet = false, raster = false }: { eingebettet?: boolean; raster?: boolean }) {
+/** eingebettet: dieselben zwei Karten untereinander in der Textspalte einer Vorlagen-Seite (z. B. /ueber-uns).
+ * ruhig: nur Startseite (Martin 09.11.2026: ruhiger Look wie Formular und Kundenportal) — weiße Karten ohne Farbrahmen auf
+ * dem Grund pm-grund, die Pillen bleiben. Ortsseiten und /ueber-uns setzen ruhig nicht und bleiben, wie sie sind. */
+export function VertrauensKarten({
+  eingebettet = false,
+  raster = false,
+  ruhig = false,
+}: {
+  eingebettet?: boolean
+  raster?: boolean
+  ruhig?: boolean
+}) {
   const pille = 'absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full px-4 py-1 text-[12.5px] font-bold uppercase tracking-[0.08em]'
   // raster: nur die zwei Karten nebeneinander, ohne eigene Sektion — für Sektionen der Landingpage-Form (24.09.)
   const Huelle = eingebettet || raster ? 'div' : 'section'
   return (
-    <Huelle className={eingebettet ? 'pt-3' : raster ? 'pt-3' : 'bg-pm-paper px-5 pb-16 lg:pb-20'}>
+    <Huelle className={eingebettet ? 'pt-3' : raster ? 'pt-3' : ruhig ? 'bg-pm-grund px-5 pt-10 pb-12 lg:pb-16' : 'bg-pm-paper px-5 pb-16 lg:pb-20'}>
       <div className={eingebettet ? 'grid gap-8' : raster ? 'grid gap-6 md:grid-cols-2' : 'mx-auto grid max-w-wide gap-6 md:grid-cols-2'}>
         <VertrauensKarte
           rahmen="border-pm-green/60"
+          ruhig={ruhig}
           reihe="flex-col items-start gap-4 lg:flex-row lg:items-center lg:gap-6"
           pille={<span className={`${pille} bg-pm-green text-white`}>★ 100 % Sorgenfrei</span>}
           siegel={
@@ -551,6 +565,7 @@ export function VertrauensKarten({ eingebettet = false, raster = false }: { eing
         />
         <VertrauensKarte
           rahmen="border-pm-gold/70"
+          ruhig={ruhig}
           reihe="flex-row items-center gap-4 sm:gap-6"
           pille={<span className={`${pille} bg-pm-gold text-pm-ink`}>★ Testsieger · 6× in Folge</span>}
           siegel={

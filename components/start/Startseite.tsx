@@ -6,16 +6,15 @@
 import Image from 'next/image'
 import { RechnerBlock } from '@/components/vertrauen/Vertrauen'
 import { WeihnachtsBand } from '@/components/layout/WeihnachtsBand'
-import { ABLAUF_SCHRITTE } from '@/components/vertrauen/Ablauf'
+import { ABLAUF_SCHRITTE, MustervertragZeile } from '@/components/vertrauen/Ablauf'
 import { VORAUSSETZUNGEN } from '@/components/vertrauen/Voraussetzungen'
+import { ABSCHNITT, AUGENBRAUE, EINLEITUNG, H2, KARTE, KNOPF, SPALTE } from './stil'
 
 export const RECHNER_START = 'https://kostenrechner.primundus.de/?start=1&src=apex-startseite'
 const GARANTIE = 'https://kostenrechner.primundus.de/bestpreisgarantie?src=apex-garantie'
 
-const KNOPF =
-  'inline-flex items-center justify-center gap-2 min-h-[58px] px-8 rounded-2xl bg-pm-coral hover:bg-pm-coral-deep text-white text-[18px] md:text-[19px] font-bold shadow-lift transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pm-taupe'
-const AUGENBRAUE = 'text-[13px] md:text-[14px] font-bold uppercase tracking-[0.14em] text-pm-taupe'
-const H2 = 'mt-3 text-[30px] md:text-[40px] font-extrabold leading-[1.1] tracking-[-0.03em] text-pm-ink [text-wrap:balance]'
+// Abschnitte unter dem Kopf seit 09.11.2026 im ruhigen Look von Formular und Kundenportal: ein Grund, weiße Karten ohne
+// Farbrahmen, alles linksbündig an der Kante des Kopfs. Klassen in ./stil.ts (auch für app/page.tsx und die FAQ).
 
 function Haken({ farbe = 'text-pm-coral' }: { farbe?: string }) {
   return (
@@ -108,29 +107,30 @@ export { BekanntAus } from '@/components/vertrauen/BekanntAus'
 // ── 3. Bestpreisgarantie und Testsieger: siehe VertrauensKarten in components/vertrauen/Vertrauen.tsx ─────────────
 
 // ── 4. So funktioniert's ────────────────────────────────────────────────────────────────────
-// Wortlaut wie im Rechner (HowItWorks.tsx) — seit 24.09. aus components/vertrauen/Ablauf.tsx, dieselbe Quelle wie
-// die Ortsseiten (Martin 24.09.: „Ablauf ist der alte" — dort stand noch die Fassung vor „Kontakt zuerst").
+// Wortlaut aus components/vertrauen/Ablauf.tsx, dieselbe Quelle wie die Ortsseiten — seit 09.11.2026 wörtlich der Ablauf
+// des Rechners (Martin: „Ablauf … bekommen denselben Wortlaut wie im Rechner“, „auch primundus.de“). Wie dort eine weiße
+// Karte mit den drei Schritten, ohne Plaketten; der Satz zum Mustervertrag als Zeile darunter, der Knopf links.
 const SCHRITTE = ABLAUF_SCHRITTE
 
 export function SoFunktionierts() {
   return (
-    <section className="bg-pm-shell px-5 py-16 lg:py-24">
-      <div className="max-w-wide mx-auto">
+    <section className={ABSCHNITT}>
+      <div className={SPALTE}>
         <p className={AUGENBRAUE}>So funktioniert&apos;s</p>
         <h2 className={H2}>In 2 Minuten zu Ihrem persönlichen Angebot</h2>
-        <ol className="mt-10 grid gap-10 md:grid-cols-3 md:gap-8">
+        <ol className={`mt-8 grid gap-6 md:grid-cols-3 md:gap-8 ${KARTE}`}>
           {SCHRITTE.map((s, i) => (
-            <li key={s.titel} className="flex md:block gap-5">
-              <span className="flex-none w-12 h-12 md:w-14 md:h-14 rounded-full bg-pm-cocoa text-white flex items-center justify-center text-[20px] font-bold">{i + 1}</span>
-              <div className="md:mt-5">
-                <p className="text-[19px] font-bold leading-[1.3] tracking-[-0.015em] text-pm-ink">{s.titel}</p>
-                <p className="mt-2 text-[16.5px] leading-[1.6] text-pm-body">{s.text}</p>
-                <span className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-pm-mint px-3 py-1 text-[13.5px] font-semibold text-pm-green-deep">✓ {s.marke}</span>
+            <li key={s.titel} className="flex md:block gap-4">
+              <span className="flex-none w-10 h-10 rounded-full bg-pm-cocoa text-white flex items-center justify-center text-[18px] font-bold">{i + 1}</span>
+              <div className="pt-1.5 md:pt-0 md:mt-4">
+                <p className="text-[18px] font-bold leading-[1.35] tracking-[-0.01em] text-pm-ink">{s.titel}</p>
+                {s.text ? <p className="mt-1.5 text-[16.5px] leading-[1.6] text-pm-body">{s.text}</p> : null}
               </div>
             </li>
           ))}
         </ol>
-        <div className="mt-12 text-center">
+        <MustervertragZeile className="mt-4" />
+        <div className="mt-8">
           <RechnerKnopf className="w-full sm:w-auto" />
         </div>
       </div>
@@ -148,23 +148,24 @@ const KONZEPT = [
 
 export function WasIst() {
   return (
-    <section className="bg-white px-5 py-16 lg:py-24">
-      <div className="max-w-[900px] mx-auto">
-        <p className={`${AUGENBRAUE} text-center`}>Das Betreuungskonzept</p>
-        <h2 className={`${H2} text-center`}>Was ist 24-Stunden-Pflege?</h2>
+    <section className={ABSCHNITT}>
+      <div className={SPALTE}>
+        <p className={AUGENBRAUE}>Das Betreuungskonzept</p>
+        {/* „24-Stunden“ zusammenhalten: am Handy brach die H2 sonst nach „24-“ um (Text unverändert) */}
+        <h2 className={H2}>Was ist <span className="whitespace-nowrap">24-Stunden</span>-Pflege?</h2>
         {/* 15.10.2026: Fließtext-Link auf die Themenseite, nur das vorhandene Wort verlinkt (Text unverändert) */}
-        <p className="mt-5 text-[18px] leading-[1.65] text-pm-body text-center max-w-[44rem] mx-auto">
+        <p className={EINLEITUNG}>
           Bei der <a href="/24-stunden-pflege" className="font-semibold text-pm-ink underline decoration-pm-taupe/40 underline-offset-4 hover:decoration-pm-taupe-ink transition-colors">24-Stunden-Betreuung</a> zieht eine Betreuungskraft bei Ihrem pflegebedürftigen Angehörigen ein und unterstützt ihn im Alltag – im vertrauten Zuhause und bei Bedarf auch nachts.
         </p>
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2">
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {KONZEPT.map((k) => (
-            <li key={k.titel} className="bg-pm-paper rounded-[18px] p-6">
+            <li key={k.titel} className={KARTE}>
               <p className="text-[18px] font-bold text-pm-ink">{k.titel}</p>
               <p className="mt-2 text-[16.5px] leading-[1.6] text-pm-body">{k.text}</p>
             </li>
           ))}
         </ul>
-        <p className="mt-5 rounded-[18px] border-l-4 border-pm-green bg-pm-mint p-5 text-[16.5px] leading-[1.6] text-pm-ink">
+        <p className={`mt-4 ${KARTE} text-[16.5px] leading-[1.6] text-pm-ink`}>
           <strong>Wichtig zu wissen:</strong> Die Betreuungskraft lebt im Haushalt und hat geregelte Arbeitszeiten mit Pausen und Ruhezeiten. Sie unterstützt bei alltäglichen Aufgaben, ersetzt aber keine medizinische Pflege durch Fachkräfte.
         </p>
       </div>
@@ -173,20 +174,22 @@ export function WasIst() {
 }
 
 // ── 6. Voraussetzungen ──────────────────────────────────────────────────────────────────────
-// Wortlaut seit 24.09. aus components/vertrauen/Voraussetzungen.tsx — dieselbe Quelle wie die Ortsseiten.
+// Wortlaut seit 24.09. aus components/vertrauen/Voraussetzungen.tsx — dieselbe Quelle wie die Ortsseiten. Seit 09.11.2026
+// drei Karten (Mobilität fällt weg, Martin), nebeneinander ab lg. „Sie sind unsicher?“ ist eine weiße Karte; der Knopf
+// steht darunter in der vollen Spalte, weil er in der Karte am Handy (Spalte minus Innenabstand) zweizeilig umbrach.
 
 export function Voraussetzungen() {
   return (
-    <section className="bg-pm-paper px-5 py-16 lg:py-24">
-      <div className="max-w-[900px] mx-auto">
-        <p className={`${AUGENBRAUE} text-center`}>Voraussetzungen</p>
-        <h2 className={`${H2} text-center`}>Ist 24-Stunden-Pflege für Sie geeignet?</h2>
-        <p className="mt-5 text-[18px] leading-[1.65] text-pm-body text-center max-w-[40rem] mx-auto">
+    <section className={ABSCHNITT}>
+      <div className={SPALTE}>
+        <p className={AUGENBRAUE}>Voraussetzungen</p>
+        <h2 className={H2}>Ist 24-Stunden-Pflege für Sie geeignet?</h2>
+        <p className={EINLEITUNG}>
           Die meisten Familien erfüllen die Voraussetzungen problemlos. Prüfen Sie selbst, ob die 24-Stunden-Betreuung für Ihre Situation passt:
         </p>
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2">
+        <ul className="mt-8 grid gap-4 lg:grid-cols-3">
           {VORAUSSETZUNGEN.map((v) => (
-            <li key={v.titel} className="flex gap-3 bg-white rounded-[18px] shadow-lift p-6">
+            <li key={v.titel} className={`flex gap-3 ${KARTE}`}>
               <Haken farbe="text-pm-green" />
               <div>
                 <p className="text-[18px] font-bold text-pm-ink">{v.titel}</p>
@@ -195,14 +198,16 @@ export function Voraussetzungen() {
             </li>
           ))}
         </ul>
-        <div className="mt-8 rounded-[20px] bg-pm-mint p-7 md:p-9 text-center">
+        <div className={`mt-4 ${KARTE}`}>
           <p className="text-[22px] font-bold text-pm-ink">Sie sind unsicher?</p>
-          <p className="mt-2 text-[17px] leading-[1.6] text-pm-body max-w-[36rem] mx-auto">Wir beraten Sie kostenlos und unverbindlich, ob die 24-Stunden-Betreuung für Ihre Situation die richtige Lösung ist.</p>
-          <RechnerKnopf className="mt-6 w-full sm:w-auto" />
-          <p className="mt-4 text-[16px] text-pm-body">
-            Lieber sprechen? <a href="tel:+4989200000830" className="font-semibold text-pm-ink underline decoration-pm-taupe/40 underline-offset-4">089 200 000 830</a>
-          </p>
+          <p className="mt-2 text-[17px] leading-[1.6] text-pm-body max-w-[36rem]">Wir beraten Sie kostenlos und unverbindlich, ob die 24-Stunden-Betreuung für Ihre Situation die richtige Lösung ist.</p>
         </div>
+        <div className="mt-6">
+          <RechnerKnopf className="w-full sm:w-auto" />
+        </div>
+        <p className="mt-4 text-[16px] text-pm-body">
+          Lieber sprechen? <a href="tel:+4989200000830" className="font-semibold text-pm-ink underline decoration-pm-taupe/40 underline-offset-4">089 200 000 830</a>
+        </p>
       </div>
     </section>
   )
@@ -211,45 +216,45 @@ export function Voraussetzungen() {
 // ── 7. Kostenvergleich ──────────────────────────────────────────────────────────────────────
 export function HeimVergleich() {
   return (
-    <section className="bg-white px-5 py-16 lg:py-24">
-      <div className="max-w-[900px] mx-auto">
-        <p className={`${AUGENBRAUE} text-center`}>Kostenvergleich</p>
-        <h2 className={`${H2} text-center`}>24h-Pflege vs. Pflegeheim</h2>
-        <p className="mt-5 text-[18px] leading-[1.65] text-pm-body text-center max-w-[40rem] mx-auto">
+    <section className={ABSCHNITT}>
+      <div className={SPALTE}>
+        <p className={AUGENBRAUE}>Kostenvergleich</p>
+        <h2 className={H2}>24h-Pflege vs. Pflegeheim</h2>
+        <p className={EINLEITUNG}>
           Die 24-Stunden-Betreuung zu Hause ist nicht nur persönlicher, sondern meist auch deutlich günstiger als ein Pflegeheimplatz.
         </p>
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
-          <div className="rounded-[20px] border-2 border-pm-line bg-pm-paper p-7">
-            <p className="text-[22px] font-bold text-pm-ink text-center">Pflegeheim</p>
+        <div className="mt-8 grid gap-6 md:grid-cols-2">
+          <div className={KARTE}>
+            <p className="text-[22px] font-bold text-pm-ink">Pflegeheim</p>
             <ul className="mt-5 grid gap-2.5">
               {['Umzug in eine fremde Umgebung', 'Doppelzimmer möglich', 'Abläufe nach Dienstplan', 'Pflegepersonal für viele Bewohner'].map((p) => (
                 <li key={p} className="flex gap-3 text-[16.5px] text-pm-body"><Kreuz /><span>{p}</span></li>
               ))}
             </ul>
-            <div className="mt-6 border-t-2 border-pm-line pt-5 text-center">
+            <div className="mt-6 border-t border-pm-line pt-5">
               <p className="text-[15px] text-pm-body">Eigenanteil im Schnitt pro Monat</p>
               <p className="mt-1 text-[40px] font-extrabold tracking-[-0.02em] text-pm-coral-ink">3.364 €</p>
             </div>
           </div>
-          <div className="relative rounded-[20px] border-2 border-pm-green/60 bg-pm-mint p-7">
+          <div className={`relative ${KARTE}`}>
             <span className="absolute -top-3.5 right-6 rounded-full bg-pm-green px-4 py-1 text-[12.5px] font-bold uppercase tracking-[0.08em] text-white">Empfohlen</span>
-            <p className="text-[22px] font-bold text-pm-ink text-center">24h-Pflege zu Hause</p>
+            <p className="text-[22px] font-bold text-pm-ink">24h-Pflege zu Hause</p>
             <ul className="mt-5 grid gap-2.5">
               {['Im gewohnten Zuhause bleiben', '1:1-Betreuung, bei Bedarf auch nachts', 'Familie bleibt in der Nähe', 'Individuelle Tagesgestaltung'].map((p) => (
                 <li key={p} className="flex gap-3 text-[16.5px] text-pm-ink"><Haken farbe="text-pm-green" /><span>{p}</span></li>
               ))}
             </ul>
-            <div className="mt-6 border-t-2 border-pm-green/30 pt-5 text-center">
+            <div className="mt-6 border-t border-pm-line pt-5">
               <p className="text-[15px] text-pm-body">Selbst zu tragen bei Pflegegrad 3</p>
               <p className="mt-1 text-[40px] font-extrabold tracking-[-0.02em] text-pm-green-deep">ab ca. 923 €</p>
               <p className="text-[15px] font-semibold text-pm-green-deep">Beim Grundpreis rund 2.440 € weniger im Monat</p>
             </div>
           </div>
         </div>
-        <p className="mt-6 text-[14.5px] leading-[1.6] text-pm-mute text-center max-w-[44rem] mx-auto">
+        <p className="mt-6 text-[14.5px] leading-[1.6] text-pm-mute max-w-[44rem]">
           Pflegeheim: bundesweiter Durchschnitt, vdek, Stand 1. Juli 2026. 24-Stunden-Pflege: eine Person, nach Pflegegeld, Entlastungsbudget und Steuerermäßigung, Werte aus unserem Kostenrechner; zzgl. An- und Abreise.
         </p>
-        <div className="mt-8 text-center">
+        <div className="mt-8">
           <RechnerKnopf className="w-full sm:w-auto" />
         </div>
       </div>
@@ -268,31 +273,32 @@ const WARUM = [
 
 export function RundumVersorgt() {
   return (
-    <section className="bg-pm-paper px-5 py-16 lg:py-24">
-      <div className="max-w-wide mx-auto">
-        <h2 className={`${H2} text-center`}>Rundum versorgt – zu Hause, im gewohnten Alltag</h2>
-        <div className="mt-10 grid gap-10 lg:grid-cols-2 lg:items-center">
+    <section className={ABSCHNITT}>
+      <div className={SPALTE}>
+        {/* Ohne Zeile darüber (kein freigegebener Wortlaut dafür), deshalb ohne den Abstand nach oben */}
+        <h2 className={`${H2} !mt-0`}>Rundum versorgt – zu Hause, im gewohnten Alltag</h2>
+        <div className="mt-8 grid gap-10 lg:grid-cols-2 lg:items-center">
           <Image src="/images/primundus_haeusliche_betreuung.webp" alt="Häusliche Betreuung bei Primundus" width={1536} height={1024} sizes="(min-width: 1024px) 560px, 100vw" className="w-full h-auto rounded-[20px] object-cover" />
           <div>
             <p className="text-[18px] leading-[1.65] text-pm-body">Ihre Betreuungskraft ist täglich für Ihren Angehörigen da – nicht nur für die Pflege, sondern für den ganzen Alltag:</p>
             <ul className="mt-5 grid gap-3 sm:grid-cols-2">
               {AUFGABEN.map((a) => (
-                <li key={a} className="flex gap-3 text-[17px] text-pm-ink"><Haken farbe="text-pm-taupe" /><span>{a}</span></li>
+                <li key={a} className="flex gap-3 text-[17px] text-pm-ink"><Haken farbe="text-pm-green" /><span>{a}</span></li>
               ))}
             </ul>
-            <div className="mt-8 bg-white rounded-[20px] shadow-lift p-6 md:p-7">
-              <p className="text-[20px] font-bold text-pm-taupe-ink text-center">Warum Primundus</p>
+            <div className={`mt-8 ${KARTE}`}>
+              <p className="text-[20px] font-bold text-pm-taupe-ink">Warum Primundus</p>
               <ul className="mt-5 grid grid-cols-2 gap-5">
                 {WARUM.map((w) => (
-                  <li key={w.titel} className="text-center">
+                  <li key={w.titel}>
                     <p className="text-[16px] font-bold leading-[1.35] text-pm-ink">{w.titel}</p>
                     <p className="mt-1 text-[14.5px] text-pm-body/80">{w.text}</p>
                   </li>
                 ))}
               </ul>
             </div>
-            <p className="mt-6 text-[16px] text-pm-body text-center">Sie gehen kein Risiko ein. Kein Vertrag auf Mindestlaufzeit, keine versteckten Kosten.</p>
-            <div className="mt-5 text-center">
+            <p className="mt-6 text-[16px] text-pm-body">Sie gehen kein Risiko ein. Kein Vertrag auf Mindestlaufzeit, keine versteckten Kosten.</p>
+            <div className="mt-5">
               <RechnerKnopf className="w-full sm:w-auto" />
             </div>
           </div>

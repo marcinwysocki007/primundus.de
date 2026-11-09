@@ -11,9 +11,11 @@ import { zusammenhalten } from './Ratgeber'
 export const SEKTION_AUGENBRAUE = 'text-[13px] md:text-[14px] font-bold uppercase tracking-[0.14em] text-pm-taupe'
 export const SEKTION_H2 = 'mt-3 text-[30px] md:text-[40px] font-extrabold leading-[1.1] tracking-[-0.03em] text-pm-ink [text-wrap:balance]'
 export const SEKTION_H3 = 'text-[22px] font-extrabold leading-[1.2] tracking-[-0.02em] text-pm-ink [text-wrap:balance] md:text-[24px]'
-/** Der Knopf der Startseite (KNOPF in Startseite.tsx), hier für die Sektions-Enden */
+/** Der Knopf der Startseite (KNOPF in Startseite.tsx), hier für die Sektions-Enden. Unter 640 px seitlich 20 statt 32 px
+ * (09.11.2026): Mit px-8 braucht „Preis & Pflegekräfte ansehen →“ 344 px und brach bei 375 px Breite (335 px Spalte)
+ * zweizeilig um, gemessen auf /24h-pflege-aachen; mit px-5 sind es 320 px. Ab 640 px unverändert. */
 export const SEKTION_KNOPF =
-  'inline-flex items-center justify-center gap-2 min-h-[58px] px-8 rounded-2xl bg-pm-coral hover:bg-pm-coral-deep text-white text-[18px] md:text-[19px] font-bold shadow-lift transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pm-taupe'
+  'inline-flex items-center justify-center gap-2 min-h-[58px] px-5 sm:px-8 rounded-2xl bg-pm-coral hover:bg-pm-coral-deep text-white text-[18px] md:text-[19px] font-bold shadow-lift transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pm-taupe'
 
 const TON = { papier: 'bg-pm-paper', weiss: 'bg-white', shell: 'bg-pm-shell' } as const
 const BREITE = { wide: 'max-w-wide', mittel: 'max-w-[900px]', lese: 'max-w-[46rem]' } as const

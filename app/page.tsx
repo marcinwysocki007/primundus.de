@@ -5,6 +5,7 @@ import { SchlussAufruf, Stimmen, VertrauensKarten } from '@/components/vertrauen
 import {
   BekanntAus, HeimVergleich, RundumVersorgt, SoFunktionierts, StartKopf, Voraussetzungen, WasIst,
 } from '@/components/start/Startseite'
+import { ABSCHNITT, AUGENBRAUE, EINLEITUNG, H2, KNOPF, SPALTE } from '@/components/start/stil'
 
 // Snippet der Startseite. Titel am 23.09.2026 zurueckgenommen.
 //
@@ -101,7 +102,9 @@ export default function Page() {
       <div className="min-h-screen bg-pm-paper">
         <StartKopf />
         <BekanntAus />
-        <VertrauensKarten />
+        {/* 09.11.2026: ab hier der ruhige Look (components/start/stil.ts) — ruhig: Karten ohne Farbrahmen auf pm-grund,
+            nur auf der Startseite (Ortsseiten und /ueber-uns behalten die Rahmen) */}
+        <VertrauensKarten ruhig />
         <SoFunktionierts />
         <WasIst />
         <Voraussetzungen />
@@ -112,18 +115,20 @@ export default function Page() {
         <Stimmen />
 
         {/* ── 6. WAS KOSTET 24H-PFLEGE? (SEO) ────────────────────────────── */}
-        <section className="py-14 md:py-16 lg:py-20 px-5 bg-white">
-          <div className="max-w-[860px] mx-auto">
-            <p className="text-xs md:text-sm font-bold uppercase tracking-wider text-pm-taupe-light mb-2">Kosten & Finanzierung</p>
-            <h2 className="text-[26px] md:text-[32px] lg:text-[36px] leading-[1.25] font-bold text-pm-ink mb-5">
-              Was kostet 24-Stunden-Pflege?
+        {/* 09.11.2026: dieselbe Kante, Zeile darüber und H2 wie die übrigen Abschnitte; Text und Tabelle bleiben 860 px breit, links */}
+        <section className={ABSCHNITT}>
+          <div className={SPALTE}>
+            <p className={AUGENBRAUE}>Kosten & Finanzierung</p>
+            {/* „24-Stunden“ zusammenhalten: am Handy brach die H2 sonst nach „24-“ um (Text unverändert) */}
+            <h2 className={H2}>
+              Was kostet <span className="whitespace-nowrap">24-Stunden</span>-Pflege?
             </h2>
-            <p className="text-[16px] md:text-[17px] leading-[1.7] text-pm-body mb-6">
+            <p className={`${EINLEITUNG} !max-w-article`}>
               Die Kosten für eine 24-Stunden-Betreuung beginnen bei <strong className="text-pm-ink">2.150 € pro Monat</strong>, je nach Pflegebedarf und Qualifikation der Betreuungskraft. Was viele nicht wissen: Die Pflegekasse übernimmt je nach Pflegegrad einen erheblichen Teil. Nach Abzug von Pflegegeld, Entlastungsbudget und Steuerermäßigung liegt der tatsächliche <strong className="text-pm-ink">Eigenanteil bei Pflegegrad 3 ab ca. 923 € monatlich</strong> — und damit häufig deutlich unter den Kosten eines Pflegeheims.
             </p>
 
             {/* Tabelle Pflegegeld */}
-            <div className="bg-pm-paper rounded-2xl overflow-hidden border border-pm-line mb-8">
+            <div className="mt-6 max-w-article bg-white rounded-2xl overflow-hidden mb-8">
               <div className="px-5 py-4 border-b border-pm-line">
                 <p className="text-[13px] font-bold text-pm-ink uppercase tracking-wide">Pflegegeld 2026 — Zuschuss nach Pflegegrad</p>
               </div>
@@ -144,8 +149,8 @@ export default function Page() {
                       { grad: 'Pflegegrad 4', geld: '800 €', entlastung: '3.539 €' },
                       { grad: 'Pflegegrad 5', geld: '990 €', entlastung: '3.539 €' },
                     ].map((row, i) => (
-                      <tr key={i} className="hover:bg-white transition-colors">
-                        <td className="px-5 py-3 font-medium text-pm-ink">{row.grad}</td>
+                      <tr key={i} className="hover:bg-pm-paper transition-colors">
+                        <td className="px-5 py-3 font-medium text-pm-ink whitespace-nowrap">{row.grad}</td>
                         <td className="px-5 py-3 text-right text-pm-green font-semibold">{row.geld}</td>
                         <td className="px-5 py-3 text-right text-pm-green font-semibold">{row.entlastung}</td>
                       </tr>
@@ -158,13 +163,13 @@ export default function Page() {
             <div className="flex flex-col sm:flex-row gap-3">
               <a
                 href="https://kostenrechner.primundus.de/?start=1&src=apex-startseite"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-pm-coral hover:bg-pm-coral-deep text-white font-bold text-[15px] rounded-xl transition-all duration-200 shadow-md"
+                className={KNOPF}
               >
                 Eigenanteil jetzt berechnen
               </a>
               <a
                 href="/kosten"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-white border border-pm-line hover:border-pm-taupe text-pm-ink font-semibold text-[15px] rounded-xl transition-all duration-200"
+                className="inline-flex items-center justify-center gap-2 min-h-[58px] px-5 sm:px-8 bg-white border border-pm-line hover:border-pm-taupe text-pm-ink font-semibold text-[16px] rounded-2xl transition-colors"
               >
                 Alle Finanzierungsmöglichkeiten →
               </a>
@@ -173,13 +178,13 @@ export default function Page() {
         </section>
 
         {/* ── 9. RATGEBER-HUB ─────────────────────────────────────────────── */}
-        <section className="py-14 md:py-16 lg:py-20 px-5 bg-pm-paper">
-          <div className="max-w-wide mx-auto">
-            <p className="text-xs md:text-sm font-bold uppercase tracking-wider text-pm-taupe-light mb-2">Ratgeber & Wissen</p>
-            <h2 className="text-[26px] md:text-[32px] lg:text-[36px] leading-[1.25] font-bold text-pm-ink mb-3">
+        <section className={ABSCHNITT}>
+          <div className={SPALTE}>
+            <p className={AUGENBRAUE}>Ratgeber & Wissen</p>
+            <h2 className={H2}>
               Alles, was Sie wissen müssen
             </h2>
-            <p className="text-[16px] text-pm-body mb-10 max-w-2xl">
+            <p className={`${EINLEITUNG} mb-8`}>
               Von Pflegegraden bis Finanzierung — unsere Ratgeber erklären jeden Schritt verständlich und kostenlos.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -194,7 +199,7 @@ export default function Page() {
                 <a
                   key={i}
                   href={item.href}
-                  className="group bg-white border border-pm-line rounded-2xl p-5 hover:border-pm-taupe hover:shadow-sm transition-all duration-200"
+                  className="group bg-white border border-transparent rounded-[20px] p-5 hover:border-pm-taupe transition-colors duration-200"
                 >
                   <div className="flex items-start gap-4">
                     <div className="w-10 h-10 rounded-xl bg-pm-taupe/10 flex items-center justify-center flex-shrink-0 group-hover:bg-pm-taupe/20 transition-colors">
@@ -218,14 +223,14 @@ export default function Page() {
              Ortsanfragen („altenpflege hamburg" Position 7,6, „polnische pflegekräfte vermittlung münchen" 3,3) — mit
              null Klicks, weil die Startseite die Stadt nicht beantwortet. Martin am 20.09.: „Ortsanfragen sollten zu
              unseren Seiten gehen, auf denen wir diesen Ort verwenden." Dieser Block zeigt auf die Ortsseiten. */}
-        <section className="py-14 md:py-16 lg:py-20 px-5 bg-white">
-          <div className="max-w-wide mx-auto">
-            <p className="text-xs md:text-sm font-bold uppercase tracking-wider text-pm-taupe-light mb-2">Regionen</p>
-            <h2 className="text-[26px] md:text-[32px] lg:text-[36px] leading-[1.25] font-bold text-pm-ink mb-3">
+        <section className={ABSCHNITT}>
+          <div className={SPALTE}>
+            <p className={AUGENBRAUE}>Regionen</p>
+            <h2 className={H2}>
               Betreuung zu Hause in Ihrer Stadt
             </h2>
             {/* 15.10.2026: das vorhandene Wort „24-Stunden-Pflege" verlinkt auf die Themenseite (Text unverändert) */}
-            <p className="text-[16px] text-pm-body mb-8 max-w-2xl">
+            <p className={`${EINLEITUNG} mb-8`}>
               Ob Sie es Altenpflege, Seniorenbetreuung oder{' '}
               <a href="/24-stunden-pflege" className="font-semibold text-pm-ink underline decoration-pm-taupe/40 underline-offset-4 hover:decoration-pm-taupe-ink transition-colors">24-Stunden-Pflege</a> nennen: Auf den Seiten für Ihre Stadt stehen
               die Preise, die Kassenzuschüsse und die Stadtteile, in denen unsere Betreuungskräfte im Einsatz sind.
@@ -259,7 +264,7 @@ export default function Page() {
               <li>
                 <a
                   href="/regionen"
-                  className="inline-flex min-h-[44px] items-center rounded-full bg-pm-paper px-4 text-[15.5px] font-semibold text-pm-taupe-ink hover:bg-pm-taupe hover:text-white transition-colors"
+                  className="inline-flex min-h-[44px] items-center rounded-full bg-white px-4 text-[15.5px] font-semibold text-pm-taupe-ink hover:bg-pm-taupe hover:text-white transition-colors"
                 >
                   Alle Orte ansehen
                 </a>
