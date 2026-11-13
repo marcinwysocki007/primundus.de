@@ -1,6 +1,6 @@
 // Weihnachtsband (Martin 24.10.2026). Entwurf A „Nur Band, überall“, Freigabeseite
 // https://claude.ai/artifact/4yZYEDoVpsyNX5z2Ztbxb2. Text seit dem Abend des 24.10. (Martin nach OpenAI-Prüfung: „gesichert“
-// klang nach interner Planung): am Handy „Betreuung über Weihnachten garantiert“ (≤ 42 Zeichen), ab 768 px zusätzlich
+// klang nach interner Planung): am Handy „Betreuung über Weihnachten möglich“ (≤ 42 Zeichen; Martin 13.11.2026, vorher „garantiert“), ab 768 px zusätzlich
 // „, auch kurzfristig“.
 //
 // Zwei Lagen:
@@ -49,7 +49,7 @@ export function WeihnachtsBand({ lage = 'kopf' }: { lage?: 'kopf' | 'foto' }) {
       <p className="relative mx-auto flex max-w-seite items-center justify-center gap-2 px-3 py-2.5 min-[375px]:px-3.5 md:gap-3.5 md:px-5 md:py-3">
         <Stern />
         <span className="whitespace-nowrap text-[14px] font-semibold leading-tight max-[374px]:text-[13px] min-[390px]:text-[14.5px] md:text-[16.5px]">
-          Betreuung über <strong className="font-extrabold text-pm-gold">Weihnachten</strong> garantiert
+          Betreuung über <strong className="font-extrabold text-pm-gold">Weihnachten</strong> möglich
           <span className="hidden md:inline">, auch kurzfristig</span>
         </span>
         <Stern />
