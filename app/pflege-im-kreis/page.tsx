@@ -70,7 +70,8 @@ const abstandBund = Math.round((1 - VERGLEICH[0].wert / VERGLEICH[3].wert) * 10)
 // Eigene Erhebung der Stadt (Marktbericht Pflege, Stichtag 15.12.): andere Abgrenzung als die Pflegestatistik,
 // enthält feste Kurzzeitpflegeplätze; deshalb eigene Zahlen, nie mit den Dauerpflegeplätzen verrechnet.
 const STADT_PLAETZE = { 2021: 7966, 2025: 7555 }
-const MARKTBERICHT_URL = 'https://ru.muenchen.de/2026/180/16-Marktbericht-Pflege-Eigenanteile-weiter-gestiegen-126154'
+// 16. Marktbericht Pflege, Bericht (Anlage A1) zur Sitzungsvorlage 26-32 / V 01018 im Ratsinformationssystem; nennt 7.555 (2025) und 7.966 (2021)
+const MARKTBERICHT_URL = 'https://risi.muenchen.de/risi/dokument/v/9878660'
 const GRAFIK = '/downloads/dauerpflegeplaetze-muenchen-2023'
 const zuHause = KREISE.map((k) => k.zh)
 const zhMin = Math.min(...zuHause)
