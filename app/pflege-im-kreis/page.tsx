@@ -225,7 +225,11 @@ export default function PflegeImKreisPage() {
           <figcaption className="text-[14px] leading-[1.55] text-pm-mute">
             Vorhandene Plätze der vollstationären Dauerpflege je 100 Einwohner ab 80. Die Kennzahl ist kein Maß für einen
             konkreten Fehlbedarf. Auswertung: Primundus. Daten: Statistische Ämter des Bundes und der Länder, Regionaldatenbank
-            Deutschland, Stand 2023, dl-de/by-2-0. Grafik als{' '}
+            Deutschland, Stand 2023, Lizenz{' '}
+            <a href="https://www.govdata.de/dl-de/by-2-0" rel="license noopener" className={LINK}>
+              dl-de/by-2-0
+            </a>
+            . Grafik als{' '}
             <a href={`${GRAFIK}.png`} download className={LINK}>
               PNG
             </a>{' '}
@@ -244,7 +248,7 @@ export default function PflegeImKreisPage() {
         <div className="mt-10 flex max-w-[46rem] flex-col gap-6">
           <Tabelle
             kopf={['Gebiet', 'Dauerpflegeplätze je 100 Einwohner ab 80', 'Datenstand']}
-            zeilen={VERGLEICH.map((v) => [v.gebiet, ZWEI.format(v.wert), 'Ende 2023'])}
+            zeilen={VERGLEICH.map((v) => [<span key="g" className="[hyphens:none]">{v.gebiet}</span>, ZWEI.format(v.wert), 'Ende 2023'])}
           />
           <Text>
             Die Vergleichswerte werden aus den jeweiligen Summen der Plätze und Einwohner berechnet. Der gemeinsame Wert ist
@@ -257,9 +261,9 @@ export default function PflegeImKreisPage() {
             Menschen ab 80 benötigen keinen Heimplatz. Ein niedriger Wert beweist deshalb für sich genommen keinen Mangel.
             Plätze zählen am Standort des Heims.
           </Text>
-          <Kasten augenbraue="Neuere Zahlen der Stadt" titel={`${anzahl(STADT_PLAETZE[2025])} vollstationäre Pflegeplätze am 15. Dezember 2025`}>
+          <Kasten augenbraue="Neuere Zahlen der Stadt" titel={`${anzahl(STADT_PLAETZE[2025])} vollstationäre Pflegeplätze am 15.\u00a0Dezember 2025`}>
             <Text>
-              Die Stadt München zählte am 15. Dezember 2025 insgesamt {anzahl(STADT_PLAETZE[2025])} vollstationäre
+              Die Stadt München zählte am 15.&nbsp;Dezember 2025 insgesamt {anzahl(STADT_PLAETZE[2025])} vollstationäre
               Pflegeplätze, gegenüber {anzahl(STADT_PLAETZE[2021])} Ende 2021. Diese kommunale Erhebung enthält auch feste
               Kurzzeitpflegeplätze. Ihre Gesamtzahl wird nicht mit den Dauerpflegeplätzen der bundesweiten Statistik zu einer
               gemeinsamen Zeitreihe verbunden. Quelle:{' '}
