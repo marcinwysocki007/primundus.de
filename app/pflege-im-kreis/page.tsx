@@ -67,6 +67,10 @@ const VERGLEICH = [
   { gebiet: 'Deutschland', wert: quote([DEUTSCHLAND]) },
 ]
 const abstandBund = Math.round((1 - VERGLEICH[0].wert / VERGLEICH[3].wert) * 10) * 10
+// Grafik und CSV unter /downloads und die Angabe „Ende 2023“ sind fest auf diesen Datenstand gebaut (Pressemitteilung
+// November 2026). Bei neuem Datenstand den Abschnitt, die Grafik (seo-reports/…/pressepaket-muenchen-2026-11-21/grafik/
+// baue_grafik.py) und die CSV von Hand neu bauen; bis dahin bricht der Build hier ab.
+if (STAND.sichtbar !== 'Dezember 2023') throw new Error('München im Vergleich: Grafik, CSV und „Ende 2023“ für den neuen Datenstand neu bauen')
 // Eigene Erhebung der Stadt (Marktbericht Pflege, Stichtag 15.12.): andere Abgrenzung als die Pflegestatistik,
 // enthält feste Kurzzeitpflegeplätze; deshalb eigene Zahlen, nie mit den Dauerpflegeplätzen verrechnet.
 const STADT_PLAETZE = { 2021: 7966, 2025: 7555 }
@@ -149,7 +153,7 @@ export default function PflegeImKreisPage() {
           ]}
           augenbraue={`Pflegestatistik · Stand ${STAND.sichtbar}`}
           titel={TITEL}
-          einleitung={`Die Tabelle zeigt für alle ${KENNZAHLEN.kreise} Kreise und kreisfreien Städte die Zahl der Pflegebedürftigen und den Anteil, der in der Pflegestatistik als zu Hause versorgt gilt. Dazu kommen die Dauerpflegeplätze der Pflegeheime je 100 Einwohner ab 80 und die Entwicklung seit ${STAND.vergleich}. Alle Zahlen stammen aus der amtlichen Pflegestatistik.`}
+          einleitung={`Die Tabelle zeigt für alle ${KENNZAHLEN.kreise} Kreise und kreisfreien Städte die Zahl der Pflegebedürftigen und den Anteil, der in der Pflegestatistik als zu Hause versorgt gilt. Dazu kommen die Dauerpflegeplätze der Pflegeheime je 100 Einwohner ab 80 und die Entwicklung seit ${STAND.vergleich}. Alle Kreiszahlen stammen aus der amtlichen Pflegestatistik.`}
           aktualisiert={AKTUALISIERT.sichtbar}
           lesezeit="6 Min."
         />
@@ -200,8 +204,13 @@ export default function PflegeImKreisPage() {
             {eineStelle(muenchen.d)} Dauerpflegeplätze, im Bund {eineStelle(DEUTSCHLAND.d)}. Das ist eine der drei niedrigsten
             Platzdichten der {KENNZAHLEN.kreise} Kreise; einen Mangel belegt das allein nicht. Plätze zählen dort, wo das Heim
             steht, und Heime nehmen auch Menschen aus anderen Kreisen auf. Deshalb gehört das Umland zum Vergleich: Der Landkreis
-            München hat {eineStelle(lkMuenchen.d)} Plätze je 100 Einwohner ab 80, Stadt und Landkreis zusammen haben{' '}
-            {eineStelle(Math.round(muenchenZusammen * 10) / 10)}.
+            München allein hat {eineStelle(lkMuenchen.d)} Plätze je 100 Einwohner ab 80, Stadt und Landkreis München zusammen
+            haben {eineStelle(Math.round(muenchenZusammen * 10) / 10)}. Den Vergleich mit allen acht Landkreisen der
+            Planungsregion zeigt der Abschnitt{' '}
+            <a href="#muenchen" className={LINK}>
+              München im Vergleich
+            </a>
+            .
           </Text>
         </div>
       </Sektion>
@@ -220,14 +229,14 @@ export default function PflegeImKreisPage() {
             width={2400}
             height={1620}
             loading="lazy"
-            alt={`Balkengrafik: Dauerpflegeplätze je 100 Einwohner ab 80, Ende 2023. ${VERGLEICH.map((v) => `${v.gebiet} ${eineStelle(v.wert)}`).join(', ')}.`}
+            alt={`Balkengrafik: Dauerpflegeplätze je 100 Einwohner ab 80, Ende 2023. ${VERGLEICH.map((v) => `${v.gebiet}: ${eineStelle(v.wert)}`).join('; ')}.`}
             className="h-auto w-full max-w-full rounded-[20px] bg-white shadow-lift"
           />
           <figcaption className="text-[14px] leading-[1.55] text-pm-mute">
             Vorhandene Plätze der vollstationären Dauerpflege je 100 Einwohner ab 80. Die Kennzahl ist kein Maß für einen
             konkreten Fehlbedarf. Auswertung: Primundus. Daten: Statistische Ämter des Bundes und der Länder, Regionaldatenbank
             Deutschland, Stand 2023, Lizenz{' '}
-            <a href="https://www.govdata.de/dl-de/by-2-0" rel="license noopener" className={LINK}>
+            <a href="https://www.govdata.de/dl-de/by-2-0" rel="license noopener" className={`${LINK} whitespace-nowrap`}>
               dl-de/by-2-0
             </a>
             . Grafik als{' '}
@@ -262,14 +271,14 @@ export default function PflegeImKreisPage() {
             Menschen ab 80 benötigen keinen Heimplatz. Ein niedriger Wert beweist deshalb für sich genommen keinen Mangel.
             Plätze zählen am Standort des Heims.
           </Text>
-          <Kasten augenbraue="Neuere Zahlen der Stadt" titel={`${anzahl(STADT_PLAETZE[2025])} vollstationäre Pflegeplätze am 15.\u00a0Dezember 2025`}>
+          <Kasten augenbraue="Neuere kommunale Entwicklung">
             <Text>
               Die Stadt München zählte am 15.&nbsp;Dezember 2025 insgesamt {anzahl(STADT_PLAETZE[2025])} vollstationäre
               Pflegeplätze, gegenüber {anzahl(STADT_PLAETZE[2021])} Ende 2021. Diese kommunale Erhebung enthält auch feste
               Kurzzeitpflegeplätze. Ihre Gesamtzahl wird nicht mit den Dauerpflegeplätzen der bundesweiten Statistik zu einer
               gemeinsamen Zeitreihe verbunden. Quelle:{' '}
               <a href={MARKTBERICHT_URL} rel="noopener" className={LINK}>
-                16. Marktbericht Pflege der Landeshauptstadt München
+                16.&nbsp;Marktbericht Pflege der Landeshauptstadt München
               </a>
               .
             </Text>
@@ -390,7 +399,7 @@ export default function PflegeImKreisPage() {
       <Sektion id="quellen" ton="weiss" augenbraue="Quellen und Zitieren" titel="Die Daten dürfen Sie mit Quellenangabe verwenden">
         <div className="flex max-w-[46rem] flex-col gap-6">
           <Text>
-            Die Zahlen stammen von den Statistischen Ämtern des Bundes und der Länder und stehen unter der{' '}
+            Die Zahlen zu Kreisen und Bund stammen von den Statistischen Ämtern des Bundes und der Länder und stehen unter der{' '}
             <a href="https://www.govdata.de/dl-de/by-2-0" rel="license noopener" className={LINK}>
               Datenlizenz Deutschland – Namensnennung – Version 2.0
             </a>
@@ -406,6 +415,13 @@ export default function PflegeImKreisPage() {
                 {t.name}
               </li>
             ))}
+            <li className="border-b border-pm-line py-3 text-[17px] leading-[1.6] text-pm-body">
+              Neuere Münchner Platzzahlen:{' '}
+              <a href={MARKTBERICHT_URL} rel="noopener" className={LINK}>
+                16.&nbsp;Marktbericht Pflege
+              </a>{' '}
+              der Landeshauptstadt München, Sozialreferat (Anlage zur Sitzungsvorlage 26-32 / V 01018)
+            </li>
           </ul>
           <Kasten augenbraue="Zitiervorschlag">
             <Text>
