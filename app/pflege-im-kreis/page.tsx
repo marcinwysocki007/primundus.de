@@ -11,14 +11,14 @@
 // Landkreis München, niedrigste und höchste Dichte), werden über ihren Kreisschlüssel gelesen.
 import type { Metadata } from 'next'
 import { KreisTabelle } from '@/components/pflege-kreise/KreisTabelle'
-import { Kasten, Punkte, RatgeberKopf, Text } from '@/components/vorlage/Ratgeber'
+import { Kasten, Punkte, RatgeberKopf, Tabelle, Text } from '@/components/vorlage/Ratgeber'
 import { SEKTION_H3, Sektion } from '@/components/vorlage/Sektion'
 import { aktualisiertAm } from '@/lib/lastmod'
 import { DEUTSCHLAND, KENNZAHLEN, KREISE, STAND, kreisNachAgs } from '@/lib/pflege-kreise'
 import { anzahl, eineStelle, inKreisen, prozent, prozentText, veraenderung } from '@/lib/pflege-kreise-format'
 import { ORG_ID, PERSON_MARTA_ID } from '@/lib/schema'
 
-const AKTUALISIERT = aktualisiertAm('pflege-im-kreis', '2. Oktober 2026')
+const AKTUALISIERT = aktualisiertAm('pflege-im-kreis', '21. November 2026')
 const URL = 'https://primundus.de/pflege-im-kreis'
 const CSV = '/downloads/pflege-im-kreis-2023.csv'
 const LINK = 'font-semibold text-pm-ink underline decoration-pm-taupe/40 underline-offset-4 hover:decoration-pm-taupe-ink transition-colors'
@@ -54,6 +54,24 @@ const lkMuenchen = kreisNachAgs('09184')!
 const muenchenZusammen = ((muenchen.dp + lkMuenchen.dp) / (muenchen.a80 + lkMuenchen.a80)) * 100
 const niedrigste = kreisNachAgs(KENNZAHLEN.niedrigsteD[0])!
 const hoechste = kreisNachAgs(KENNZAHLEN.hoechsteD[0])!
+// München im Vergleich (Pressemitteilung November 2026): Werte aus den Summen der Plätze und Einwohner, kein Mittel der
+// Kreiswerte. Umland = die acht Landkreise der Planungsregion München (Regionaler Planungsverband München).
+const UMLAND = ['09174', '09175', '09177', '09178', '09179', '09181', '09184', '09188'].map((ags) => kreisNachAgs(ags)!)
+const quote = (kreise: { dp: number; a80: number }[]) =>
+  (kreise.reduce((s, k) => s + k.dp, 0) / kreise.reduce((s, k) => s + k.a80, 0)) * 100
+const ZWEI = new Intl.NumberFormat('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+const VERGLEICH = [
+  { gebiet: 'Stadt München', wert: quote([muenchen]) },
+  { gebiet: 'Acht Landkreise der Planungsregion München ohne die Stadt', wert: quote(UMLAND) },
+  { gebiet: 'Stadt und acht Landkreise zusammen', wert: quote([muenchen, ...UMLAND]) },
+  { gebiet: 'Deutschland', wert: quote([DEUTSCHLAND]) },
+]
+const abstandBund = Math.round((1 - VERGLEICH[0].wert / VERGLEICH[3].wert) * 10) * 10
+// Eigene Erhebung der Stadt (Marktbericht Pflege, Stichtag 15.12.): andere Abgrenzung als die Pflegestatistik,
+// enthält feste Kurzzeitpflegeplätze; deshalb eigene Zahlen, nie mit den Dauerpflegeplätzen verrechnet.
+const STADT_PLAETZE = { 2021: 7966, 2025: 7555 }
+const MARKTBERICHT_URL = 'https://ru.muenchen.de/2026/180/16-Marktbericht-Pflege-Eigenanteile-weiter-gestiegen-126154'
+const GRAFIK = '/downloads/dauerpflegeplaetze-muenchen-2023'
 const zuHause = KREISE.map((k) => k.zh)
 const zhMin = Math.min(...zuHause)
 const zhMax = Math.max(...zuHause)
@@ -188,6 +206,73 @@ export default function PflegeImKreisPage() {
       </Sektion>
 
       <Sektion
+        id="muenchen"
+        ton="shell"
+        augenbraue="München, Ende 2023"
+        titel="München im Vergleich"
+        einleitung={`Ende 2023 kamen in München auf 100 Einwohner ab 80 Jahren ${eineStelle(muenchen.d)} Dauerpflegeplätze. Bundesweit waren es ${eineStelle(DEUTSCHLAND.d)}. Die Münchner Platzdichte lag damit rund ${abstandBund} Prozent unter dem Bundesdurchschnitt. Auch Stadt und die acht Landkreise der Planungsregion München lagen gemeinsam unter dem Bundeswert.`}
+      >
+        <figure className="flex flex-col gap-3">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={`${GRAFIK}.png`}
+            width={2400}
+            height={1620}
+            loading="lazy"
+            alt={`Balkengrafik: Dauerpflegeplätze je 100 Einwohner ab 80, Ende 2023. ${VERGLEICH.map((v) => `${v.gebiet} ${eineStelle(v.wert)}`).join(', ')}.`}
+            className="h-auto w-full max-w-full rounded-[20px] bg-white shadow-lift"
+          />
+          <figcaption className="text-[14px] leading-[1.55] text-pm-mute">
+            Vorhandene Plätze der vollstationären Dauerpflege je 100 Einwohner ab 80. Die Kennzahl ist kein Maß für einen
+            konkreten Fehlbedarf. Auswertung: Primundus. Daten: Statistische Ämter des Bundes und der Länder, Regionaldatenbank
+            Deutschland, Stand 2023, dl-de/by-2-0. Grafik als{' '}
+            <a href={`${GRAFIK}.png`} download className={LINK}>
+              PNG
+            </a>{' '}
+            oder{' '}
+            <a href={`${GRAFIK}.svg`} download className={LINK}>
+              SVG
+            </a>
+            , die vier Werte als{' '}
+            <a href={`${GRAFIK}-werte.csv`} download className={LINK}>
+              CSV
+            </a>
+            .
+          </figcaption>
+        </figure>
+
+        <div className="mt-10 flex max-w-[46rem] flex-col gap-6">
+          <Tabelle
+            kopf={['Gebiet', 'Dauerpflegeplätze je 100 Einwohner ab 80', 'Datenstand']}
+            zeilen={VERGLEICH.map((v) => [v.gebiet, ZWEI.format(v.wert), 'Ende 2023'])}
+          />
+          <Text>
+            Die Vergleichswerte werden aus den jeweiligen Summen der Plätze und Einwohner berechnet. Der gemeinsame Wert ist
+            kein einfacher Durchschnitt der einzelnen Kreiswerte. Zum Umland zählen die Landkreise Dachau, Ebersberg, Erding,
+            Freising, Fürstenfeldbruck, Landsberg am Lech, München und Starnberg.
+          </Text>
+          <Text>
+            Die Kennzahl beschreibt vorhandene Dauerpflegeplätze im Verhältnis zur Bevölkerung ab 80. Sie misst weder den
+            tatsächlichen Pflegebedarf noch freie Plätze oder Wartezeiten. Auch unter 80-Jährige nutzen Pflegeheime; viele
+            Menschen ab 80 benötigen keinen Heimplatz. Ein niedriger Wert beweist deshalb für sich genommen keinen Mangel.
+            Plätze zählen am Standort des Heims.
+          </Text>
+          <Kasten augenbraue="Neuere Zahlen der Stadt" titel={`${anzahl(STADT_PLAETZE[2025])} vollstationäre Pflegeplätze am 15. Dezember 2025`}>
+            <Text>
+              Die Stadt München zählte am 15. Dezember 2025 insgesamt {anzahl(STADT_PLAETZE[2025])} vollstationäre
+              Pflegeplätze, gegenüber {anzahl(STADT_PLAETZE[2021])} Ende 2021. Diese kommunale Erhebung enthält auch feste
+              Kurzzeitpflegeplätze. Ihre Gesamtzahl wird nicht mit den Dauerpflegeplätzen der bundesweiten Statistik zu einer
+              gemeinsamen Zeitreihe verbunden. Quelle:{' '}
+              <a href={MARKTBERICHT_URL} rel="noopener" className={LINK}>
+                16. Marktbericht Pflege der Landeshauptstadt München
+              </a>
+              .
+            </Text>
+          </Kasten>
+        </div>
+      </Sektion>
+
+      <Sektion
         id="alle-kreise"
         ton="weiss"
         breite="wide"
@@ -286,7 +371,8 @@ export default function PflegeImKreisPage() {
               title: <span id="methodik-rundung">Rundung</span>,
               desc: (
                 <>
-                  Anteile und Plätze je 100 Einwohner sind auf eine Nachkommastelle gerundet, Veränderungen aus den
+                  Anteile und Plätze je 100 Einwohner sind auf eine Nachkommastelle gerundet, in der Tabelle zu München
+                  auf zwei, Veränderungen aus den
                   ungerundeten Zahlen berechnet. Leere Felder in der Tabelle zum Herunterladen sind in der Quelle aus Gründen
                   der Geheimhaltung gesperrt.
                 </>
@@ -329,6 +415,14 @@ export default function PflegeImKreisPage() {
             die{' '}
             <a href="/kontakt" className={LINK}>
               Kontaktseite
+            </a>
+            . Für Redaktionen: Marta Kapcio, Pflegeberaterin, Telefon{' '}
+            <a href="tel:+4989200000830" className={LINK}>
+              089 200 000 830
+            </a>
+            , E-Mail{' '}
+            <a href="mailto:info@primundus.de" className={LINK}>
+              info@primundus.de
             </a>
             .
           </Text>

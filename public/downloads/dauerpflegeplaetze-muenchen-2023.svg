@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 810" width="1200" height="810" role="img" aria-labelledby="titel beschr" font-family="'Noto Sans', Arial, Helvetica, sans-serif">
+<title id="titel">Dauerpflegeplätze je 100 Einwohner ab 80, Ende 2023</title>
+<desc id="beschr">Stadt München: 8,7; Acht Landkreise der Planungsregion München (ohne die Stadt): 11,6; Stadt und acht Landkreise zusammen: 10,3; Deutschland: 14,5</desc>
+<rect width="1200" height="810" fill="#FFFFFF"/>
+<text x="56" y="82" font-size="40" font-weight="700" fill="#1C1C1C">Dauerpflegeplätze je 100 Einwohner ab 80</text>
+<text x="56" y="124" font-size="26" fill="#2E2E2E">Ende 2023</text>
+<line x1="56" y1="176" x2="56" y2="598" stroke="#E5E3DF" stroke-width="2"/>
+<text x="56" y="626" font-size="20" fill="#6E6A64" text-anchor="middle">0</text>
+<line x1="356" y1="176" x2="356" y2="598" stroke="#E5E3DF" stroke-width="1.5"/>
+<text x="356" y="626" font-size="20" fill="#6E6A64" text-anchor="middle">5</text>
+<line x1="656" y1="176" x2="656" y2="598" stroke="#E5E3DF" stroke-width="1.5"/>
+<text x="656" y="626" font-size="20" fill="#6E6A64" text-anchor="middle">10</text>
+<line x1="956" y1="176" x2="956" y2="598" stroke="#E5E3DF" stroke-width="1.5"/>
+<text x="956" y="626" font-size="20" fill="#6E6A64" text-anchor="middle">15</text>
+<text x="56" y="198" font-size="24" font-weight="700" fill="#1C1C1C">Stadt München</text>
+<path d="M56,210 H576.1479695691233 Q580.1479695691233,210 580.1479695691233,214 V252 Q580.1479695691233,256 576.1479695691233,256 H56 Z" fill="#6B5A44"/>
+<text x="594.1479695691233" y="243" font-size="30" font-weight="700" fill="#1C1C1C">8,7</text>
+<text x="56" y="310" font-size="24" font-weight="400" fill="#2E2E2E">Acht Landkreise der Planungsregion München (ohne die Stadt)</text>
+<path d="M56,322 H746.784454540044 Q750.784454540044,322 750.784454540044,326 V364 Q750.784454540044,368 746.784454540044,368 H56 Z" fill="#C9BFB2"/>
+<text x="764.784454540044" y="355" font-size="30" font-weight="400" fill="#1C1C1C">11,6</text>
+<text x="56" y="422" font-size="24" font-weight="400" fill="#2E2E2E">Stadt und acht Landkreise zusammen</text>
+<path d="M56,434 H667.2868064275156 Q671.2868064275156,434 671.2868064275156,438 V476 Q671.2868064275156,480 667.2868064275156,480 H56 Z" fill="#C9BFB2"/>
+<text x="685.2868064275156" y="467" font-size="30" font-weight="400" fill="#1C1C1C">10,3</text>
+<text x="56" y="534" font-size="24" font-weight="400" fill="#2E2E2E">Deutschland</text>
+<path d="M56,546 H920.6259549945597 Q924.6259549945597,546 924.6259549945597,550 V588 Q924.6259549945597,592 920.6259549945597,592 H56 Z" fill="#C9BFB2"/>
+<text x="938.6259549945597" y="579" font-size="30" font-weight="400" fill="#1C1C1C">14,5</text>
+<text x="56" y="672" font-size="17" fill="#6E6A64">Vorhandene Plätze der vollstationären Dauerpflege je 100 Einwohner ab 80. Die Kennzahl ist kein Maß für einen konkreten Fehlbedarf.</text>
+<text x="56" y="698" font-size="17" fill="#6E6A64">Acht Landkreise: Dachau, Ebersberg, Erding, Freising, Fürstenfeldbruck, Landsberg am Lech, München, Starnberg.</text>
+<text x="56" y="724" font-size="17" fill="#6E6A64">Daten: © Statistische Ämter des Bundes und der Länder, Regionaldatenbank Deutschland, Tabellen 22411-01-02-4 und 12411-09-01-4,</text>
+<text x="56" y="750" font-size="17" fill="#6E6A64">Stand 2023, Lizenz dl-de/by-2-0 (govdata.de/dl-de/by-2-0). Werte je 100 Einwohner ab 80 berechnet.</text>
+<text x="56" y="776" font-size="17" fill="#6E6A64">Auswertung und Grafik: Primundus.</text>
+</svg>

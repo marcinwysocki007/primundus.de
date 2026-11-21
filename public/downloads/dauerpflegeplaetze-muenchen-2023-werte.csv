@@ -1,0 +1,7 @@
+﻿Gebiet;Dauerpflegeplaetze;Einwohner_ab_80;Dauerpflegeplaetze_je_100_ab_80;Datenstand
+Stadt München;7682;87937;8,74;Ende 2023
+Acht Landkreise der Planungsregion München (ohne die Stadt);11674;100814;11,58;Ende 2023
+Stadt und acht Landkreise zusammen;19356;188751;10,25;Ende 2023
+Deutschland;874562;6041003;14,48;Ende 2023
+# Quelle: © Statistische Ämter des Bundes und der Länder, Deutschland, 2026, Regionaldatenbank Deutschland, Tabellen 22411-01-02-4 (verfügbare Plätze in Pflegeheimen mit vollstationärer Dauerpflege, Stichtag 15.12.2023) und 12411-09-01-4 (Bevölkerung ab 80 = 80-85 + 85-90 + 90-95 + 95+, Stichtag 31.12.2023), Lizenz dl-de/by-2-0 (https://www.govdata.de/dl-de/by-2-0).
+# Bearbeitung: Primundus (https://primundus.de/pflege-im-kreis). Werte je 100 Einwohner ab 80 aus den Summen der Plätze und Einwohner berechnet, kein Mittelwert der Kreiswerte. Acht Landkreise der Planungsregion München: Dachau, Ebersberg, Erding, Freising, Fürstenfeldbruck, Landsberg am Lech, München, Starnberg.
