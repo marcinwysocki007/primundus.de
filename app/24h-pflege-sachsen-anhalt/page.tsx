@@ -106,7 +106,7 @@ export default function Page() {
           titel="24-Stunden-Pflege in Sachsen-Anhalt: Betreuung zu Hause, Kosten und Zuschüsse"
           einleitungTitel="Zu Hause bleiben in Sachsen-Anhalt"
           einleitung={<>Ob Altbau in Halle, Einfamilienhaus in Magdeburg oder Hof in der Altmark: In Sachsen-Anhalt sind die Wege zu Kindern und Heimen oft weit — das Zuhause aber ist nah. Eine Betreuungskraft von Primundus zieht mit ein und ist bei Bedarf auch nachts da, damit niemand es verlassen muss. Täglich kündbar, rechtssicher, Anreise in 3 Tagen möglich.</>}
-          aktualisiert="15. Oktober 2026"
+          aktualisiert="28. November 2026"
           lesezeit="6 Min."
           knopf={{ href: 'https://kostenrechner.primundus.de/?start=1&src=ort-sachsen-anhalt', text: 'Preis & Betreuungskräfte ansehen' }}
           knopfOben
@@ -129,7 +129,7 @@ export default function Page() {
             <Punkte
               punkte={[
                 { title: 'Eigenes Zuhause', desc: 'Vertraute Umgebung bleibt — kein Heimumzug' },
-                { title: '1:1-Betreuung', desc: 'Eine Kraft, ein Mensch — keine wechselnden Gesichter' },
+                { title: '1:1-Betreuung', desc: 'Eine Kraft, ein Mensch — keine wechselnden Schichten. Die Betreuungskräfte wechseln sich in der Regel alle 6 bis 8 Wochen ab, und Sie wählen jedes Mal selbst aus.' },
                 { title: 'Nachts im Haus', desc: 'Da, wenn nachts Hilfe gebraucht wird' },
               ]}
             />
@@ -143,7 +143,7 @@ export default function Page() {
                 { title: 'Familie kann nicht immer da sein', desc: 'Beruf, eigene Kinder, Entfernung — Angehörige wollen helfen, aber nicht rund um die Uhr' },
                 { title: 'Pflegeheim ist keine Option', desc: 'Das eigene Zuhause, die gewohnten Möbel, der Garten — das soll bleiben' },
                 { title: 'Nächtliche Unsicherheit', desc: 'Stürze, Toilettengänge, Orientierungslosigkeit — nachts ist niemand da' },
-                { title: 'Demenz oder Orientierungsprobleme', desc: 'Vertraute Ansprechpartnerin nötig — keine wechselnden Gesichter' },
+                { title: 'Demenz oder Orientierungsprobleme', desc: 'Vertraute Ansprechpartnerin nötig — keine wechselnden Schichten. Die Betreuungskräfte wechseln sich in der Regel alle 6 bis 8 Wochen ab, und Sie wählen jedes Mal selbst aus.' },
                 { title: 'Nach Krankenhausaufenthalt', desc: 'Nach OP oder Schlaganfall: Wochen intensiver Unterstützung überbrücken' },
               ]}
             />

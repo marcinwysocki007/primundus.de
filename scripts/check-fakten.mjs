@@ -192,6 +192,10 @@ const STALE = [
   // Startseite: „Eine Bezugsperson … keine wechselnden Schichten.“ ohne den Wechsel alle 6 bis 8 Wochen (/nachteile-24h-pflege).
   ['„keine wechselnden Schichten“ ohne den Wechsel alle 6 bis 8 Wochen',
     /keine\s+wechselnden\s+Schichten\.['"`]/g, { ohneKommentare: true }],
+  // S8 (28.11.2026): 13 Bundesland-Seiten versprachen zweimal „keine wechselnden Gesichter“; die Betreuungskraft wechselt
+  // in der Regel alle 6 bis 8 Wochen. Wortlaut jetzt wie S7.
+  ['„keine wechselnden Gesichter“ (Wechsel in der Regel alle 6 bis 8 Wochen)',
+    /keine\s+wechselnden\s+Gesichter/gi, { ohneKommentare: true }],
 ]
 
 // Zeilen, die nur Kommentar sind (// …, * … in Blockkommentaren, {/* … in JSX)
