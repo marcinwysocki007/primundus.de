@@ -45,11 +45,11 @@ const SECTIONS = [
 
 export const metadata: Metadata = {
   title: '24-Stunden-Pflege zu Hause: Grenzen, Kosten, Erfahrungen',
-  description: 'Eine Betreuungskraft zieht ein und hilft im Alltag, ab 2.150 € im Monat. Hier steht auch, was sie nicht leisten kann. 6× Testsieger Die Welt.',
+  description: 'Eine Betreuungskraft zieht ein und hilft im Alltag. Hier steht auch, was sie nicht leisten kann, und was Familien erleben. 6× Testsieger Die Welt.',
   alternates: { canonical: 'https://primundus.de/24-stunden-pflege' },
   openGraph: {
     title: '24-Stunden-Pflege zu Hause: Grenzen, Kosten, Erfahrungen',
-    description: 'Eine Betreuungskraft zieht ein und hilft im Alltag, ab 2.150 € im Monat. Hier steht auch, was sie nicht leisten kann. 6× Testsieger Die Welt.',
+    description: 'Eine Betreuungskraft zieht ein und hilft im Alltag. Hier steht auch, was sie nicht leisten kann, und was Familien erleben. 6× Testsieger Die Welt.',
     url: 'https://primundus.de/24-stunden-pflege',
     siteName: 'Primundus',
     locale: 'de_DE',
