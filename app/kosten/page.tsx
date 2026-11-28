@@ -705,6 +705,14 @@ export default function Kosten() {
               { href: '/foerderungen-nach-bundesland', text: 'Förderungen nach Bundesland' },
               { href: '/kurzzeitpflege', text: 'Kurzzeitpflege nutzen' },
             ]} />
+            {/* 28.11.2026: Diese vier Ziele standen in den gestrichenen Abschnitten „Kosten nach Pflegegrad“ und „Eigenanteil
+                senken“ (Neufassung). Interne Links fallen nie weg (Memory interne-linklisten-nicht-kuerzen), Ankertexte wie bisher. */}
+            <MehrDazu label="Pflegegrad und Umbau:" links={[
+              { href: '/pflegegrade', text: 'Alle Pflegegrade 2026' },
+              { href: '/pflegegrad-beantragen', text: 'Pflegegrad beantragen' },
+              { href: '/pflegegrad-erhoehen', text: 'Pflegegrad erhöhen' },
+              { href: '/wohnraumanpassung-foerderung', text: 'Wohnraumanpassung: Förderung' },
+            ]} />
             <MehrDazu label="Vergleiche:" links={[
               { href: '/pflegeheim-kosten-deutschland', text: 'Pflegeheim-Kosten Deutschland' },
               { href: '/pflegeheim-kosten-deutschland', text: 'Pflegeheim-Kosten je Bundesland' },
