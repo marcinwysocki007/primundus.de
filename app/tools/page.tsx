@@ -37,7 +37,7 @@ const FRAGEN = [
   },
   {
     q: 'Was kostet 24-Stunden-Pflege nach Abzug aller Zuschüsse?',
-    a: 'Bei Primundus kostet die Betreuung ab 2.150 € im Monat. Nach Pflegegeld, Entlastungsbudget und Steuerermäßigung bleiben bei Pflegegrad 3 ab ca. 923 € im Monat selbst zu tragen (Pflegegrad 2: ab ca. 1.175 €, Pflegegrad 5: ab ca. 582 €).',
+    a: 'Bei Primundus kostet die Betreuung ab 2.150 € im Monat. Nach Pflegegeld, Entlastungsbudget und Steuerermäßigung bleiben bei Pflegegrad 3 ab ca. 923 € im Monat selbst zu tragen (Pflegegrad 2: ab ca. 1.175 €). Bei Pflegegrad 5 ist das Pflegegeld mit 990 € am höchsten, die Betreuung kostet etwas mehr als der Grundpreis; Ihren Eigenanteil zeigt der Rechner.',
   },
   {
     q: 'Kann ich gleichzeitig Pflegegeld und eine Betreuungskraft haben?',

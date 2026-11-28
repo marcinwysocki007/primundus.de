@@ -169,6 +169,29 @@ const STALE = [
   ['„rund um die Uhr“ versprochen (Martin 14.09.2026: „wohnt mit im Haus, bei Bedarf auch nachts vor Ort“)',
     /Sie\s+ist\s+rund\s+um\s+die\s+Uhr\s*\n?\s*erreichbar|Kraft,\s+die\s+rund\s+um\s+die\s+Uhr\s+im\s+Haus\s+ist|persönliche\s+Betreuung\s+rund\s+um\s+die\s+Uhr|Begleitung\s+—\s+rund\s+um\s+die\s+Uhr/gi,
     { ohneKommentare: true }],
+  // Sofortpaket Sachfehler 28.11.2026 (Inhaltsprüfung nach dem Core-Update,
+  // seo-reports/analysen/core-update-2026-11/2-inhaltspruefung.md, S1–S3, S6, S7).
+  // KfW 455-B: „Diesen Zuschuss können Sie nicht mehr beantragen“ (kfw.de/455-B, gelesen 28.11.2026; Meldung vom 31.07.2026:
+  // Mittel für 2026 vollständig belegt). Die Seite /eigenanteil-24h-pflege-senken nannte „bis zu 4.000 € Zuschuss“.
+  ['KfW 455-B mit Zuschussbetrag (Anträge seit 31.07.2026 gestoppt, nie „bis zu 4.000 €“)',
+    /455[\s-]?B[^.\n]{0,60}\d\.\d{3}\s*(?:€|Euro)|KfW[^.\n]{0,60}4\.000\s*(?:€|Euro)\s+Zuschuss/g, { ohneKommentare: true }],
+  // Preisregel: Beim Pflegegrad 5 steht kein Eigenanteil (582 € = 2.200 € PG-5-Preis minus Zuschüsse). Wortlaut wie auf /kosten:
+  // „… die Betreuung kostet etwas mehr als der Grundpreis; Ihren Eigenanteil zeigt der Rechner.“
+  ['Preisregel: Eigenanteil bei Pflegegrad 5 beziffert (582 €; den Betrag zeigt der Rechner)',
+    /(?:Pflegegrad|PG)\s*5\s*:?\s*(?:bleiben\s+|sind\s+es\s+)?ab\s+(?:ca\.\s+)?\d{3}\s*(?:€|Euro)|\b582\s*(?:€|Euro)/g, { ohneKommentare: true }],
+  // § 45b SGB XI ist der Entlastungsbetrag (131 €); das Entlastungsbudget (3.539 €) ist der Gemeinsame Jahresbetrag nach § 42a.
+  // Stand auf allen Ortsseiten (OrtLanding, OrtKosten): „Entlastungsbudget … nach § 39 und § 45b SGB XI“.
+  ['Entlastungsbudget mit § 45b belegt (Gemeinsamer Jahresbetrag = § 42a SGB XI)',
+    /Entlastungsbudget[^.;\n]{0,80}?§\s*45\s*b\b|§\s*39\s+und\s+§\s*45\s*b\b/g, { ohneKommentare: true }],
+  // Die Betreuung setzt keinen Pflegegrad voraus; Pflegegeld und Entlastungsbudget gibt es ab Pflegegrad 2 (/kosten, /ratgeber).
+  ['24-Stunden-Pflege „geeignet ab Pflegegrad 2“ (auch ohne Pflegegrad möglich, Zuschüsse ab Pflegegrad 2)',
+    /geeignet\s+ab\s+(?:Pflegegrad|PG)\s*2/gi, { ohneKommentare: true }],
+  // Behandlungspflege ist häusliche Krankenpflege (§ 37 SGB V) auf ärztliche Verordnung und bleibt beim Pflegedienst.
+  ['Behandlungspflege „nur mit nachgewiesener Qualifikation“ durch die Betreuungskraft (bleibt beim Pflegedienst, § 37 SGB V)',
+    /nur\s+mit\s+nachgewiesener\s+Qualifikation/gi, { ohneKommentare: true }],
+  // Startseite: „Eine Bezugsperson … keine wechselnden Schichten.“ ohne den Wechsel alle 6 bis 8 Wochen (/nachteile-24h-pflege).
+  ['„keine wechselnden Schichten“ ohne den Wechsel alle 6 bis 8 Wochen',
+    /keine\s+wechselnden\s+Schichten\.['"`]/g, { ohneKommentare: true }],
 ]
 
 // Zeilen, die nur Kommentar sind (// …, * … in Blockkommentaren, {/* … in JSX)

@@ -97,7 +97,7 @@ export function OrtKostenLanding({ slug, ort, land, src }: { slug: string; ort: 
       </div>
       <p className="mt-6 max-w-[44rem] text-[14.5px] leading-[1.6] text-pm-mute">
         Pflegeheim: Eigenanteil im ersten Heimjahr {heimWo}, vdek, Stand 1. Juli 2026. Zuschüsse zu Hause: Pflegegeld {eur(PFLEGEGELD[3])} nach
-        § 37 SGB XI, Entlastungsbudget anteilig ca. {eur(KOSTEN_ZAHLEN.budgetMonat)} nach § 39 und § 45b SGB XI, Steuerermäßigung bis {eur(KOSTEN_ZAHLEN.steuerMonat)} nach
+        § 37 SGB XI, Entlastungsbudget anteilig ca. {eur(KOSTEN_ZAHLEN.budgetMonat)} nach § 42a SGB XI, Steuerermäßigung bis {eur(KOSTEN_ZAHLEN.steuerMonat)} nach
         § 35a EStG — eine Person, Pflegegrad 3. Der Eigenanteil im Heim und die Zuschüsse zu Hause sind verschiedene Größen:
         Was zu Hause nach Zuschüssen bei Ihnen bleibt, zeigt der Kostenrechner.
       </p>

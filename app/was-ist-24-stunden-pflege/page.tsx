@@ -12,7 +12,7 @@ import { KurzAntwort } from '@/components/KurzAntwort'
 import { aktualisiertAm } from '@/lib/lastmod'
 import { PERSON_MARTA_ID } from '@/lib/schema'
 
-const AKTUALISIERT = aktualisiertAm('was-ist-24-stunden-pflege', '27. Oktober 2026')
+const AKTUALISIERT = aktualisiertAm('was-ist-24-stunden-pflege', '28. November 2026')
 
 const SECTIONS = [
   { id: 'leistungen',  title: 'Was leistet eine Betreuungskraft?' },
@@ -127,7 +127,7 @@ const schemaMarkup = [
       {
         '@type': 'Question',
         name: 'Für welche Pflegesituationen ist 24h-Pflege geeignet?',
-        acceptedAnswer: { '@type': 'Answer', text: '24h-Pflege ist geeignet ab Pflegegrad 2 — für Demenz, Alzheimer, nach Schlaganfall oder Operation, bei Parkinson, MS, Herzinsuffizienz, eingeschränkter Mobilität und Sturzrisiko.' },
+        acceptedAnswer: { '@type': 'Answer', text: '24h-Pflege ist geeignet für Demenz, Alzheimer, nach Schlaganfall oder Operation, bei Parkinson, MS, Herzinsuffizienz, eingeschränkter Mobilität und Sturzrisiko. Sie funktioniert überall dort, wo kontinuierliche Präsenz wichtiger ist als stationäre medizinische Versorgung. Ein Pflegegrad ist dafür nicht nötig; Pflegegeld und Entlastungsbudget zahlt die Pflegekasse ab Pflegegrad 2.' },
       },
       {
         '@type': 'Question',
@@ -196,7 +196,7 @@ export default function WasIst24StundenPflege() {
             ]}
           >
             <Text>
-              <strong>Nicht enthalten:</strong> Medizinische Behandlungspflege (z.B. Verbandswechsel, Injektionen) darf die Betreuungskraft nur mit nachgewiesener Qualifikation leisten. In diesen Fällen arbeitet sie mit einem ambulanten Pflegedienst zusammen.
+              <strong>Nicht enthalten:</strong> Medizinische Behandlungspflege (z.B. Verbandswechsel, Injektionen) bleibt beim ambulanten Pflegedienst; auf ärztliche Verordnung zahlt die Krankenkasse.
             </Text>
             <MehrDazu
               label="Alle Leistungen im Detail:"
@@ -309,7 +309,7 @@ export default function WasIst24StundenPflege() {
                 { q: 'Ist 24-Stunden-Pflege legal?', a: 'Ja — über eine seriöse Agentur im Entsendemodell ist 24h-Pflege absolut legal. Die A1-Bescheinigung belegt die Sozialversicherung im Heimatland. Scheinselbstständigkeit ist dagegen strafbar und kann zu hohen Nachzahlungen von Sozialabgaben führen.' },
                 { q: 'Was ist der Unterschied zwischen 24h-Pflege und Pflegeheim?', a: 'Im Pflegeheim beträgt der Eigenanteil im Bundesdurchschnitt 3.364 Euro pro Monat (Quelle: vdek-Auswertung, Stand 1. Juli 2026) — ohne individuelle Eins-zu-eins-Betreuung und ohne die vertraute Umgebung. Bei der 24h-Pflege bleibt der Mensch zuhause, erhält persönliche Eins-zu-eins-Betreuung und zahlt oft vergleichbare oder geringere Gesamtkosten.' },
                 { q: 'Wie schnell kann eine 24h-Betreuung beginnen?', a: 'Mit Primundus ist eine Anreise in 3 Tagen möglich: Preis und passende Betreuungskräfte sehen Sie sofort online, Bewerbungen kommen am selben Werktag — täglich kündbar, taggenaue Abrechnung.' },
-                { q: 'Für welche Pflegesituationen ist 24h-Pflege geeignet?', a: '24h-Pflege ist geeignet ab Pflegegrad 2 — für Demenz, Alzheimer, nach Schlaganfall oder Operation, bei Parkinson, MS, Herzinsuffizienz, eingeschränkter Mobilität und Sturzrisiko. Sie funktioniert überall dort, wo kontinuierliche Präsenz wichtiger ist als stationäre medizinische Versorgung.' },
+                { q: 'Für welche Pflegesituationen ist 24h-Pflege geeignet?', a: '24h-Pflege ist geeignet für Demenz, Alzheimer, nach Schlaganfall oder Operation, bei Parkinson, MS, Herzinsuffizienz, eingeschränkter Mobilität und Sturzrisiko. Sie funktioniert überall dort, wo kontinuierliche Präsenz wichtiger ist als stationäre medizinische Versorgung. Ein Pflegegrad ist dafür nicht nötig; Pflegegeld und Entlastungsbudget zahlt die Pflegekasse ab Pflegegrad 2.' },
                 { q: 'Was ist der Unterschied zwischen Verhinderungspflege und Entlastungsbudget?', a: 'Seit Juli 2025 gibt es kein getrenntes Budget mehr für Verhinderungspflege und Kurzzeitpflege — beide wurden im gemeinsamen Entlastungsbudget von 3.539 Euro pro Jahr zusammengeführt. Der monatliche Entlastungsbetrag von 131 Euro ist davon getrennt und kann zusätzlich für anerkannte Betreuungsleistungen eingesetzt werden.' },
               ]}
             />

@@ -9,7 +9,7 @@ import { ArticleTOC } from '@/components/ArticleTOC'
 import { aktualisiertAm } from '@/lib/lastmod'
 import { PERSON_MARTA_ID } from '@/lib/schema'
 
-const AKTUALISIERT = aktualisiertAm('eigenanteil-24h-pflege-senken', '25. Oktober 2026')
+const AKTUALISIERT = aktualisiertAm('eigenanteil-24h-pflege-senken', '28. November 2026')
 
 const SECTIONS = [
   { id: 'uebersicht', title: 'Alle Stellschrauben' },
@@ -173,7 +173,7 @@ export default function EigenanteilSenken() {
             <Punkte
               punkte={[
                 { title: 'Wohnraumanpassung — bis 4.180 € je Maßnahme', desc: 'Treppenlift, Badumbau, Türverbreiterung, Rampen — die Pflegekasse übernimmt bis zu 4.180 € je wohnumfeldverbessernder Maßnahme. Bei mehreren Pflegebedürftigen im Haushalt kumulierbar.' },
-                { title: 'KfW-Förderung Barrierefrei', desc: 'Zusätzlich zur Kassenleistung gibt es KfW-Förderdarlehen und -Zuschüsse für barrierefreien Umbau. KfW Programm 455-B: bis zu 4.000 € Zuschuss pro Wohneinheit.' },
+                { title: 'KfW-Förderung Barrierefrei', desc: 'Zusätzlich zur Kassenleistung gibt es KfW-Förderdarlehen für barrierefreien Umbau. Den KfW-Zuschuss 455-B können Sie derzeit nicht beantragen, die Mittel für 2026 sind vergeben.' },
                 { title: 'Hilfsmittel auf Kassenrezept', desc: 'Rollstuhl, Pflegebett, Toilettenstuhl, Duschhocker — können auf Rezept vom Hausarzt von der Krankenkasse bezahlt werden. Eigenanteil oft nur 10 € pro Hilfsmittel.' },
               ]}
             />

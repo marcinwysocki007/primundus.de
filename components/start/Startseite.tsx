@@ -142,7 +142,7 @@ export function SoFunktionierts() {
 // ── 5. Was ist 24-Stunden-Pflege? ───────────────────────────────────────────────────────────
 const KONZEPT = [
   { titel: 'Leben zu Hause', text: 'Ihr Angehöriger bleibt in seiner vertrauten Umgebung, mit seinen Möbeln, Erinnerungen und Gewohnheiten.' },
-  { titel: 'Persönliche Betreuung', text: 'Eine Bezugsperson, die sich nur um Ihren Angehörigen kümmert – keine wechselnden Schichten.' },
+  { titel: 'Persönliche Betreuung', text: 'Eine Bezugsperson, die sich nur um Ihren Angehörigen kümmert – keine wechselnden Schichten. Die Betreuungskräfte wechseln sich in der Regel alle 6 bis 8 Wochen ab, und Sie wählen jedes Mal selbst aus.' },
   { titel: 'Flexible Gestaltung', text: 'Der Tagesablauf richtet sich nach den Bedürfnissen und Wünschen Ihres Angehörigen.' },
   { titel: 'Entlastung für Familien', text: 'Sie können sich als Angehöriger zurücklehnen und wieder Zeit für sich selbst haben.' },
 ]

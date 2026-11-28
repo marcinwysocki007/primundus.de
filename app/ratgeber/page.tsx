@@ -32,7 +32,7 @@ const FRAGEN = [
   },
   {
     q: 'Welcher Pflegegrad ist für 24-Stunden-Pflege erforderlich?',
-    a: 'Keiner: Eine Betreuungskraft können Sie auch ohne Pflegegrad beauftragen. Pflegegeld und Entlastungsbudget gibt es ab Pflegegrad 2, und je höher der Pflegegrad, desto mehr zahlt die Pflegekasse. Bei Pflegegrad 5 bleiben ab ca. 582 Euro im Monat selbst zu tragen.',
+    a: 'Keiner: Eine Betreuungskraft können Sie auch ohne Pflegegrad beauftragen. Pflegegeld und Entlastungsbudget gibt es ab Pflegegrad 2, und je höher der Pflegegrad, desto mehr zahlt die Pflegekasse. Bei Pflegegrad 5 ist das Pflegegeld mit 990 Euro am höchsten, die Betreuung kostet etwas mehr als der Grundpreis; Ihren Eigenanteil zeigt der Rechner.',
   },
   {
     q: 'Wie finde ich einen seriösen Anbieter für 24-Stunden-Pflege?',
