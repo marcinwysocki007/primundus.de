@@ -20,8 +20,10 @@ export function GrafikRahmen({ titel, quelle, children }: { titel: ReactNode; qu
 
 const euro = (n: number) => n.toLocaleString('de-DE') + ' €'
 
-/** Wer zahlt was: je Pflegegrad ein Balken, der den Monatspreis in Pflegegeld, Entlastungsbudget, Steuer und Eigenanteil teilt. */
-export function KostenAufteilung() {
+/** Wer zahlt was: je Pflegegrad ein Balken, der den Monatspreis in Pflegegeld, Entlastungsbudget, Steuer und Eigenanteil teilt.
+ * stand (28.11.2026): Datum in der Fußzeile; Vorgabe wie bisher, `stand={false}` lässt es weg (auf /kosten steht nur das
+ * Änderungsdatum der Seite). */
+export function KostenAufteilung({ stand = 'September 2026' }: { stand?: string | false } = {}) {
   const budget = 295
   const steuer = 333
   const zeilen = [
@@ -39,7 +41,7 @@ export function KostenAufteilung() {
   return (
     <GrafikRahmen
       titel="Wer zahlt was: der Grundpreis für eine Person, aufgeteilt nach Pflegegrad"
-      quelle="Grundpreis ab 2.150 € aus unserem Kostenrechner, Stand September 2026; Pflegegrad 5 mit 990 € Pflegegeld zeigt der Rechner. Pflegegeld nach § 37 SGB XI. Entlastungsbudget 3.539 € im Jahr, anteilig 295 € im Monat. Steuerermäßigung 20 %, höchstens 4.000 € im Jahr, anteilig 333 € im Monat. Zzgl. An- und Abreise 125 € je Strecke."
+      quelle={`Grundpreis ab 2.150 € aus unserem Kostenrechner${stand ? `, Stand ${stand}` : ''}; Pflegegrad 5 mit 990 € Pflegegeld zeigt der Rechner. Pflegegeld nach § 37 SGB XI. Entlastungsbudget 3.539 € im Jahr, anteilig 295 € im Monat. Steuerermäßigung 20 %, höchstens 4.000 € im Jahr, anteilig 333 € im Monat. Zzgl. An- und Abreise 125 € je Strecke.`}
     >
       <ul className="grid gap-5">
         {zeilen.map((z) => (
@@ -350,17 +352,20 @@ export function DemenzPhasen() {
 }
 
 /** Was den Preis bewegt: die Aufschläge des Kostenrechners auf den Grundpreis, je Faktor ein Balken. Werte aus der
- * Preiskonfiguration des Rechners (pricing_config), gelesen am 20.09.2026. */
-export function Preisfaktoren() {
+ * Preiskonfiguration des Rechners (pricing_config), gelesen am 20.09.2026.
+ * stand (28.11.2026): wie bei KostenAufteilung, Vorgabe wie bisher, `stand={false}` ohne Datum. */
+export function Preisfaktoren({ stand = 'September 2026' }: { stand?: string | false } = {}) {
   // Preisregel 25.09.2026 (Martin): Die Faktoren werden benannt und gewichtet, nicht beziffert — den Betrag zeigt der
   // Rechner. Die Balken tragen das Gewicht aus der Preiskonfiguration (pricing_config), ohne Zahl daneben.
   // Martin 25.09.: „bei den Sprachkenntnissen musst du differenzieren: kommunikativ ist mittel, gut ist groß“ — deshalb
   // je Stufe eine Zeile; Nächte genauso (mehrmals = groß, einmal oder gelegentlich = klein).
+  // 28.11.2026: Unterzeilen der Deutsch-Stufen wörtlich wie die Beschreibungen im Rechner (MultiStepForm, Schritt
+  // Deutschkenntnisse); vorher „fließend, auch bei Fachbegriffen“ und „unterhält sich fließend“, das widersprach dem Rechner.
   const faktoren: { was: string; gewicht: number; hinweis?: string }[] = [
     { was: 'Ehepaar statt einer Person', gewicht: 450 },
-    { was: 'Deutschkenntnisse „gut“', gewicht: 450, hinweis: 'fließend, auch bei Fachbegriffen' },
+    { was: 'Deutschkenntnisse „gut“', gewicht: 450, hinweis: 'Kann sich in nahezu allen Alltagssituationen auf Deutsch verständigen' },
     { was: 'Mehrmals pro Nacht Hilfe nötig', gewicht: 300 },
-    { was: 'Deutschkenntnisse „kommunikativ“', gewicht: 250, hinweis: 'unterhält sich fließend; „grundlegend“ ist im Grundpreis' },
+    { was: 'Deutschkenntnisse „kommunikativ“', gewicht: 250, hinweis: 'Kann sich auf einfache Weise auf Deutsch verständigen; „grundlegend“ ist im Grundpreis' },
     { was: 'Weitere Personen im Haushalt', gewicht: 200 },
     { was: 'Einmal pro Nacht oder gelegentlich Hilfe nötig', gewicht: 100, hinweis: 'gelegentlich: noch etwas weniger' },
     { was: 'Rollstuhl oder bettlägerig', gewicht: 100 },
@@ -373,7 +378,7 @@ export function Preisfaktoren() {
   return (
     <GrafikRahmen
       titel="Was den Preis bewegt: die Faktoren im Vergleich"
-      quelle="Preiskonfiguration unseres Kostenrechners, Stand September 2026. Die Balken zeigen, wie stark ein Faktor im Vergleich zu den anderen wiegt; die Aufschläge addieren sich auf den Grundpreis von 2.150 €. Pflegegrad 1 bis 4, Erfahrung der Betreuungskraft und Mobilität mit Rollator ändern den Preis nicht. Ihren Preis zeigt der Rechner nach ein paar Fragen."
+      quelle={`Preiskonfiguration unseres Kostenrechners${stand ? `, Stand ${stand}` : ''}. Die Balken zeigen, wie stark ein Faktor im Vergleich zu den anderen wiegt; die Aufschläge addieren sich auf den Grundpreis von 2.150 €. Pflegegrad 1 bis 4, Erfahrung der Betreuungskraft und Mobilität mit Rollator ändern den Preis nicht. Ihren Preis zeigt der Rechner nach ein paar Fragen.`}
     >
       <ul className="grid gap-3.5">
         {faktoren.map((f) => (

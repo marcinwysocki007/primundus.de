@@ -1,61 +1,69 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import { KontaktBand } from '@/components/ArticleCTA'
 import {
-  Abschnitt, Fragen, HakenListe, Kasten, MehrDazu, Punkte, RatgeberKopf, StandardUnterzeile, RatgeberRumpf, RechnerKasten, Tabelle, Text,
+  Abschnitt, Fragen, Gruppen, HakenListe, Kasten, Liste, MehrDazu, RatgeberKopf, RatgeberRumpf, RechnerKasten, Text, Zwischentitel, zusammenhalten,
 } from '@/components/vorlage/Ratgeber'
+import { P, Q, Quellenkasten, type QuelleEintrag } from '@/components/vorlage/Quellen'
 import { HeimVsZuhause, KostenAufteilung, Preisfaktoren } from '@/components/grafik/Grafik'
+import { KostenWasserfall } from '@/components/grafik/KostenWasserfall'
+import { GARANTIE, Stimmen } from '@/components/vertrauen/Vertrauen'
 import { ArticleProgressBar } from '@/components/ArticleProgressBar'
 import { ArticleTOC } from '@/components/ArticleTOC'
 import { aktualisiertAm } from '@/lib/lastmod'
 import { PERSON_MARTA_ID } from '@/lib/schema'
 
-// Kernseite Kosten, ausgebaut am 20.09.2026 (Martin: „bestmöglichen Content liefern, um auf die Top-3-Positionen zu kommen").
-// Grundlage: Search Console (Kosten-Suchen landen bisher auf /pflegekraft-aus-polen, Position 37–60), Keyword-Planer
-// („24 stunden pflege kosten" 1.300, „… kostenübernahme krankenkasse" 1.600, „was kostet …" 590, „kosten polnische
-// pflegekraft pflegegrad 3" 720, „24 stunden pflege zu hause kosten" 480 im Monat), Google-Fragen („Wer übernimmt die
-// Kosten?", „Was ist billiger, Heim oder 24-Stunden-Pflege?", „für 2 Personen", „Pflegegrad 3/4/5", „Rechner") und die
-// Seiten auf Platz 1–5 (1.350–4.400 Wörter). Grundpreis 2.150 € aus der Preiskonfiguration des Kostenrechners
-// (pricing_config, gelesen 20.09.); die Aufschläge stehen dort und im Memory, nicht hier (Preisregel unten).
-// Eigenanteil = Preis − Pflegegeld − Entlastungsbudget/12 − Steuerermäßigung (Martin 14.09.); Entlastungsbetrag (131 €)
-// nie abziehen; Kost und Logis nicht beziffern; An- und Abreise 125 € je Strecke, Wechseltag für beide Kräfte, neun
-// Feiertage doppelt, Krankheitstage nicht berechnet (Mustervertrag, Martin 17.09.). CariFair-Zahlen von carifair.de.
+// Kernseite Kosten. Neufassung 28.11.2026 nach dem Google-Update vom November (Entwurf
+// seo-reports/entwuerfe/kosten-2026-11-28.md, Prüfrunden 1 bis 3 eingearbeitet): Antwort in der Unterzeile, Autorzeile
+// mit Marta Kapcio und Änderungsnotiz, Vergleich mit Pflegedienst, Tagespflege, Kurzzeitpflege und Heim (zwei Drittel der
+// Suchen, die auf /kosten landen, fragen danach), Kosten-Checkliste mit Fristen, drei Kundenstimmen zum Thema Kosten,
+// Quellenkasten mit 24 verlinkten Quellen und den Angaben von Primundus (P1 bis P5).
 //
-// Preisregel seit 25.09.2026 (Martin: „Warum präsentieren wir hier unsere exakten Kosten? Eine Beispielrechnung ist ok,
-// aber die ganze Bewegung der Kosten exakt zu beziffern ist zu viel — schreiben und die Grafik zeigen, ohne konkrete
-// Zahlen"): Genannt wird EIN Preis, der Grundpreis ab 2.150 €, dazu EINE Beispielrechnung (Pflegegrad 3) und die
-// Eigenanteile beim Grundpreis je Pflegegrad 2–4. Alles, was den Preis bewegt (Nächte, Deutsch, Ehepaar, weitere
-// Personen, Mobilität, Wünsche, Pflegegrad 5), wird benannt und gewichtet, aber nicht beziffert — den Betrag zeigt der
-// Rechner. Zuschüsse (Pflegegeld, Entlastungsbudget, Steuer) bleiben exakt, das sind Gesetzeszahlen.
+// Vorher (20.09.2026): ausgebaut mit Search Console, Keyword-Planer, Google-Fragen und den Seiten auf Platz 1 bis 5.
+// Grundpreis 2.150 € aus der Preiskonfiguration des Kostenrechners; die Aufschläge stehen dort, nicht hier (Preisregel).
+// Eigenanteil = Preis − Pflegegeld − Entlastungsbudget/12 − Steuerermäßigung (Martin 14.09.); Entlastungsbetrag (131 €)
+// nie abziehen; Kost und Logis nicht beziffern; An- und Abreise 125 € je Fahrt, Wechseltag für beide Kräfte, neun
+// Feiertage doppelt, Krankheitstage nicht berechnet (Mustervertrag).
+//
+// Preisregel seit 25.09.2026 (Martin: „Eine Beispielrechnung ist ok, aber die ganze Bewegung der Kosten exakt zu beziffern
+// ist zu viel“): Genannt wird EIN Preis, der Grundpreis ab 2.150 €, dazu EINE Beispielrechnung (Pflegegrad 3) und die
+// Eigenanteile beim Grundpreis je Pflegegrad 2 bis 4 (Grafik KostenAufteilung). Alles, was den Preis bewegt, wird benannt
+// und gewichtet, aber nicht beziffert; den Betrag zeigt der Rechner. Zuschüsse bleiben exakt, das sind Gesetzeszahlen.
+//
+// Ein Datum auf der Seite: AKTUALISIERT (Autorzeile und Abrufdatum der Quellen). Die Grafiken laufen hier ohne
+// „Stand September 2026“ (stand={false}); das Datenjahr der vdek-Zahl (1. Juli 2026) beschreibt die Quelle.
 
-const AKTUALISIERT = aktualisiertAm('kosten', '27. Oktober 2026')
+const AKTUALISIERT = aktualisiertAm('kosten', '28. November 2026')
 const RECHNER = 'https://kostenrechner.primundus.de/?start=1&src=apex-kosten'
 const MUSTERVERTRAG = 'https://kundenportal.primundus.de/primundus-mustervertrag.pdf'
+const CHECKLISTE_PDF = '/downloads/kosten-checkliste-24-stunden-pflege.pdf'
+const H1 = '24-Stunden-Pflege Kosten 2026: was Sie zahlen und was Pflegekasse und Finanzamt übernehmen'
 
 const SECTIONS = [
-  { id: 'kosten-uebersicht', title: 'Was kostet 24h-Pflege?' },
-  { id: 'preisfaktoren', title: 'Was den Preis bewegt' },
-  { id: 'nebenkosten', title: 'Was dazukommt' },
-  { id: 'pflegegrad-kosten', title: 'Kosten nach Pflegegrad' },
-  { id: 'zwei-personen', title: 'Für zwei Personen' },
-  { id: 'wer-zahlt', title: 'Wer zahlt: Kasse, Steuer, Amt' },
-  { id: 'polnische-pflegekraft', title: 'Polnische Pflegekraft' },
-  { id: 'vergleich', title: 'Vergleich mit dem Pflegeheim' },
-  { id: 'eigenanteil', title: 'Eigenanteil senken' },
-  { id: 'guenstiger', title: 'Günstiger nur mit Risiko' },
+  { id: 'preis', title: 'Preis im Monat' },
+  { id: 'vergleich', title: 'Pflegedienst, Tagespflege, Heim' },
+  { id: 'faktoren', title: 'Was den Preis verändert' },
+  { id: 'dazu', title: 'Was dazukommt' },
+  { id: 'wer-zahlt', title: 'Wer was bezahlt' },
+  { id: 'anbieter', title: 'Andere Anbieter' },
+  { id: 'checkliste', title: 'Kosten-Checkliste' },
   { id: 'faq', title: 'Häufige Fragen' },
+  { id: 'quellen', title: 'Quellen' },
 ]
 
-// Preise aus dem Snippet entfernt (23.09.2026). Sie standen hier im Titel UND in der
-// Beschreibung, und in openGraph gleich noch einmal — die Regel „keine Preise im Snippet" war
-// nie gegen den Bestand geprueft worden. Der Betrag bleibt im Text der Seite und im Rechner.
+// Ohne Preis im Snippet (Regel vom 23.09.2026, Wächter check-snippets), solange Martin über den Preis im Titel nicht
+// entschieden hat (Entwurf, Offene Fakten 2). Hauptfassung des Entwurfs mit Preis im Titel und Eigenanteil in der
+// Beschreibung: siehe seo-reports/entwuerfe/kosten-2026-11-28.md, Abschnitt „Titel und Beschreibung“. Die Ausweich-
+// Beschreibung des Entwurfs endet dort auf „…, mit Quellen.“ und misst 976 px (Grenze 920, check-snippets); ohne die
+// letzten zwei Wörter 898 px.
 export const metadata: Metadata = {
-  title: '24-Stunden-Pflege Kosten 2026: alle Zuschüsse im Überblick',
+  title: '24-Stunden-Pflege Kosten 2026: was nach Zuschüssen bleibt',
   description:
-    'Was Pflegekasse, Steuer und Sozialamt zahlen und was bei Pflegegrad 2 bis 5 als Eigenanteil bleibt. Ihren Preis zeigt der Rechner in 2 Minuten.',
+    'Was 24-Stunden-Pflege kostet, was Pflegekasse und Finanzamt übernehmen und was Heim, Pflegedienst und Tagespflege im Vergleich kosten.',
   alternates: { canonical: 'https://primundus.de/kosten' },
   openGraph: {
-    title: '24-Stunden-Pflege Kosten 2026: alle Zuschüsse im Überblick',
-    description: 'Alle Preisfaktoren, Zuschüsse der Pflegekasse, Steuer und was bei Pflegegrad 2 bis 5 selbst zu tragen bleibt.',
+    title: '24-Stunden-Pflege Kosten 2026: was nach Zuschüssen bleibt',
+    description: 'Was 24-Stunden-Pflege kostet, was Pflegekasse und Finanzamt übernehmen und was Heim, Pflegedienst und Tagespflege im Vergleich kosten.',
     url: 'https://primundus.de/kosten',
     siteName: 'Primundus',
     locale: 'de_DE',
@@ -64,71 +72,114 @@ export const metadata: Metadata = {
   },
 }
 
-// Sichtbare Fragen = Daten für Google (eine Quelle)
+// Sichtbare Fragen = Daten für Google (eine Quelle). Der Link an Frage 2 hängt an einem Wort der Antwort, der Text bleibt
+// zeichengleich mit dem Schema.
 const FRAGEN = [
   {
-    q: 'Was kostet 24-Stunden-Pflege im Monat?',
-    a: 'Bei Primundus ab 2.150 € im Monat für eine Person. Der genaue Preis hängt davon ab, ob nachts Hilfe nötig ist, wie gut die Betreuungskraft Deutsch spricht, ob zwei Personen betreut werden und ob Sie weitere Wünsche haben; der Rechner zeigt ihn nach ein paar Fragen. Nach Pflegegeld, Entlastungsbudget und Steuerermäßigung bleiben bei Pflegegrad 3 ab ca. 923 € im Monat selbst zu tragen.',
+    q: 'Was kostet eine 24-Stunden-Pflegekraft im Monat?',
+    a: 'Bei Primundus ab 2.150 € im Monat für eine Person, in ganz Deutschland gleich. Der Preis gilt, wenn Ihr Angehöriger allein oder mit Rollator geht, nachts keine Hilfe braucht und Sie keine besonderen Wünsche an die Betreuungskraft haben. Dazu kommen 125 € je Fahrt für An- und Abreise. Nach Pflegegeld, Entlastungsbudget und Steuerermäßigung bleiben bei Pflegegrad 3 ab ca. 923 € im Monat.',
   },
   {
-    q: 'Was kostet 24-Stunden-Pflege pro Tag?',
-    a: 'Wir rechnen taggenau ab: Der Monatspreis wird durch 30 geteilt. Beim Grundpreis von 2.150 € sind das rund 72 € am Tag. Sie zahlen nur für Tage, an denen die Betreuungskraft bei Ihnen ist; Krankheitstage berechnen wir nicht.',
+    q: 'Was kostet eine polnische Pflegekraft?',
+    a: 'Bei Primundus ab 2.150 € im Monat. Unsere Betreuungskräfte kommen aus Polen, sind bei uns angestellt und in Polen sozialversichert. Lohn, Steuern und Sozialabgaben sind im Preis enthalten, Sie werden nicht Arbeitgeber. Eine Vermittlungsgebühr gibt es nicht. Sie stellen Zimmer und Verpflegung, An- und Abreise kosten 125 € je Fahrt.',
+    link: { wort: 'aus Polen', href: '/pflegekraft-aus-polen' },
   },
   {
-    q: 'Was kostet 24-Stunden-Pflege bei Pflegegrad 3?',
-    a: 'Die Betreuung kostet ab 2.150 € im Monat. Bei Pflegegrad 3 zahlt die Pflegekasse 599 € Pflegegeld und, wenn sie den Einsatz als Verhinderungspflege anerkennt, anteilig 295 € aus dem Entlastungsbudget. Die Steuerermäßigung bringt bis zu 333 € im Monat. Selbst zu tragen bleiben ab ca. 923 €.',
+    q: 'Zahlen Krankenkasse oder Sozialamt die 24-Stunden-Pflege?',
+    a: 'Die Krankenkasse nicht, das Sozialamt nur im Einzelfall. Die Krankenkasse zahlt Behandlungspflege, die der Arzt verordnet, etwa Spritzen oder Verbände durch einen Pflegedienst. Für die Betreuung ist die Pflegekasse zuständig, mit Pflegegeld und Entlastungsbudget. Reichen Rente und Vermögen nicht, kann das Sozialamt Hilfe zur Pflege leisten. Kinder zieht es nur heran, wenn ihr jährliches Gesamteinkommen über 100.000 € liegt.',
   },
   {
-    q: 'Was kostet 24-Stunden-Pflege bei Pflegegrad 4 und 5?',
-    a: 'Bei Pflegegrad 4 bleiben beim Grundpreis nach Pflegegeld (800 €), Entlastungsbudget (295 €) und Steuerermäßigung (333 €) ab ca. 722 € im Monat. Bei Pflegegrad 5 ist das Pflegegeld mit 990 € am höchsten, die Betreuung kostet etwas mehr als der Grundpreis; Ihren Eigenanteil zeigt der Rechner.',
+    q: 'Wie viel Geld gibt es 2026 für die Verhinderungspflege?',
+    a: 'Bis zu 3.539 € im Jahr ab Pflegegrad 2, gemeinsam mit der Kurzzeitpflege. Pflegen nahe Verwandte oder Mitbewohner ersatzweise, ohne damit Geld zu verdienen, zahlt die Kasse in der Regel höchstens das Doppelte des Pflegegeldes, bei Pflegegrad 3 also 1.198 €. Für eine Betreuungskraft, die beruflich bei Ihnen arbeitet, gilt der volle Betrag. Die Rechnungen reichen Sie bis Ende des folgenden Jahres ein.',
   },
   {
-    q: 'Was kostet 24-Stunden-Pflege für 2 Personen?',
-    a: 'Eine Betreuungskraft versorgt beide Partner. Der Preis liegt über dem für eine Person, aber weit unter dem Doppelten. Dafür bekommen beide Partner ihr eigenes Pflegegeld und ihr eigenes Entlastungsbudget; bei Pflegegrad 3 und 2 sind das zusammen mit der Steuerermäßigung bis zu 1.869 € Zuschüsse im Monat. Der Eigenanteil ist deshalb oft niedriger als bei einer Person; den Preis für Ihre Situation zeigt der Rechner.',
+    q: 'Wie hoch ist das Budget für die Tagespflege?',
+    a: 'Die Pflegekasse zahlt im Monat bis 721 € bei Pflegegrad 2, 1.357 € bei Pflegegrad 3, 1.685 € bei Pflegegrad 4 und 2.085 € bei Pflegegrad 5. Das Geld kommt zum Pflegegeld dazu und wird nicht angerechnet. Es deckt Pflege, Betreuung und die Fahrt. Unterkunft, Verpflegung und Investitionskosten zahlen Sie selbst; dafür können Sie den Entlastungsbetrag von 131 € einsetzen.',
   },
   {
-    q: 'Wer übernimmt die Kosten für eine 24-Stunden-Pflege?',
-    a: 'Einen Teil die Pflegekasse: Pflegegeld ab Pflegegrad 2, 347 bis 990 € im Monat. Dazu das Entlastungsbudget von 3.539 € im Jahr, wenn sie den Einsatz als Verhinderungspflege anerkennt. Einen Teil das Finanzamt: 20 % der Kosten, höchstens 4.000 € im Jahr. Den Rest tragen Sie selbst. Reicht das Einkommen nicht, kann das Sozialamt mit Hilfe zur Pflege einspringen.',
+    q: 'Was kostet ein Pflegedienst, und was zahlt die Pflegekasse?',
+    a: 'Das hängt vom Dienst und von den Einsätzen ab, denn jeder Pflegedienst vereinbart seine Preise mit den Pflegekassen. Die Kasse zahlt als Sachleistung im Monat bis 796 € bei Pflegegrad 2, 1.497 € bei Pflegegrad 3, 1.859 € bei Pflegegrad 4 und 2.299 € bei Pflegegrad 5. Was darüber liegt, zahlen Sie selbst. Die Preise der Dienste in Ihrer Gegend stehen in der Leistungs- und Preisvergleichsliste Ihrer Pflegekasse.',
   },
   {
-    q: 'Zahlt die Krankenkasse die 24-Stunden-Pflege?',
-    a: 'Nein. Die Krankenkasse zahlt nur medizinische Behandlungspflege, etwa Spritzen oder Verbandswechsel durch einen Pflegedienst. Für die Betreuungskraft ist die Pflegekasse zuständig, mit Pflegegeld und Entlastungsbudget. Ob AOK, TK, Barmer oder DAK: Die Leistungen der Pflegekasse sind gesetzlich gleich.',
+    q: 'Was zahlt die Pflegekasse bei der Kurzzeitpflege?',
+    a: 'Bis zu 3.539 € im Jahr für Pflege und Betreuung, für höchstens acht Wochen, ab Pflegegrad 2. Das Geld stammt aus demselben Jahresbetrag wie die Verhinderungspflege. Unterkunft, Verpflegung und Investitionskosten zahlen Sie selbst, dafür können Sie den Entlastungsbetrag von 131 € im Monat einsetzen.',
   },
   {
-    q: 'Zahlt das Sozialamt die 24-Stunden-Pflege?',
-    a: 'Wenn Rente, Einkommen und Vermögen nicht reichen, kann das Sozialamt Hilfe zur Pflege nach dem SGB XII leisten, auch für die Pflege zu Hause. Es prüft dafür Einkommen und Vermögen des Pflegebedürftigen. Kinder werden nur herangezogen, wenn ihr jährliches Gesamteinkommen über 100.000 € liegt.',
-  },
-  {
-    q: 'Kann ich die 24-Stunden-Pflege von der Steuer absetzen?',
-    a: 'Ja. 20 % der Kosten können Sie als haushaltsnahe Dienstleistung von der Steuer abziehen, höchstens 4.000 € im Jahr. Schon beim Grundpreis von 2.150 € im Monat erreichen Sie den Höchstbetrag. Sie tragen die Kosten in der Steuererklärung in der Anlage Haushaltsnahe Aufwendungen ein.',
-  },
-  {
-    q: 'Was kostet eine polnische Pflegekraft im Monat?',
-    a: 'Bei Primundus ab 2.150 € im Monat für eine Person. Unsere Betreuungskräfte kommen aus Polen, sind bei uns angestellt und in Polen sozialversichert. Die A1-Bescheinigung beantragen wir vor der Anreise; liegt sie bei Anreise noch nicht vor, wird sie nachgereicht. Bei Pflegegrad 3 bleiben nach den Zuschüssen ab ca. 923 € im Monat.',
-  },
-  {
-    q: 'Was ist billiger, Pflegeheim oder 24-Stunden-Pflege?',
-    a: 'Meist die Betreuung zu Hause. Der Eigenanteil im Pflegeheim liegt 2026 im Bundesdurchschnitt bei 3.364 € im Monat. Bei der 24-Stunden-Pflege bleiben bei Pflegegrad 3 ab ca. 923 € im Monat, und Ihr Angehöriger bleibt in seiner Wohnung.',
-  },
-  {
-    q: 'Geht 24-Stunden-Pflege auch ohne Pflegegrad?',
-    a: 'Ja, die Betreuung selbst setzt keinen Pflegegrad voraus. Ohne Pflegegrad gibt es aber kein Pflegegeld und kein Entlastungsbudget; nur die Steuerermäßigung bleibt. Wir empfehlen, den Pflegegrad parallel zu beantragen.',
-  },
-  {
-    q: 'Gibt es auch eine 8- oder 12-Stunden-Betreuung zu Hause?',
-    a: 'Bei uns nicht: Unsere Betreuungskräfte wohnen im Haushalt. Für stundenweise Hilfe sind ambulante Pflegedienste und anerkannte Alltagshelfer da. Deren Kosten rechnet die Pflegekasse über Pflegesachleistungen und den Entlastungsbetrag von 131 € im Monat ab.',
-  },
-  {
-    q: 'Stimmt es, dass die Caritas 24-Stunden-Betreuung für 1.850 € anbietet?',
-    a: 'Nein, die Zahl stammt aus alten Berichten. Beim Caritas-Modell CariFair sind Sie selbst Arbeitgeber der Betreuungskraft. Nach Angaben von CariFair kostet das rund 2.730 € Bruttogehalt im Monat. Dazu kommen etwa 600 € Sozialabgaben und 170 € für die Koordination, bei 38,5 Wochenstunden.',
+    q: 'Was kostet CariFair, die 24-Stunden-Betreuung des Caritasverbands für das Erzbistum Paderborn?',
+    a: 'Laut Caritasverband für das Erzbistum Paderborn zahlen Familien im Monat 2.730 € Bruttogehalt, etwa 600 € Arbeitgeberanteil zur Sozialversicherung und 170 € für die Begleitung, im ersten Monat 665 €. Dazu kommen Fahrtkosten und die Unfallversicherung. Bei CariFair sind Sie selbst Arbeitgeber und schließen den Arbeitsvertrag mit der Betreuungskraft.',
   },
 ]
+
+// Quellenkasten: Nummer = Position in der Liste (quelle-1 …), im Text als <Q n={…} />. Alle am Tag von AKTUALISIERT
+// abgerufen; vor dem Livegang alle Links neu öffnen und das Datum oben auf den Tag des Livegangs setzen.
+const QUELLEN: QuelleEintrag[] = [
+  { titel: '§ 37 SGB XI, Pflegegeld (Beträge, Beratung im Halbjahr, Kürzung)', href: 'https://www.gesetze-im-internet.de/sgb_11/__37.html' },
+  { titel: '§ 39 SGB XI, Verhinderungspflege (acht Wochen, kein Antrag vorab, Erstattung bis Ende des Folgejahres, Ersatzpflege durch Verwandte)', href: 'https://www.gesetze-im-internet.de/sgb_11/__39.html' },
+  { titel: '§ 42a SGB XI, Gemeinsamer Jahresbetrag 3.539 €', href: 'https://www.gesetze-im-internet.de/sgb_11/__42a.html' },
+  { titel: '§ 36 SGB XI, Pflegesachleistung (796 / 1.497 / 1.859 / 2.299 €)', href: 'https://www.gesetze-im-internet.de/sgb_11/__36.html' },
+  { titel: '§ 41 SGB XI, Tages- und Nachtpflege (ohne Anrechnung auf das Pflegegeld, Fahrt inbegriffen)', href: 'https://www.gesetze-im-internet.de/sgb_11/__41.html' },
+  { titel: '§ 42 SGB XI, Kurzzeitpflege (acht Wochen, bis zum Gemeinsamen Jahresbetrag)', href: 'https://www.gesetze-im-internet.de/sgb_11/__42.html' },
+  { titel: '§ 45b SGB XI, Entlastungsbetrag 131 €', href: 'https://www.gesetze-im-internet.de/sgb_11/__45b.html' },
+  { titel: '§ 7 Abs. 3 SGB XI, Leistungs- und Preisvergleichsliste der Pflegekasse', href: 'https://www.gesetze-im-internet.de/sgb_11/__7.html' },
+  { titel: '§ 82 SGB XI, Unterkunft, Verpflegung und Investitionskosten in Einrichtungen', href: 'https://www.gesetze-im-internet.de/sgb_11/__82.html' },
+  { titel: '§ 35a EStG, Steuerermäßigung (20 %, höchstens 4.000 €, Rechnung und Zahlung aufs Konto, Haushalt der gepflegten Person)', href: 'https://www.gesetze-im-internet.de/estg/__35a.html' },
+  { titel: '§ 37 SGB V, häusliche Krankenpflege (Behandlungspflege)', href: 'https://www.gesetze-im-internet.de/sgb_5/__37.html' },
+  { titel: '§ 37c SGB V, außerklinische Intensivpflege (Verordnung, Zuzahlung für 28 Tage)', href: 'https://www.gesetze-im-internet.de/sgb_5/__37c.html' },
+  { titel: '§ 94 Abs. 1a SGB XII, Jahreseinkommensgrenze 100.000 € für Kinder', href: 'https://www.gesetze-im-internet.de/sgb_12/__94.html' },
+  {
+    titel: 'Bundesministerium für Gesundheit, Leistungsansprüche der Versicherten im Jahr 2026 an die Pflegeversicherung im Kurzüberblick (PDF; Heim 1.319 € und Leistungszuschläge, Tagespflege 721 / 1.357 / 1.685 / 2.085 €, Pflegehilfsmittel 42 €, Wohnumfeld 4.180 €, Verhinderungspflege durch Angehörige 1.198 € bei PG 3)',
+    href: 'https://www.bundesgesundheitsministerium.de/fileadmin/Dateien/3_Downloads/P/Pflegeversicherung_Leistungsbeitraege/Uebersicht_Leistungsbetraege_2026.pdf',
+  },
+  {
+    titel: 'Verband der Ersatzkassen (vdek), Pressemitteilung zu den Eigenanteilen im Pflegeheim, Daten zum 1. Juli 2026 (3.364 €, davon 1.775 € Pflege und Ausbildung, 1.068 € Unterkunft und Verpflegung, 521 € Investitionskosten)',
+    href: 'https://www.vdek.com/presse/pressemitteilungen/2026/stationaere-pflege-eigenanteile-juli-2026.html',
+  },
+  {
+    titel: 'Caritasverband für das Erzbistum Paderborn, CariFair: Unterstützung finden (Kosten für Familien)',
+    href: 'https://www.caritas-paderborn.de/beraten-helfen/alter-pflege/carifair/unterstuetzung-finden-hilfe-durch-carifair/unterstuetzung-finden-hilfe-durch-carifair',
+  },
+  { titel: 'Landesamt für Pflege Bayern, Landespflegegeld (500 € je Pflegegeldjahr ab PG 2)', href: 'https://www.lfp.bayern.de/landespflegegeld/' },
+  { titel: '§ 89 SGB XI, Vergütung ambulanter Pflegedienste, für jeden Dienst gesondert vereinbart', href: 'https://www.gesetze-im-internet.de/sgb_11/__89.html' },
+  { titel: '§ 33 SGB XI, Leistungen ab dem Monat des Antrags', href: 'https://www.gesetze-im-internet.de/sgb_11/__33.html' },
+  { titel: '§ 18c SGB XI, Entscheidung binnen 25 Arbeitstagen', href: 'https://www.gesetze-im-internet.de/sgb_11/__18c.html' },
+  { titel: '§ 84 SGG, Widerspruch binnen eines Monats', href: 'https://www.gesetze-im-internet.de/sgg/__84.html' },
+  { titel: '§ 38 SGB XI, Kombinationsleistung (Pflegegeld sinkt anteilig)', href: 'https://www.gesetze-im-internet.de/sgb_11/__38.html' },
+  { titel: '§ 23 SGB XI, private Pflegepflichtversicherung mit gleichwertigen Leistungen', href: 'https://www.gesetze-im-internet.de/sgb_11/__23.html' },
+  {
+    titel: 'Bundesministerium der Finanzen, Anwendungsschreiben zu § 35a EStG vom 09.11.2016 (BStBl I 2016, 1213), Rz. 13 (Steuerermäßigung auch für andere Personen, die die Pflege im Haushalt der gepflegten Person bezahlen) Rz. 42 (zweckgebundene Leistungen der Pflegeversicherung anrechnen, Pflegegeld nicht) und Rz. 43 mit Beispiel 6 (ein Sohn bezahlt die Pflege seiner Mutter), veröffentlicht vom Finanzministerium Mecklenburg-Vorpommern',
+    href: 'https://www.steuerportal-mv.de/static/Regierungsportal/Finanzministerium/Steuerportal/Dateien/Downloads/Anwendungsschreiben_zu_35a_EStG,_09.11.2016.pdf',
+  },
+]
+
+const QUELLE = 'text-pm-taupe-ink underline decoration-pm-taupe/40 underline-offset-4 hover:decoration-pm-taupe-ink transition-colors'
+// Wie die Links im Quellenkasten, für die internen Angaben (ohne neuen Tab)
+const ANGABE = 'text-pm-taupe-ink underline decoration-pm-taupe/40 underline-offset-4 hover:decoration-pm-taupe-ink transition-colors [overflow-wrap:anywhere]'
+// Bestpreisgarantie-Link wie überall (Vertrauen.tsx): der einzige grüne Link der Seite
+const GARANTIE_LINK = 'font-semibold text-pm-green-deep underline decoration-pm-green/40 underline-offset-4 hover:decoration-pm-green-deep'
+
+// Angaben aus eigenen Unterlagen, im Text als <P n={…} />
+const ANGABEN: QuelleEintrag[] = [
+  { titel: 'Grundpreis ab 2.150 €, Preisfaktoren und Deutsch-Stufen: Preiskonfiguration und Fragen unseres Kostenrechners', href: RECHNER },
+  { titel: 'Tagessatz, 125 € je Fahrt, neun Feiertage, Wechseltag, Krankheitstage, Ersatz, Zimmer: Mustervertrag (PDF)', href: MUSTERVERTRAG },
+  { titel: <a href="/anbieter-vergleich" className={ANGABE}>Einstiegspreise anderer Anbieter mit Quelle und Stand</a> },
+  { titel: <a href="/erfahrungen" className={ANGABE}>Kundenstimmen im Wortlaut mit Herkunft</a> },
+  { titel: 'Bestpreisgarantie mit allen Bedingungen', href: GARANTIE },
+]
+
+// Drei Stimmen zum Thema Kosten, alle „Direkt an Primundus“ (lib/bewertungen-direkt.ts), Wortlaut aus der Quelle
+const STIMMEN_IDS = ['k-20251029-rainer', 'k-20260420-torsten', 'k-20251123-margret']
+
+// Alte Abschnitts-ids der Fassung vom 27.10.2026, die es nicht mehr gibt: als unsichtbare Sprungmarke am passenden neuen
+// Abschnitt, damit Links von außen (Anzeigen, Lesezeichen, KI-Antworten) weiter an die richtige Stelle springen.
+function Anker({ id }: { id: string }) {
+  return <span id={id} aria-hidden className="block scroll-mt-[88px] md:scroll-mt-[150px]" />
+}
 
 const schemaMarkup = [
   {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: 'Was kostet 24-Stunden-Pflege? Kosten und Zuschüsse 2026',
+    headline: H1,
     author: { '@id': PERSON_MARTA_ID },
     publisher: { '@type': 'Organization', name: 'Primundus', logo: 'https://primundus.de/images/primundus_logo_header.webp' },
     datePublished: '2026-01-15',
@@ -151,7 +202,9 @@ const schemaMarkup = [
   },
 ]
 
-const QUELLE = 'text-pm-taupe-ink underline decoration-pm-taupe/40 underline-offset-4 hover:decoration-pm-taupe-ink transition-colors'
+function Etikett({ children }: { children: string }) {
+  return <strong className="font-semibold text-pm-ink">{children}</strong>
+}
 
 export default function Kosten() {
   return (
@@ -170,280 +223,467 @@ export default function Kosten() {
             { label: 'Kosten' },
           ]}
           augenbraue="Kosten 2026"
-          titel="Was kostet 24-Stunden-Pflege? Kosten und Zuschüsse 2026"
+          titel={H1}
           knopf={{ href: RECHNER, text: 'Preis & Pflegekräfte ansehen' }}
           knopfOben
-          unterzeile={<StandardUnterzeile />}
+          unterzeile={
+            <>
+              Bei Primundus kostet die 24-Stunden-Pflege ab 2.150 € im Monat. Bei Pflegegrad 3 zahlen Sie nach Pflegegeld,
+              Entlastungsbudget und Steuerermäßigung ab ca. 923 € selbst. Ihren eigenen Preis sehen Sie in 2 Minuten, die
+              Anreise ist <span className="whitespace-nowrap">in 3 Tagen möglich.</span>
+            </>
+          }
           aktualisiert={AKTUALISIERT.sichtbar}
-          lesezeit="12 Min."
-          blick={[
-            'Preis: ab 2.150 € im Monat, bundesweit gleich; Ihren Preis zeigt der Rechner in 2 Minuten',
-            'Dazu: An- und Abreise 125 € je Strecke; Kost und Logis stellen Sie',
-            'Pflegegeld: 347 bis 990 € im Monat je nach Pflegegrad',
-            'Entlastungsbudget: 3.539 € im Jahr, anteilig 295 € im Monat',
-            'Steuer: 20 % der Kosten, bis 4.000 € Ersparnis im Jahr',
-            'Pflegeheim zum Vergleich: Eigenanteil Ø 3.364 € im Monat',
+          lesezeit="10 Min."
+          autor={{
+            geaendert: 'Vergleich mit Pflegedienst, Tagespflege, Kurzzeitpflege und Heim ergänzt',
+            verweis: { href: '#quellen', text: 'So rechnen wir' },
+          }}
+          blickVerweise={[
+            // Zeile wie im Entwurf, das Sprungziel („› Preis“) steht dahinter
+            { href: '#preis', titel: 'Monatspreis ab 2.150 € für eine Person, in ganz Deutschland gleich', text: 'Preis' },
+            { href: '#beispielrechnung', titel: 'Bei Pflegegrad 3 zahlen Sie ab ca. 923 € selbst', text: 'Beispielrechnung' },
+            { href: '#dazu', titel: 'Dazu kommen 125 € je Fahrt, der doppelte Tagessatz an neun Feiertagen und Kost und Logis', text: 'Was dazukommt' },
+            { href: '#vergleich', titel: 'Bei Pflegegrad 3 zahlt die Kasse für den Pflegedienst bis 1.497 € und für die Tagespflege bis 1.357 € im Monat, für die Kurzzeitpflege bis 3.539 € im Jahr', text: 'Vergleich' },
+            { href: '#vergleich-heim', titel: 'Pflegeheim: im Schnitt 3.364 € Eigenanteil im ersten Jahr', text: 'Vergleich' },
+            { href: '#checkliste', titel: 'Kosten-Checkliste mit allen Anträgen und Fristen zum Ausdrucken', text: 'Checkliste' },
           ]}
         />
 
         <RatgeberRumpf abschnitte={SECTIONS}>
-          <Abschnitt id="kosten-uebersicht" titel="Was kostet 24-Stunden-Pflege bei Primundus?">
-            {/* 15.10.2026: das vorhandene Wort verlinkt auf die Themenseite (Text unverändert) */}
+          <Abschnitt
+            id="preis"
+            titel={
+              <>
+                <Anker id="kosten-uebersicht" />
+                {zusammenhalten('Was 24-Stunden-Pflege bei Primundus im Monat kostet')}
+              </>
+            }
+          >
             <Text>
-              Die Kosten der <a href="/24-stunden-pflege" className={QUELLE}>24-Stunden-Pflege</a> bestehen aus dem Monatspreis, der An- und Abreise und Kost und Logis. Der
-              Grundpreis liegt bei 2.150 € im Monat. Er gilt für eine Person, die noch mobil ist oder mit Rollator geht.
-              Nachts braucht sie keine Hilfe, und es gibt keine besonderen Wünsche an die Betreuungskraft. Im Preis
-              enthalten sind Lohn und Sozialabgaben der Betreuungskraft, die Organisation der Einsätze, der Ersatz bei
-              Krankheit und Ihre Ansprechpartnerin in Deutschland. Eine Vermittlungsgebühr oder Anzahlung gibt es nicht.
+              In der <a href="/24-stunden-pflege" className={QUELLE}>24-Stunden-Pflege</a> wohnt eine Betreuungskraft bei
+              Ihrem Angehörigen. Primundus berechnet dafür ab 2.150 € im Monat. Der Preis stammt aus unserem
+              Kostenrechner<P n={1} />. Was Pflegekasse und Finanzamt davon übernehmen, zeigt die Beispielrechnung unten.
+              Was Pflegedienst, Tagespflege, Kurzzeitpflege und Heim kosten, steht im{' '}
+              <a href="#vergleich" className={QUELLE}>Vergleich</a>.
             </Text>
             <Text>
-              Der Preis ist ein Bruttopreis, in ganz Deutschland gleich, ob in München, Berlin oder auf dem Land. Was die
-              Pflegekasse und das Finanzamt beisteuern, ziehen Sie davon ab. So sieht das bei Pflegegrad 3 aus:
+              Der Name „24-Stunden-Pflege“ beschreibt, dass die Betreuungskraft mit im Haus wohnt und bei Bedarf auch nachts
+              da ist. Sie hat geregelte Arbeitszeiten mit Pausen und Ruhezeiten.
             </Text>
-            <Tabelle
-              titel="Beispiel: eine Person, Pflegegrad 3"
+            <Text>
+              Der Grundpreis gilt für eine Person, die allein oder mit Rollator geht und nachts keine Hilfe braucht. Er gilt,
+              solange Sie keine besonderen Wünsche haben, etwa an einen Führerschein oder ausdrücklich an eine Frau. Enthalten
+              ist die Deutsch-Stufe „grundlegend“. Der Rechner beschreibt sie so: Die Betreuungskraft „versteht und spricht
+              nur wenige deutsche Wörter“. Die Aufschläge für andere Situationen stehen unter{' '}
+              <a href="#faktoren" className={QUELLE}>Was den Preis verändert</a>.
+            </Text>
+
+            <Zwischentitel>
+              <Anker id="polnische-pflegekraft" />
+              Was im Monatspreis steckt
+            </Zwischentitel>
+            <Text>
+              Im Monatspreis sind Lohn, Steuern und Sozialabgaben der Betreuungskraft enthalten, dazu die Organisation der
+              Einsätze und Ihre Ansprechpartnerin. Marta Kapcio und ihr Team erreichen Sie täglich von 8 bis 20 Uhr. Unsere
+              Betreuungskräfte kommen aus Polen, sind bei uns angestellt und in Polen sozialversichert (
+              <a href="/rechtssicher" className={QUELLE}>Entsendung und A1-Bescheinigung</a>). Sie selbst werden nicht
+              Arbeitgeber. Eine Vermittlungsgebühr oder Anzahlung gibt es nicht.
+            </Text>
+            <Text>
+              Wird die Betreuungskraft krank, zahlen Sie für diese Tage nichts. Wir schicken schnellstmöglich Ersatz, in der
+              Regel innerhalb von 3 Tagen.
+            </Text>
+
+            <Zwischentitel>
+              <Anker id="beispielrechnung" />
+              Beispielrechnung: Pflegegrad 3
+            </Zwischentitel>
+            <Text>
+              Beispiel: Ihre Mutter hat Pflegegrad 3. Sie lebt allein, geht mit Rollator und schläft nachts durch. An die
+              Betreuungskraft haben Sie keine besonderen Wünsche. Dann sieht die Rechnung so aus:
+            </Text>
+            <KostenWasserfall
+              label="Beispielrechnung bei Pflegegrad 3: vom Monatspreis zum Betrag, den Sie selbst zahlen"
+              kopf={['Posten', 'im Monat']}
               zeilen={[
-                ['Betreuung im Monat', 'ab 2.150 €'],
-                ['Pflegegeld (Pflegegrad 3)', '− 599 €'],
-                ['Entlastungsbudget (3.539 € im Jahr)', '− 295 €'],
-                ['Steuerermäßigung (20 %, bis 4.000 € im Jahr)', '− 333 €'],
-                [<strong key="s">Selbst zu tragen im Monat</strong>, <strong key="w">ab ca. 923 €</strong>],
+                { art: 'preis', betrag: 2150, text: 'ab 2.150 €', posten: <>Betreuung<P n={1} /></> },
+                { art: 'abzug', betrag: 599, text: '− 599 €', posten: <>Pflegegeld bei Pflegegrad 3<Q n={1} /></> },
+                { art: 'abzug', betrag: 295, text: '− 295 €', posten: <>Entlastungsbudget: 3.539 € im Jahr, geteilt durch 12<Q n={[2, 3]} /></> },
+                { art: 'abzug', betrag: 333, text: '− 333 €', posten: <>Steuerermäßigung: höchstens 4.000 € im Jahr, geteilt durch 12<Q n={10} /></> },
+                { art: 'rest', betrag: 923, text: 'ab ca. 923 €', posten: 'Selbst zu tragen' },
               ]}
-              betont={1}
-              fuss="Stand September 2026, Werte aus unserem Kostenrechner · zzgl. An- und Abreise 125 € je Strecke · Budget-Anteil setzt voraus, dass Ihre Kasse den Einsatz als Verhinderungspflege anerkennt"
+              fuss="Zuzüglich An- und Abreise, 125 € je Fahrt. Das Entlastungsbudget setzt voraus, dass Ihre Pflegekasse den Einsatz als Verhinderungspflege anerkennt."
             />
             <Text>
-              Abgerechnet wird taggenau: Der Monatspreis geteilt durch 30 ergibt den Tagessatz, beim Grundpreis rund 72 €.
-              Sie zahlen erst, wenn die Betreuungskraft da ist, und nur für die Tage, an denen sie da ist. Der Vertrag ist
-              täglich kündbar.
+              Auf unserer Rechnung steht der volle Monatspreis. Pflegegeld und Entlastungsbudget zahlt die Pflegekasse an Ihre
+              Mutter, die Steuerermäßigung bekommen Sie mit der Steuererklärung. Die Regeln zu jedem Posten stehen unter{' '}
+              <a href="#wer-zahlt" className={QUELLE}>Wer was bezahlt</a>.
+            </Text>
+
+            <Zwischentitel>Taggenau abgerechnet, täglich kündbar</Zwischentitel>
+            <Text>
+              Der Tagessatz ist der Monatspreis geteilt durch 30, beim Grundpreis rund 72 €. Sie zahlen nur die Tage, an denen
+              die Betreuungskraft bei Ihnen ist. Der Vertrag hat keine Mindestlaufzeit und ist täglich kündbar, ein Anruf
+              genügt.
             </Text>
             <RechnerKasten src="apex-kosten" />
           </Abschnitt>
 
-          <Abschnitt id="preisfaktoren" titel="Was den Preis bewegt: alle Preisfaktoren">
+          <Abschnitt id="vergleich" titel="Pflegedienst, Tagespflege, Kurzzeitpflege, Heim: Kosten und Kassenanteil bei Pflegegrad 3">
             <Text>
-              Der Kostenrechner stellt Ihnen ein paar Fragen zur Pflegesituation. Jede Antwort hat einen festen Aufschlag,
-              es gibt keine versteckten Posten. Welche Antworten den Preis bewegen und wie stark, zeigt die Grafik; was ihn
-              nicht ändert, sehen Sie auch: Pflegegrad 1 bis 4, die Erfahrung der Betreuungskraft und ein Rollator.
+              Für jede Form der Pflege zahlt die Pflegekasse einen festen Betrag oder bis zu einem Höchstbetrag. Den Rest
+              zahlen Sie selbst. Die Karten zeigen die Beträge für Pflegegrad 3, die anderen Pflegegrade stehen in der
+              Übersicht des Bundesgesundheitsministeriums<Q n={14} />.
             </Text>
-            <Preisfaktoren />
-            <Punkte
-              punkte={[
-                { title: 'Nachts Hilfe', desc: 'Braucht Ihr Angehöriger nachts regelmäßig Hilfe, etwa bei Demenz oder beim Gang zur Toilette, kostet das mehr: gelegentlich oder einmal pro Nacht einen kleinen Aufschlag, mehrmals pro Nacht einen großen. Die Betreuungskraft hat dann tagsüber mehr Ruhezeit.' },
-                { title: 'Deutschkenntnisse', desc: 'Grundlegende Kenntnisse sind im Grundpreis enthalten. Eine Betreuungskraft, die sich fließend unterhält („kommunikativ“), kostet einen mittleren Aufschlag, gute Deutschkenntnisse einen großen. Bei Demenz ist das oft wichtiger als bei rein körperlichem Hilfebedarf.' },
-                { title: 'Zwei Personen', desc: 'Ein Ehepaar kostet mehr als eine Person, weil eine Betreuungskraft zwei Menschen versorgt. Leben weitere Personen im Haushalt, für die sie mitkocht und mitwäscht, kommt ein kleinerer Aufschlag dazu.' },
-                { title: 'Mobilität', desc: 'Ist Ihr Angehöriger auf den Rollstuhl angewiesen oder bettlägerig, kostet die Betreuung etwas mehr, weil Umlagern und Transfers Zeit und Kraft brauchen.' },
-                { title: 'Wünsche', desc: 'Ein Führerschein, der ausdrückliche Wunsch nach einer Frau und Pflegegrad 5 kosten jeweils einen kleinen Aufschlag.' },
+            <Gruppen
+              gruppen={[
+                {
+                  title: 'Ambulanter Pflegedienst',
+                  punkte: [
+                    <><Etikett>Die Kasse zahlt:</Etikett> bis 1.497 € im Monat als Pflegesachleistung<Q n={4} />. Nutzen Sie nur einen Teil davon, bekommen Sie anteilig Pflegegeld<Q n={22} />.</>,
+                    <><Etikett>Sie zahlen:</Etikett> was über diesen Betrag hinausgeht. Jeder Pflegedienst vereinbart seine Preise mit den Pflegekassen, deshalb unterscheiden sie sich von Ort zu Ort<Q n={18} />.</>,
+                    <><Etikett>Gut zu wissen:</Etikett> Ein Pflegedienst kommt zu festen Zeiten, etwa morgens zum Waschen. Spritzen und Verbände verordnet der Arzt, die zahlt die Krankenkasse<Q n={11} />.{' '}<a href="/24h-pflege-vs-ambulante-pflege" className={QUELLE}>Pflegedienst oder 24-Stunden-Pflege im Vergleich</a></>,
+                  ],
+                },
+                {
+                  title: 'Tagespflege',
+                  punkte: [
+                    <><Etikett>Die Kasse zahlt:</Etikett> ab Pflegegrad 2, bei Pflegegrad 3 bis 1.357 € im Monat für Pflege, Betreuung und die Fahrt. Das kommt zum Pflegegeld dazu und wird nicht angerechnet<Q n={[5, 14]} />.</>,
+                    <><Etikett>Sie zahlen:</Etikett> Unterkunft, Verpflegung und Investitionskosten der Einrichtung<Q n={9} />. Dafür können Sie den Entlastungsbetrag von 131 € im Monat einsetzen<Q n={7} />.</>,
+                    <><Etikett>Gut zu wissen:</Etikett> Ihr Angehöriger verbringt den Tag in der Einrichtung und ist abends und nachts zu Hause.{' '}<a href="/tagespflege-vs-24h-betreuung" className={QUELLE}>Tagespflege oder 24-Stunden-Pflege: Kosten</a></>,
+                  ],
+                },
+                {
+                  title: 'Kurzzeitpflege',
+                  punkte: [
+                    <><Etikett>Die Kasse zahlt:</Etikett> bis 3.539 € im Jahr für Pflege und Betreuung, höchstens acht Wochen lang<Q n={[3, 6]} />.</>,
+                    <><Etikett>Sie zahlen:</Etikett> Unterkunft, Verpflegung und Investitionskosten, auch hier mit dem Entlastungsbetrag<Q n={[7, 9]} />.</>,
+                    <><Etikett>Gut zu wissen:</Etikett> Kurzzeitpflege ist ein Heimplatz auf Zeit, etwa nach dem Krankenhaus. Die Kasse zahlt sie aus demselben Jahresbetrag wie die Verhinderungspflege. Was Sie dort verbrauchen, fehlt später für die Betreuung zu Hause.{' '}<a href="/kurzzeitpflege-oder-24h-pflege" className={QUELLE}>Kurzzeitpflege oder 24-Stunden-Pflege</a></>,
+                  ],
+                },
+                {
+                  title: <><Anker id="vergleich-heim" />Pflegeheim</>,
+                  punkte: [
+                    <><Etikett>Die Kasse zahlt:</Etikett> 1.319 € im Monat für die Pflege. Dazu kommt ein Zuschlag auf Ihren Anteil an den Pflegekosten, im ersten Jahr 15 %, ab dem vierten Jahr 75 %<Q n={14} />.</>,
+                    <><Etikett>Sie zahlen:</Etikett> im Bundesschnitt 3.364 € im Monat im ersten Jahr, der Zuschlag ist schon abgezogen. Darin stecken 1.775 € für Pflege und Ausbildungskosten, 1.068 € für Unterkunft und Verpflegung und 521 € Investitionskosten<Q n={15} />. Mit jedem Jahr im Heim steigt der Zuschlag, und Ihr Anteil sinkt.</>,
+                    <><Etikett>Gut zu wissen:</Etikett> Der Eigenanteil unterscheidet sich stark nach Bundesland.{' '}<a href="/pflegeheim-kosten-deutschland" className={QUELLE}>Pflegeheim-Kosten in Ihrem Bundesland</a></>,
+                  ],
+                },
+                {
+                  title: '24-Stunden-Pflege zu Hause',
+                  punkte: [
+                    <><Etikett>Pflegekasse und Steuer:</Etikett> 599 € Pflegegeld, anteilig 295 € Entlastungsbudget, wenn die Kasse den Einsatz als Verhinderungspflege anerkennt, und bis zu 333 € Steuerermäßigung im Monat.</>,
+                    <><Etikett>Sie zahlen:</Etikett> bei Primundus ab ca. 923 € im Monat, dazu An- und Abreise und Kost und Logis.</>,
+                    <><Etikett>Gut zu wissen:</Etikett> Die Betreuungskraft wohnt mit im Haus und ist bei Bedarf auch nachts da. Regelmäßige Einsätze in der Nacht kosten mehr.</>,
+                  ],
+                },
               ]}
             />
             <Text>
-              Wie viel bei Ihnen dazukommt, sehen Sie im Kostenrechner: ein paar Fragen, dann der Preis für Ihre
-              Situation, mit Pflegegeld, Entlastungsbudget und Steuerermäßigung schon abgezogen.
+              Braucht Ihr Angehöriger ständig eine Pflegefachkraft, etwa wegen Beatmung, ist das außerklinische
+              Intensivpflege. Eine dafür qualifizierte Ärztin oder ein Arzt verordnet sie, die Krankenkasse bezahlt
+              sie<Q n={12} />. Erwachsene leisten für die ersten 28 Tage im Jahr eine Zuzahlung. Diese Pflege kann eine
+              Betreuungskraft nicht übernehmen. <a href="/intensivpflege-zuhause" className={QUELLE}>Intensivpflege zu Hause</a>
+            </Text>
+            <HeimVsZuhause />
+            <Text>
+              Der Heimwert ist der Bundesdurchschnitt für das erste Jahr im Heim, unser Wert ein Ab-Preis. Der Heimwert ist
+              außerdem vor Steuer gerechnet; auch im Heim kann ein Teil der Kosten die Steuer mindern<Q n={10} />. Im Heim
+              sind Wohnen und Essen enthalten. Zu Hause zahlen Sie Miete und Lebensmittel weiter und stellen der
+              Betreuungskraft Zimmer und Verpflegung.
+            </Text>
+
+            <Zwischentitel>Wann eine andere Lösung günstiger oder nötig ist</Zwischentitel>
+            <Liste
+              punkte={[
+                'Braucht Ihr Angehöriger nur zu festen Zeiten Hilfe, morgens und abends, kann ein Pflegedienst genügen. Die Kasse zahlt dafür bei Pflegegrad 3 bis 1.497 € im Monat.',
+                'Ist tagsüber niemand im Haus, abends aber die Familie, kann die Tagespflege reichen. Sie kommt zum Pflegegeld dazu.',
+                'Ohne Pflegegrad gibt es kein Pflegegeld und kein Entlastungsbudget. Von den Zuschüssen bleibt dann nur die Steuerermäßigung.',
+                'Steht kein eigenes Zimmer für die Betreuungskraft frei, ist 24-Stunden-Pflege nicht möglich.',
+              ]}
+            />
+            <Kasten titel="Die Preisliste aller Pflegedienste in Ihrer Gegend bekommen Sie von der Pflegekasse">
+              <Text>
+                Fordern Sie bei der Pflegekasse die Leistungs- und Preisvergleichsliste an. Sie muss sie Ihnen schicken.
+                Darin stehen die zugelassenen Pflegedienste und Einrichtungen in Ihrer Gegend mit ihren Preisen<Q n={8} />.
+                Die Landesverbände der Pflegekassen stellen die Liste außerdem ins Internet.
+              </Text>
+            </Kasten>
+          </Abschnitt>
+
+          <Anker id="preisfaktoren" />
+          <Abschnitt id="faktoren" titel="Was den Preis für Ihre Situation verändert">
+            <Text>
+              Der Kostenrechner fragt nach der Pflegesituation und nach Ihren Wünschen an die Betreuungskraft. Die Aufschläge
+              auf den Grundpreis sind fest, gleiche Antworten ergeben den gleichen Preis<P n={1} />. Die Grafik zeigt, wie
+              stark die Faktoren im Vergleich wiegen. Den Betrag für Ihre Situation nennt der Rechner.
+            </Text>
+            <Preisfaktoren stand={false} />
+            <Text>
+              Am meisten wiegen ein Ehepaar statt einer Person, Deutschkenntnisse der Stufe „gut“ und Hilfe mehrmals pro
+              Nacht. Die Stufe „gut“ beschreibt der Rechner so: „Kann sich in nahezu allen Alltagssituationen auf Deutsch
+              verständigen.“ Einen mittleren Aufschlag kosten Deutschkenntnisse der Stufe „kommunikativ“ und weitere Personen
+              im Haushalt, für die die Betreuungskraft mitkocht und mitwäscht. Zur Stufe „kommunikativ“ heißt es im Rechner:
+              „Kann sich auf einfache Weise auf Deutsch verständigen.“ Klein sind die Aufschläge für Hilfe einmal pro Nacht
+              oder gelegentlich, für Rollstuhl oder Bettlägerigkeit, einen Führerschein, den Wunsch nach einer Betreuerin und
+              Pflegegrad 5. Gleich bleibt der Preis bei Pflegegrad 1 bis 4, mit Rollator und unabhängig von der Erfahrung der
+              Betreuungskraft.
+            </Text>
+            <Text>
+              Beispiel 1: Ihr Vater hat Demenz und steht nachts mehrmals auf. Sie wünschen eine Betreuungskraft, die sich auf
+              einfache Weise auf Deutsch mit ihm verständigen kann, also die Stufe „kommunikativ“. Zum Grundpreis kommen dann
+              ein großer Aufschlag für die Nächte und ein mittlerer für die Sprache. Braucht Ihr Vater die ganze Nacht über
+              Aufsicht, sprechen Sie vorher mit uns. Eine Betreuungskraft muss auch schlafen.
+            </Text>
+            <Text>
+              <Anker id="zwei-personen" />
+              Beispiel 2: Ihre Eltern leben zusammen, die Mutter hat Pflegegrad 3, der Vater Pflegegrad 2. Eine
+              Betreuungskraft versorgt beide. Das kostet mehr als für eine Person, aber weit weniger als das Doppelte. Dafür
+              bekommt jeder sein eigenes Pflegegeld und sein eigenes Entlastungsbudget. Mit der Steuerermäßigung, die es
+              einmal je Haushalt gibt, sind das bis zu 1.869 € Zuschüsse im Monat.
             </Text>
           </Abschnitt>
 
-          <Abschnitt id="nebenkosten" titel="Was dazukommt, und was nicht">
+          <Anker id="nebenkosten" />
+          <Abschnitt id="dazu" titel="Was zum Monatspreis dazukommt: Fahrten, neun Feiertage, Zimmer">
             <Text>
-              Der Monatspreis ist der Preis. Drei Posten kommen dazu, alle stehen so im Vertrag, den Sie vor der Entscheidung
-              lesen können:
+              Diese Posten stehen im Vertrag. Sie können ihn lesen, bevor Sie sich entscheiden:{' '}
+              <a href={MUSTERVERTRAG} className={QUELLE}>Mustervertrag als PDF</a>
+              <P n={2} />.
             </Text>
-            <Punkte
-              punkte={[
-                { title: 'An- und Abreise', desc: 'Die Betreuungskraft wird zu Ihnen gebracht und wieder abgeholt. Das kostet 125 € je Strecke. Beim Wechsel alle 6 bis 8 Wochen fallen also 250 € an. Am Wechseltag berechnen wir den Tagessatz für beide Betreuungskräfte, weil An- und Abreisetag Arbeitstage sind.' },
-                { title: 'Kost und Logis', desc: 'Die Betreuungskraft wohnt bei Ihnen: ein eigenes Zimmer, Verpflegung, Küche und Bad zur Mitbenutzung, Internet. Das stellen Sie, wie bei einem Mitbewohner.' },
-                { title: 'Feiertage', desc: 'An neun gesetzlichen Feiertagen im Jahr gilt der doppelte Tagessatz. Welche das sind, steht im Vertrag.' },
-              ]}
-            />
-            <Kasten augenbraue="Nicht im Preis, aber auch nicht Ihr Problem" titel="Was wir nicht berechnen">
+
+            <Zwischentitel>An- und Abreise: 125 € je Fahrt</Zwischentitel>
+            <Text>
+              Die Betreuungskraft wird in der Regel direkt zu Ihnen nach Hause gebracht und wieder abgeholt. Jede Fahrt kostet
+              125 €. Beim Wechsel alle 6 bis 8 Wochen fallen also 250 € an. Am Wechseltag berechnen wir den Tagessatz für
+              beide Betreuungskräfte, weil An- und Abreisetag Arbeitstage sind. Wird eine Betreuungskraft krank, zahlen Sie
+              für den Ersatz nur die Fahrten.
+            </Text>
+
+            <Zwischentitel>Feiertage: doppelter Tagessatz an neun Tagen</Zwischentitel>
+            <Text>
+              Laut Vertrag gilt an neun Feiertagen der doppelte Tagessatz: Karfreitag, Ostersonntag, Ostermontag, 1. Mai,
+              Heiligabend, 1. und 2. Weihnachtstag, Silvester und Neujahr. Für alle anderen Feiertage berechnen wir den
+              normalen Tagessatz.
+            </Text>
+
+            <Zwischentitel>Kost und Logis: Zimmer und Verpflegung</Zwischentitel>
+            <Text>
+              Die Betreuungskraft wohnt bei Ihrem Angehörigen. Sie stellen ihr ein eigenes Zimmer, möbliert, beheizt,
+              abschließbar und mit Fenster, dazu Verpflegung. Küche und Bad nutzt sie mit.
+            </Text>
+
+            <Kasten titel="Keine Vermittlungsgebühr, keine Anzahlung, keine Mindestlaufzeit">
               <HakenListe
                 punkte={[
-                  'Keine Vermittlungsgebühr, keine Anzahlung, keine Aufnahmegebühr',
-                  'Keine Krankheitstage: Fällt die Betreuungskraft aus, zahlen Sie für diese Tage nichts',
-                  'Keine Mindestlaufzeit und keine Kündigungsfrist: täglich kündbar',
-                  'Kein Aufpreis für die Organisation des Wechsels oder für Ihre Ansprechpartnerin',
+                  'Keine Aufnahmegebühr',
+                  'Krankheitstage der Betreuungskraft berechnen wir nicht',
+                  'Keine Kündigungsfrist: täglich kündbar, ein Anruf genügt',
+                  'Ihre Ansprechpartnerin kostet nichts extra',
                 ]}
               />
               <MehrDazu label="Alles im Wortlaut:" links={[{ href: MUSTERVERTRAG, text: 'Mustervertrag als PDF' }, { href: '/leistungen', text: 'Was die Betreuungskraft übernimmt' }]} />
             </Kasten>
           </Abschnitt>
 
-          <Abschnitt id="pflegegrad-kosten" titel="Was kostet 24-Stunden-Pflege nach Pflegegrad?">
+          <Abschnitt id="wer-zahlt" titel="Wer was bezahlt: Pflegekasse, Krankenkasse, Finanzamt, Sozialamt">
             <Text>
-              Der Preis der Betreuung hängt kaum vom Pflegegrad ab. Ihr Eigenanteil dagegen sinkt mit jedem Pflegegrad, denn
-              das Pflegegeld steigt. Beim Grundpreis für eine Person bleibt nach Pflegegeld, anteiligem Entlastungsbudget und
-              Steuerermäßigung:
+              Die Pflegekasse bezahlt die Betreuungskraft nicht direkt. Sie zahlt Leistungen an Ihren Angehörigen, und er
+              setzt sie für die Betreuung ein. Bei welcher Kasse er versichert ist, spielt keine Rolle: Die Beträge stehen im
+              Gesetz. Die private Pflegepflichtversicherung zahlt gleichwertige Leistungen<Q n={23} />.
             </Text>
-            <Tabelle
-              kopf={['Pflegegrad', 'Betreuung', 'Pflegegeld', 'Entlastungsbudget', 'Steuer', 'Selbst zu tragen']}
-              zeilen={[
-                ['Pflegegrad 2', 'ab 2.150 €', '− 347 €', '− 295 €', '− 333 €', 'ab ca. 1.175 €'],
-                ['Pflegegrad 3', 'ab 2.150 €', '− 599 €', '− 295 €', '− 333 €', 'ab ca. 923 €'],
-                ['Pflegegrad 4', 'ab 2.150 €', '− 800 €', '− 295 €', '− 333 €', 'ab ca. 722 €'],
-              ]}
-              betont={5}
-              fuss="Stand September 2026, Werte aus unserem Kostenrechner · zzgl. An- und Abreise 125 € je Strecke · Budget-Anteil setzt anerkannte Verhinderungspflege voraus"
-            />
+
+            <Zwischentitel>Pflegegeld: 347 bis 990 € im Monat</Zwischentitel>
             <Text>
-              Pflegegrad 5 hat das höchste Pflegegeld (990 €); die Betreuung kostet dort etwas mehr als der Grundpreis, weil
-              die Pflege aufwendiger ist. Ihren Eigenanteil zeigt der Rechner.
+              Ab Pflegegrad 2 zahlt die Pflegekasse jeden Monat Pflegegeld: 347 € bei Pflegegrad 2, 599 € bei Pflegegrad 3,
+              800 € bei Pflegegrad 4 und 990 € bei Pflegegrad 5<Q n={1} />. Ihr Angehöriger kann es frei verwenden, auch für
+              die Betreuungskraft. Eine Bedingung gibt es: Einmal im Halbjahr ruft er eine Beratung zu Hause ab. Unterbleibt
+              sie, kürzt die Kasse das Pflegegeld<Q n={1} />.
             </Text>
-            <KostenAufteilung />
-            <Punkte
-              punkte={[
-                { title: 'Ohne Pflegegrad', desc: 'Die Betreuung ist auch ohne Pflegegrad möglich, es gibt dann aber kein Pflegegeld und kein Entlastungsbudget. Beantragen Sie den Pflegegrad parallel; er wird ab dem Antragsmonat gezahlt.' },
-                { title: 'Pflegegrad 1', desc: 'Kein Pflegegeld und kein Entlastungsbudget. Der Entlastungsbetrag von 131 € im Monat gilt für anerkannte Alltagshilfen, in der Regel nicht für die Betreuungskraft. Ab Pflegegrad 2 lohnt sich die Betreuung finanziell deutlich mehr.' },
-                { title: 'Pflegegrad 2 bis 5', desc: 'Pflegegeld und Entlastungsbudget kommen direkt zu Ihrem Angehörigen; der Preis für die Betreuung bleibt gleich. Wer zu niedrig eingestuft ist, verschenkt jeden Monat Geld: Ein Widerspruch oder ein Antrag auf Höherstufung lohnt sich.' },
-              ]}
-            />
+
+            <Zwischentitel>Entlastungsbudget: 3.539 € im Jahr</Zwischentitel>
             <Text>
-              Quellen:{' '}
-              <a href="https://www.gesetze-im-internet.de/sgb_11/__37.html" target="_blank" rel="noopener noreferrer" className={QUELLE}>§ 37 SGB XI (Pflegegeld)</a>{' · '}
-              <a href="https://www.gesetze-im-internet.de/sgb_11/__42a.html" target="_blank" rel="noopener noreferrer" className={QUELLE}>§ 42a SGB XI (gemeinsamer Jahresbetrag)</a>{' · '}
-              <a href="https://www.gesetze-im-internet.de/estg/__35a.html" target="_blank" rel="noopener noreferrer" className={QUELLE}>§ 35a EStG (Steuerermäßigung)</a>{' · '}
-              <a href="https://www.bundesgesundheitsministerium.de/themen/pflege/online-ratgeber-pflege/leistungen-der-pflegeversicherung/leistungen-im-ueberblick" target="_blank" rel="noopener noreferrer" className={QUELLE}>BMG-Leistungsübersicht</a>{' · '}
-              Stand: September 2026
+              Für Verhinderungspflege und Kurzzeitpflege stellt die Kasse ab Pflegegrad 2 bis zu 3.539 € im Jahr
+              bereit<Q n={3} />. Das Gesetz nennt das den Gemeinsamen Jahresbetrag, umgangssprachlich heißt er
+              Entlastungsbudget. Sind Sie als Pflegeperson eingetragen und verhindert, etwa im Urlaub, zahlt die
+              Verhinderungspflege die Betreuungskraft<Q n={2} />. Fragen Sie vorher bei der Pflegekasse, ob sie den Einsatz so
+              anerkennt. Einen Antrag vorab brauchen Sie nicht. Die Rechnungen reichen Sie bis Ende des folgenden Jahres ein.
+              Was am 31. Dezember nicht verbraucht ist, verfällt.{' '}
+              <a href="/verhinderungspflege" className={QUELLE}>Verhinderungspflege und Entlastungsbudget</a>
             </Text>
-            <MehrDazu label="Mehr dazu:" links={[{ href: '/pflegegrade', text: 'Alle Pflegegrade 2026' }, { href: '/pflegegrad-beantragen', text: 'Pflegegrad beantragen' }, { href: '/pflegegrad-erhoehen', text: 'Pflegegrad erhöhen' }]} />
+
+            <Zwischentitel>Entlastungsbetrag und Pflegehilfsmittel</Zwischentitel>
+            <Text>
+              Daneben gibt es den Entlastungsbetrag von 131 € im Monat<Q n={7} />. Er ist zweckgebunden für Tages- oder
+              Nachtpflege, Kurzzeitpflege, Pflegedienst oder anerkannte Alltagshilfen, in der Regel nicht für die
+              Betreuungskraft. In unserer Beispielrechnung ziehen wir ihn deshalb nicht ab. Für Verbrauchsmittel wie
+              Handschuhe und Desinfektionsmittel zahlt die Kasse bis 42 € im Monat<Q n={14} />.
+            </Text>
+
+            <Zwischentitel>Krankenkasse: Behandlungspflege</Zwischentitel>
+            <Text>
+              Die Krankenkasse zahlt die Betreuungskraft nicht. Sie zahlt die Behandlungspflege, die der Arzt verordnet, zum
+              Beispiel Spritzen oder Verbände durch einen Pflegedienst<Q n={11} />. Das Pflegegeld bleibt dabei in voller
+              Höhe. Beides lässt sich kombinieren: Die Betreuungskraft hilft im Alltag, der Pflegedienst übernimmt die
+              Behandlungspflege.
+            </Text>
+
+            <Zwischentitel>Finanzamt: 20 %, höchstens 4.000 € im Jahr</Zwischentitel>
+            <Text>
+              20 % der Kosten ziehen Sie von Ihrer Einkommensteuer ab, höchstens 4.000 € im Jahr<Q n={10} />. Läuft die
+              Betreuung das ganze Jahr, erreichen Sie den Höchstbetrag schon beim Grundpreis: 12 × 2.150 € sind 25.800 €, 20 %
+              davon wären 5.160 €. Das gilt auch, wenn Sie die Erstattung der Pflegekasse für die Verhinderungspflege vorher
+              abziehen; das Pflegegeld ziehen Sie nicht ab<Q n={24} />. Das Finanzamt verlangt eine Rechnung und eine Zahlung
+              auf das Konto des Anbieters, Barzahlung zählt nicht. Die Ermäßigung hilft nur, wenn die Person, die die Rechnung
+              bezahlt, Einkommensteuer zahlt. Das kann auch ein Kind sein, das die Betreuung der Mutter in deren Wohnung
+              bezahlt<Q n={[10, 24]} />. Sie tragen die Kosten in der Anlage Haushaltsnahe Aufwendungen ein.{' '}
+              <a href="/pflege-steuerlich-absetzen" className={QUELLE}>Pflege steuerlich absetzen</a>
+            </Text>
+
+            <Zwischentitel>Sozialamt: Hilfe zur Pflege</Zwischentitel>
+            <Text>
+              Reichen Rente und Vermögen nicht, kann das Sozialamt Hilfe zur Pflege leisten, auch für die Pflege zu Hause. Es
+              entscheidet im Einzelfall und prüft Einkommen und Vermögen Ihres Angehörigen. Kinder zieht es nur heran, wenn
+              ihr jährliches Gesamteinkommen über 100.000 € liegt<Q n={13} />.{' '}
+              <a href="/24-stunden-pflege-kostenuebernahme" className={QUELLE}>Wer die Kosten der 24-Stunden-Pflege übernimmt</a>
+            </Text>
+
+            <Zwischentitel>
+              <Anker id="pflegegrad-kosten" />
+              Eigenanteil nach Pflegegrad
+            </Zwischentitel>
+            <KostenAufteilung stand={false} />
+            <Text>
+              Bei Pflegegrad 5 ist das Pflegegeld mit 990 € am höchsten. Die Betreuung kostet dort etwas mehr als der
+              Grundpreis, Ihren Eigenanteil zeigt der Rechner. Bei Pflegegrad 1 gibt es kein Pflegegeld und kein
+              Entlastungsbudget. Es bleiben der Entlastungsbetrag, die Pflegehilfsmittel und der Zuschuss für einen
+              Umbau<Q n={14} />. Die Betreuung ist auch ohne Pflegegrad möglich. Beantragen Sie ihn trotzdem: Die Kasse zahlt
+              ab dem Monat, in dem der Antrag eingeht<Q n={19} />.
+            </Text>
           </Abschnitt>
 
-          <Abschnitt id="zwei-personen" titel="Was kostet 24-Stunden-Pflege für zwei Personen?">
+          <Anker id="guenstiger" />
+          <Abschnitt id="anbieter" titel="Preise vergleichen: andere Anbieter und CariFair">
             <Text>
-              Werden beide Partner betreut, versorgt eine Betreuungskraft beide. Der Preis liegt über dem für eine Person,
-              aber weit unter dem Doppelten. Dafür hat jeder Partner mit Pflegegrad seinen eigenen Anspruch auf Pflegegeld
-              und Entlastungsbudget; die Steuerermäßigung gibt es einmal je Haushalt.
+              Die Einstiegspreise anderer Anbieter stehen mit Quelle und Stand in unserem{' '}
+              <a href="/anbieter-vergleich" className={QUELLE}>Anbietervergleich</a>
+              <P n={3} />. Rechnen Sie Tagespreise mal 30, bevor Sie vergleichen. Und fragen Sie bei jedem Ab-Preis, für
+              welche Pflegesituation er gilt. Für uns gilt die Bestpreisgarantie: Bei uns zahlen Sie nie mehr als für ein
+              vergleichbares Angebot. Legen Sie uns das Angebot vor, wir passen unseren Preis an. Marta antwortet innerhalb
+              eines Werktags. <a href={GARANTIE} className={GARANTIE_LINK}>Was heißt vergleichbar?</a>
             </Text>
-            <Tabelle
-              titel="Zuschüsse für ein Ehepaar: Pflegegrad 3 und Pflegegrad 2"
-              zeilen={[
-                ['Pflegegeld (599 € + 347 €)', '946 €'],
-                ['Entlastungsbudget (2 × 295 €)', '590 €'],
-                ['Steuerermäßigung (einmal je Haushalt)', '333 €'],
-                [<strong key="s">Zuschüsse zusammen im Monat</strong>, <strong key="w">bis zu 1.869 €</strong>],
-              ]}
-              betont={1}
-              fuss="Stand September 2026 · Budget-Anteil setzt anerkannte Verhinderungspflege für beide voraus · Steuerermäßigung 20 % der Kosten, höchstens 4.000 € im Jahr"
-            />
             <Text>
-              Der Eigenanteil für zwei ist damit oft niedriger als für eine Person allein. Zum Vergleich: Zwei Heimplätze
-              kosten im Bundesdurchschnitt über 6.700 € Eigenanteil im Monat. Braucht einer der beiden nachts Hilfe oder ist
-              bettlägerig, gelten die Faktoren von oben; den Preis für Ihre Situation zeigt der Rechner.
+              DIE WELT hat Primundus sechs Jahre in Folge ausgezeichnet, mehr dazu auf der Seite{' '}
+              <a href="/testsieger-24-stunden-pflege" className={QUELLE}>6× Testsieger</a>.
+            </Text>
+
+            <Zwischentitel>CariFair, das Modell des Caritasverbands für das Erzbistum Paderborn</Zwischentitel>
+            <Text>
+              Bei CariFair werden Sie selbst Arbeitgeber der Betreuungskraft und schließen den Arbeitsvertrag. Der
+              Caritasverband für das Erzbistum Paderborn nennt dafür diese Kosten im Monat<Q n={16} />: 2.730 € Bruttogehalt
+              nach Tarif, etwa 600 € Arbeitgeberanteil zur Sozialversicherung und 170 € für die Begleitung, im ersten Monat
+              665 €. Dazu kommen Fahrtkosten gegen Beleg, die gesetzliche Unfallversicherung und auf Wunsch die
+              Gehaltsabrechnung. Die Betreuungskraft arbeitet bei CariFair im Schnitt 38,5 Stunden in der Woche.
+            </Text>
+
+            <Zwischentitel>Selbstständige Betreuungskräfte: ein Hinweis</Zwischentitel>
+            <Text>
+              <strong className="font-semibold text-pm-ink">Hinweis:</strong> Es besteht die Gefahr der
+              Scheinselbstständigkeit, wenn eine Betreuungskraft als Selbstständige auftritt, aber im Haushalt wohnt, nach
+              Weisung der Familie arbeitet und nur diesen einen Auftraggeber hat, mit folgenden Konsequenzen für die Familie:
+              Sie gilt dann als Arbeitgeberin und muss Sozialversicherungsbeiträge nachzahlen; hinzu kommen Bußgelder, bei
+              Vorsatz ein Strafverfahren. Fragen Sie deshalb bei jedem Angebot, wer die Betreuungskraft anstellt.{' '}
+              <a href="/scheinselbststaendigkeit-pflege-vermeiden" className={QUELLE}>Scheinselbstständigkeit vermeiden</a>
             </Text>
           </Abschnitt>
 
-          <Abschnitt id="wer-zahlt" titel="Wer zahlt die 24-Stunden-Pflege? Pflegekasse, Krankenkasse, Steuer, Sozialamt">
+          <Stimmen eingebettet ids={STIMMEN_IDS} titel="Was Familien über unsere Kosten schreiben" />
+          {/* Herkunft der Stimmen (P4); der Link steht unter dem Band, weil das Band selbst nur „Alle … Bewertungen lesen“ trägt */}
+          <p className="-mt-8 text-[16px] leading-[1.6] text-pm-body">
+            <a href="/erfahrungen#pruefung" className={QUELLE}>So prüfen wir Bewertungen</a>
+            <P n={4} />
+          </p>
+
+          <Anker id="eigenanteil" />
+          <Abschnitt id="checkliste" titel="Kosten-Checkliste: Anträge, Fristen und Belege zum Abhaken">
             <Text>
-              Die Pflegekasse zahlt die Betreuungskraft nicht direkt. Sie zahlt Leistungen an Ihren Angehörigen, die Sie
-              für die Betreuung einsetzen. Das Finanzamt beteiligt sich über die Steuer. Die Krankenkasse zahlt nichts,
-              und das Sozialamt nur, wenn das Geld nicht reicht.
+              Mit dieser Liste holen Sie die Zuschüsse, die Ihrem Angehörigen zustehen. Sie gilt bei jedem Anbieter.
             </Text>
-            <Punkte
-              punkte={[
-                { title: 'Pflegekasse: Pflegegeld', desc: 'Ab Pflegegrad 2, monatlich 347 € (Pflegegrad 2), 599 € (3), 800 € (4) oder 990 € (5). Es wird an den Pflegebedürftigen gezahlt, wenn die Pflege zu Hause selbst organisiert ist, mit Angehörigen oder einer Betreuungskraft.' },
-                { title: 'Pflegekasse: Entlastungsbudget', desc: '3.539 € im Jahr für Verhinderungs- und Kurzzeitpflege, ab Pflegegrad 2. Sie können es für die Betreuungskraft einsetzen, wenn Ihre Kasse den Einsatz als Verhinderungspflege anerkennt; anteilig sind das 295 € im Monat. Fragen Sie vorher bei Ihrer Kasse nach.' },
-                { title: 'Pflegekasse: Pflegehilfsmittel', desc: '42 € im Monat für Verbrauchsmittel wie Handschuhe und Desinfektionsmittel, ab Pflegegrad 1. Der Entlastungsbetrag von 131 € im Monat gilt für anerkannte Alltagshilfen, in der Regel nicht für die Betreuungskraft.' },
-                { title: 'Krankenkasse', desc: 'Zahlt für die Betreuung nichts. Sie zahlt medizinische Behandlungspflege durch einen ambulanten Pflegedienst, etwa Spritzen, Verbände oder das Stellen von Medikamenten. Beides lässt sich gut kombinieren.' },
-                { title: 'Finanzamt', desc: '20 % der Kosten als haushaltsnahe Dienstleistung, höchstens 4.000 € Ersparnis im Jahr. Schon beim Grundpreis erreichen Sie den Höchstbetrag. Eintragen in der Anlage Haushaltsnahe Aufwendungen der Steuererklärung.' },
-                { title: 'Sozialamt', desc: 'Reichen Rente, Einkommen und Vermögen nicht, kann das Sozialamt Hilfe zur Pflege nach dem SGB XII leisten, auch zu Hause. Kinder werden erst herangezogen, wenn ihr jährliches Gesamteinkommen über 100.000 € liegt.' },
-              ]}
-            />
-            <Kasten augenbraue="Entlastungsbudget" titel="3.539 € im Jahr, flexibel für Verhinderungs- und Kurzzeitpflege" ton="gruen">
-              <HakenListe
-                punkte={[
-                  'Ab Pflegegrad 2, seit Juli 2025 ein gemeinsamer Jahresbetrag statt zwei getrennter Budgets',
-                  'Frei aufteilbar, höchstens acht Wochen je Leistungsart',
-                  'Keine Vorpflegezeit mehr: Anspruch ab dem ersten Tag mit Pflegegrad 2',
-                  '2026 ist das erste volle Jahr ohne Übergangsregelungen',
-                  'Nicht genutztes Budget verfällt am 31. Dezember',
-                ]}
+            <a
+              href={CHECKLISTE_PDF}
+              download
+              className="group flex items-center gap-4 self-start rounded-[16px] bg-white p-3 pr-5 shadow-lift transition-shadow hover:shadow-md"
+            >
+              <Image
+                src="/downloads/kosten-checkliste-24-stunden-pflege-vorschau.png"
+                alt="Kosten-Checkliste von Primundus: Anträge, Fristen und Belege zum Abhaken"
+                width={72}
+                height={102}
+                className="h-[102px] w-[72px] flex-none rounded-[6px] border border-pm-line object-cover object-top"
               />
-            </Kasten>
-            <Text>
-              Ob AOK, TK, Barmer, DAK oder eine private Pflegeversicherung: Die Leistungen der Pflegekasse sind gesetzlich
-              gleich, nur die Formulare unterscheiden sich. Landeszuschüsse kommen dazu, zum Beispiel das Bayerische
-              Landespflegegeld von 500 € im Jahr ab Pflegegrad 2.
-            </Text>
-            <MehrDazu label="Mehr dazu:" links={[{ href: '/finanzierung', text: 'Alle Zuschüsse 2026 im Überblick' }, { href: '/pflegegeld', text: 'Pflegegeld 2026' }, { href: '/verhinderungspflege', text: 'Verhinderungspflege und Entlastungsbudget' }, { href: '/sozialhilfe-bei-pflegebedarf', text: 'Sozialhilfe bei Pflegebedarf' }]} />
-          </Abschnitt>
-
-          <Abschnitt id="polnische-pflegekraft" titel="Was kostet eine polnische Pflegekraft?">
-            <Text>
-              Unsere Betreuungskräfte kommen aus Polen, und der Preis ab 2.150 € im Monat gilt für sie. Darin enthalten sind
-              Lohn und Sozialabgaben: Die Betreuungskraft ist bei uns angestellt und in Polen sozialversichert.
-              Die A1-Bescheinigung beantragen wir vor der Anreise; liegt sie bei Anreise noch nicht vor, wird sie nachgereicht. Sie werden nicht Arbeitgeber und zahlen weder Lohnsteuer noch
-              Sozialabgaben.
-            </Text>
-            <Text>
-              Wer bei „polnische Pflegekraft“ einen Preis unter 2.000 € liest, sollte fragen, wer der Arbeitgeber ist. Bei
-              selbstständigen Kräften gilt die Familie in der Regel als Arbeitgeber, mit Nachforderungen der
-              Sozialversicherung für bis zu vier Jahre. Bei Pflegegrad 3 bleiben bei uns nach den Zuschüssen ab ca. 923 €
-              im Monat, bei Pflegegrad 4 ab ca. 722 €.
-            </Text>
-            <MehrDazu label="Mehr dazu:" links={[{ href: '/pflegekraft-aus-polen', text: 'Pflegekraft aus Polen: Ablauf, Recht, Kosten' }, { href: '/rechtssicher', text: 'Entsendemodell und A1-Bescheinigung' }]} />
-          </Abschnitt>
-
-          <Abschnitt id="vergleich" titel="24-Stunden-Pflege oder Pflegeheim: Was ist günstiger?">
-            <Text>
-              Der durchschnittliche Eigenanteil im Pflegeheim beträgt 2026 bundesweit 3.364 € im Monat im ersten Jahr
-              (vdek-Auswertung, Stand 1. Juli 2026). Bei der 24-Stunden-Pflege zu Hause bleiben bei Pflegegrad 3 nach
-              Kassenzuschüssen und Steuerermäßigung ab ca. 923 € im Monat. Und Ihr Angehöriger bleibt in seiner Wohnung,
-              mit einer Betreuungskraft für sich allein.
-            </Text>
-            <HeimVsZuhause />
-            <Tabelle
-              kopf={['', '24-Stunden-Pflege', 'Pflegeheim']}
-              zeilen={[
-                ['Selbst zu tragen im Monat', 'ab ca. 923 €', 'Ø 3.364 €'],
-                ['Betreuung', '1:1, bei Bedarf auch nachts', 'Pflegepersonal für mehrere Bewohner'],
-                ['Wohnen', 'im eigenen Zuhause', 'Umzug ins Heim'],
-                ['Kündigung', 'täglich', 'mit Frist zum Monatsende'],
-              ]}
-              betont={1}
-              fuss="24-Stunden-Pflege: eine Person, Pflegegrad 3, Werte aus unserem Kostenrechner, zzgl. An- und Abreise · Pflegeheim: bundesweiter Durchschnitt, vdek-Auswertung, Stand 1. Juli 2026"
-            />
-            <MehrDazu label="Vollständiger Vergleich:" links={[{ href: '/24h-pflege-vs-pflegeheim-kosten', text: '24h-Pflege gegen Pflegeheim: Kostenvergleich 2026' }, { href: '/pflegeheim-kosten-deutschland', text: 'Pflegeheim-Kosten nach Bundesland' }]} />
-          </Abschnitt>
-
-          <Abschnitt id="eigenanteil" titel="Eigenanteil senken: alle Möglichkeiten">
-            <Text>
-              Mit der richtigen Kombination aller Leistungen sinkt der Betrag, den Sie selbst tragen, um mehrere hundert
-              Euro im Monat. Das sind die Stellschrauben:
-            </Text>
-            <Punkte
-              punkte={[
-                { title: '1. Pflegegrad richtig beantragen', desc: <>Jede Stufe bedeutet hunderte Euro mehr Pflegegeld im Monat. Wer zu niedrig eingestuft ist, verschenkt Geld. Im Zweifel Widerspruch einlegen. <a href="/pflegegrad-beantragen" className={QUELLE}>Pflegegrad beantragen</a></> },
-                { title: '2. Entlastungsbudget ausschöpfen', desc: <>3.539 € im Jahr verfallen, wenn sie nicht genutzt werden. Klären Sie mit Ihrer Kasse vorab, dass der Einsatz als Verhinderungspflege gilt, und reichen Sie die Rechnungen ein. <a href="/verhinderungspflege" className={QUELLE}>Verhinderungspflege und Entlastungsbudget</a></> },
-                { title: '3. Steuerermäßigung nutzen', desc: <>20 % der Betreuungskosten, höchstens 4.000 € im Jahr. Die Rechnungen per Überweisung bezahlen, nicht bar, sonst erkennt das Finanzamt sie nicht an. <a href="/pflege-steuerlich-absetzen" className={QUELLE}>Pflege steuerlich absetzen</a></> },
-                { title: '4. Pflegehilfsmittel beantragen', desc: '42 € im Monat für Verbrauchsmittel, direkt bei der Pflegekasse. Sie werden nach Hause geliefert.' },
-                { title: '5. Wohnraumanpassung fördern lassen', desc: <>Bis 4.180 € je Maßnahme für Umbauten wie Badumbau oder Treppenlift, bei mehreren Maßnahmen mehrfach. <a href="/wohnraumanpassung-foerderung" className={QUELLE}>Wohnraumanpassung: Förderung</a></> },
-                { title: '6. Landeszuschüsse prüfen', desc: <>Bayern zahlt 500 € Landespflegegeld im Jahr ab Pflegegrad 2, andere Länder haben eigene Programme. <a href="/foerderungen-nach-bundesland" className={QUELLE}>Förderungen nach Bundesland</a></> },
+              <span className="text-[17px] font-semibold leading-[1.4] text-pm-taupe-ink underline decoration-pm-taupe/40 underline-offset-4 group-hover:decoration-pm-taupe-ink">
+                Kosten-Checkliste als PDF zum Ausdrucken
+              </span>
+            </a>
+            <Gruppen
+              haken
+              gruppen={[
+                {
+                  title: 'Bei der Pflegekasse',
+                  punkte: [
+                    <>Pflegegrad beantragt. Die Kasse zahlt ab dem Monat des Antrags und muss in der Regel binnen 25 Arbeitstagen entscheiden<Q n={[19, 20]} />.</>,
+                    <>Bescheid geprüft. Ist der Pflegegrad zu niedrig, legen Sie innerhalb eines Monats Widerspruch ein<Q n={21} />.</>,
+                    <>Beratungsbesuch für dieses Halbjahr vereinbart, damit das Pflegegeld voll weiterläuft<Q n={1} />.</>,
+                    <>Mit der Kasse geklärt, ob sie die Betreuung als Verhinderungspflege anerkennt. Rechnungen bis Ende des folgenden Jahres einreichen<Q n={2} />.</>,
+                    <>Pflegehilfsmittel bis 42 € im Monat beantragt<Q n={14} />.</>,
+                    <>Umbau geplant, etwa eine Dusche statt der Wanne? Bis 4.180 € je Maßnahme beantragen<Q n={14} />.</>,
+                  ],
+                },
+                {
+                  title: 'Beim Finanzamt',
+                  punkte: [
+                    <>Rechnungen aufbewahrt und per Überweisung bezahlt<Q n={10} />.</>,
+                    'Geklärt, wer die Rechnung bezahlt und Einkommensteuer zahlt.',
+                  ],
+                },
+                {
+                  title: 'Im Bundesland',
+                  punkte: [<>In Bayern: Landespflegegeld von 500 € im Jahr ab Pflegegrad 2 einmal beantragt<Q n={17} />.</>],
+                },
+                {
+                  title: 'Im Angebot und zu Hause',
+                  punkte: [
+                    'Monatspreis, Kosten je Fahrt, Feiertage und Wechseltag stehen schriftlich im Angebot.',
+                    'Ein eigenes Zimmer für die Betreuungskraft ist frei.',
+                  ],
+                },
               ]}
             />
-            <MehrDazu label="Alle Tipps:" links={[{ href: '/eigenanteil-24h-pflege-senken', text: 'Eigenanteil senken: alle Möglichkeiten 2026' }]} />
-          </Abschnitt>
-
-          <Abschnitt id="guenstiger" titel="Günstiger geht es nur auf eigenes Risiko">
-            <Text>
-              Angebote unter 2.000 € im Monat gibt es, meist von „selbstständigen“ Betreuungskräften oder über private
-              Vermittlung. Wer im Haushalt wohnt, weisungsgebunden arbeitet und nur einen Auftraggeber hat, ist in der Regel
-              scheinselbstständig. Dann gelten Sie als Arbeitgeber: Sozialversicherungsbeiträge können für bis zu vier
-              Jahre nachgefordert werden, dazu Bußgelder. Der Preisvorteil ist dann schnell aufgebraucht.
-            </Text>
-            <Text>
-              Auch die oft zitierten 1.850 € der Caritas gibt es so nicht. Beim Modell CariFair sind Sie selbst Arbeitgeber.
-              Nach Angaben von{' '}
-              <a href="https://carifair.de/fuer-pflegebeduerftigeund-angehoerige/kosten" target="_blank" rel="noopener noreferrer" className={QUELLE}>CariFair</a>{' '}
-              zahlen Sie dort rund 2.730 € Bruttogehalt, dazu etwa 600 € Sozialabgaben und 170 € Koordination im Monat.
-              Die Betreuungskraft arbeitet dafür 38,5 Stunden in der Woche. Bei den großen Anbietern beginnen die Preise
-              2026 zwischen rund 2.500 und 3.000 € im Monat. Wir liegen mit 2.150 € darunter, weil unsere Betreuungskräfte
-              bei uns angestellt sind und keine Vermittlungsgebühr anfällt. Dazu kommt die Bestpreisgarantie: nie mehr als
-              für ein vergleichbares Angebot.
-            </Text>
-            <MehrDazu label="Mehr dazu:" links={[{ href: '/scheinselbststaendigkeit-pflege-vermeiden', text: 'Scheinselbstständigkeit vermeiden' }, { href: '/anbieter-vergleich', text: 'Anbieter im Vergleich: Preise, Gebühren, Vertragsbindung' }]} />
           </Abschnitt>
 
           <Abschnitt id="faq" titel="Häufige Fragen zu den Kosten der 24-Stunden-Pflege">
             <Fragen fragen={FRAGEN} />
             <MehrDazu label="Ihr Preis:" links={[{ href: RECHNER, text: 'Preis und passende Pflegekräfte in 2 Minuten' }]} />
+          </Abschnitt>
+
+          <Abschnitt id="quellen" titel="Quellen und Angaben von Primundus">
+            <Quellenkasten
+              einleitung={<strong className="font-bold text-pm-ink">Quellen, alle abgerufen am {AKTUALISIERT.sichtbar}</strong>}
+              quellen={QUELLEN}
+              angaben={ANGABEN}
+              methode={
+                <>
+                  <h3 className="text-[18px] font-extrabold tracking-[-0.01em] text-pm-ink">So rechnen wir</h3>
+                  <p>
+                    Gesetzliche Beträge übernehmen wir aus dem Gesetzestext und der Übersicht des Bundesgesundheitsministeriums.
+                    Jahresbeträge teilen wir durch 12 und runden auf ganze Euro. Unsere Preise stammen aus dem Kostenrechner,
+                    Vertragsregeln aus dem Mustervertrag. Wo eine Angabe aus unseren eigenen Unterlagen stammt, steht im Text
+                    ein hochgestelltes P mit Nummer; die Liste darüber nennt die Unterlage.
+                  </p>
+                </>
+              }
+            />
           </Abschnitt>
 
           <Abschnitt id="weitere-themen" titel="Alle Artikel zu Kosten und Finanzierung">
@@ -474,7 +714,7 @@ export default function Kosten() {
         </RatgeberRumpf>
       </div>
 
-      <KontaktBand />
+      <KontaktBand ohneBewertungen />
     </>
   )
 }
