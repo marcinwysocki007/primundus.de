@@ -41,6 +41,12 @@ export async function ladeStimmen(max = 9) {
 }
 type Stand = Awaited<ReturnType<typeof ladeStimmen>>
 
+/** Alle Bewertungen ohne Filter (für die feste Auswahl in `Stimmen ids`) */
+async function ladeAlleBewertungen() {
+  const [backend, google] = await Promise.all([ladeDirekteBewertungen(), ladeGoogleDaten()])
+  return alleBewertungen(google.bewertungen, backend)
+}
+
 // Haken-Kachel der Partnerseite (.vt__ic)
 function Haken({ klein = false }: { klein?: boolean }) {
   return (
@@ -214,10 +220,27 @@ function StimmeKarte({ b, schmal }: { b: Bewertung; schmal: boolean }) {
  * „Familien aus <Ort> über uns", Anker stimmen-vor-ort. Bis dahin hatten die Ortsseiten als einzige
  * Seitenart helle Karten (OrtStimmen); Martin: „Die Kundenmeinung hatten wir doch so schön dunkel gemacht überall."
  */
-export async function Stimmen({ eingebettet = false, ort, anzahl, titel }: { eingebettet?: boolean; ort?: string; anzahl?: number; titel?: string } = {}) {
-  // Mit Ort: alle laden, sonst fehlt die örtliche Stimme, wenn sie älter als die 40 neuesten ist (Worms: März 2025)
-  const d = ort ? await ladeStimmen(200) : await ladeStimmen()
-  if (ort) {
+export async function Stimmen({ eingebettet = false, ort, anzahl, titel, ids, anker }: {
+  eingebettet?: boolean
+  ort?: string
+  anzahl?: number
+  titel?: string
+  /**
+   * Feste Auswahl in dieser Reihenfolge (28.11.2026, Neufassung /kosten, /24-stunden-pflege, /kostenuebernahme): Jede
+   * Kernseite zeigt die Stimmen, die zu ihrem Thema passen, statt überall dieselben neun. Wortlaut kommt immer aus den
+   * Bewertungsquellen, nie von Hand. Eine ID, die es nicht (mehr) gibt, fällt still weg.
+   */
+  ids?: string[]
+  /** Anker der Sektion, Standard kundenstimmen bzw. stimmen-vor-ort */
+  anker?: string
+} = {}) {
+  // Mit Ort: alle laden, sonst fehlt die örtliche Stimme, wenn sie älter als die 40 neuesten ist (Worms: März 2025).
+  // Feste Auswahl: Schnitt und Anzahl aus ladeStimmen, die Stimmen selbst aus allen Bewertungen.
+  const d = ids?.length ? await ladeStimmen(0) : ort ? await ladeStimmen(200) : await ladeStimmen()
+  if (ids?.length) {
+    const alle = await ladeAlleBewertungen()
+    d.stimmen = ids.map((id) => alle.find((b) => b.id === id)).filter((b): b is Bewertung => Boolean(b))
+  } else if (ort) {
     const vorn = d.stimmen.filter((b) => b.ort === ort)
     const rest = d.stimmen.filter((b) => b.ort !== ort)
     d.stimmen = [...vorn, ...rest].slice(0, anzahl ?? 6)
@@ -225,7 +248,7 @@ export async function Stimmen({ eingebettet = false, ort, anzahl, titel }: { ein
   if (!d.stimmen.length) return null
   return (
     <section
-      id={ort ? 'stimmen-vor-ort' : 'kundenstimmen'}
+      id={anker ?? (ort ? 'stimmen-vor-ort' : 'kundenstimmen')}
       aria-labelledby="stimmen-titel"
       className={eingebettet ? 'my-12 scroll-mt-24 overflow-hidden bg-pm-deep max-md:-mx-5 md:rounded-[28px]' : 'scroll-mt-24 overflow-hidden bg-pm-deep'}
     >

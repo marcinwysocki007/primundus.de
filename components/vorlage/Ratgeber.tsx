@@ -134,6 +134,51 @@ export function StandardUnterzeile({ ort, inOrt }: { ort?: string; inOrt?: strin
   )
 }
 
+/**
+ * Autorzeile der Ratgeber (28.11.2026): rundes Foto, Name mit Link aufs Team, Rolle, letzte Änderung mit Inhalt, Lesezeit.
+ * Die Änderungszeile sagt, WAS geändert wurde („Zuletzt geändert am 28. November 2026: Vergleich mit dem Heim ergänzt“),
+ * nicht nur, dass etwas geändert wurde. Maschinenlesbar steht dasselbe im Article-JSON-LD (author, dateModified).
+ */
+export function Autorzeile({
+  aktualisiert,
+  lesezeit,
+  geaendert,
+  verweis,
+}: {
+  aktualisiert: string
+  lesezeit?: string
+  geaendert?: ReactNode
+  verweis?: { href: string; text: string }
+}) {
+  return (
+    <div className="flex items-start gap-3 text-[14.5px] leading-[1.5] text-pm-mute">
+      <Image src="/images/marta-kapcio-gesicht.jpg" alt="Marta Kapcio, Pflegeberaterin bei Primundus" width={44} height={44} className="mt-0.5 h-11 w-11 flex-none rounded-full object-cover object-top" />
+      <p className="min-w-0">
+        Von{' '}
+        <a href="/ueber-uns#team" className="font-semibold text-pm-ink underline decoration-pm-taupe/40 underline-offset-4 hover:decoration-pm-ink">Marta Kapcio</a>
+        , Pflegeberaterin bei Primundus
+        <br />
+        {geaendert ? (
+          <>
+            Zuletzt geändert am <span className="whitespace-nowrap">{aktualisiert}</span>: {geaendert}
+          </>
+        ) : (
+          <>
+            Aktualisiert am <span className="whitespace-nowrap">{aktualisiert}</span>
+          </>
+        )}
+        {lesezeit ? <> · <span className="whitespace-nowrap">{lesezeit} Lesezeit</span></> : null}
+        {verweis ? (
+          <>
+            {' '}·{' '}
+            <a href={verweis.href} className="whitespace-nowrap text-pm-taupe-ink underline decoration-pm-taupe/40 underline-offset-4 hover:decoration-pm-taupe-ink">{verweis.text}</a>
+          </>
+        ) : null}
+      </p>
+    </div>
+  )
+}
+
 export function RatgeberKopf({
   pfad,
   augenbraue,
@@ -156,6 +201,7 @@ export function RatgeberKopf({
   nachTitel,
   siegel = true,
   siegelZiel = '/testsieger-24-stunden-pflege',
+  autor,
 }: {
   pfad: { label: string; href?: string }[]
   augenbraue: string
@@ -247,6 +293,13 @@ export function RatgeberKopf({
   siegel?: boolean
   /** Ziel des Siegels, Standard die Testsieger-Seite */
   siegelZiel?: string
+  /**
+   * Autorzeile statt der Datumszeile (28.11.2026, Neufassung der Kernseiten nach dem Google-Update): Foto, „Von Marta
+   * Kapcio, Pflegeberaterin bei Primundus“, „Zuletzt geändert am …: <was>“ und die Lesezeit. Steht an derselben Stelle
+   * wie bisher „Aktualisiert am … · Lesezeit“, damit sich am ersten Bildschirm nichts verschiebt. Kein „fachlich
+   * geprüft“: Marta ist Pflegeberaterin, keine examinierte Pflegefachkraft (Martin 28.11.2026).
+   */
+  autor?: { geaendert?: ReactNode; verweis?: { href: string; text: string } }
 }) {
   // Kasten gibt es mit Häkchen-Punkten ODER mit Sprungverweisen — für die Anordnung zählt nur, ob er da ist
   const hatBlick = Boolean(blick?.length) || Boolean(blickVerweise?.length)
@@ -364,7 +417,9 @@ export function RatgeberKopf({
                 für alle Seitenarten außer den Ortsseiten. */}
             {/* Auf den Ortsseiten steht die Zeile nicht zwischen Einleitung und Ansprechpartnerin,
                 sondern unter dem ganzen Kopf — dort stört sie den Verkaufsteil nicht. */}
-            {aktualisiert && lesezeit && !person ? (
+            {autor && aktualisiert && !person ? (
+              <div className="mt-7"><Autorzeile aktualisiert={aktualisiert} lesezeit={lesezeit} {...autor} /></div>
+            ) : aktualisiert && lesezeit && !person ? (
               <p className="mt-7 text-[14px] leading-[1.45] text-pm-mute">
                 <span className="whitespace-nowrap">Aktualisiert am {aktualisiert}</span> · <span className="whitespace-nowrap">{lesezeit} Lesezeit</span>
               </p>
@@ -397,7 +452,9 @@ export function RatgeberKopf({
           {siegelSpalte ? <div className="hidden lg:block"><SiegelKopf ziel={siegelZiel} karte /></div> : null}
         </div>
 
-        {aktualisiert && lesezeit && person ? (
+        {autor && aktualisiert && person ? (
+          <div className="mt-8"><Autorzeile aktualisiert={aktualisiert} lesezeit={lesezeit} {...autor} /></div>
+        ) : aktualisiert && lesezeit && person ? (
           <p className="mt-8 text-[14px] leading-[1.45] text-pm-mute">
             <span className="whitespace-nowrap">Aktualisiert am {aktualisiert}</span> · <span className="whitespace-nowrap">{lesezeit} Lesezeit</span>
           </p>
