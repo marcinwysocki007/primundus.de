@@ -160,7 +160,7 @@ const GARANTIE_LINK = 'font-semibold text-pm-green-deep underline decoration-pm-
 // Angaben aus eigenen Unterlagen, im Text als <P n={…} />
 const ANGABEN: QuelleEintrag[] = [
   { titel: 'Grundpreis ab 2.150 €, Preisfaktoren und Deutsch-Stufen: Preiskonfiguration und Fragen unseres Kostenrechners', href: RECHNER },
-  { titel: 'Tagessatz, 125 € je Fahrt, neun Feiertage, Wechseltag, Krankheitstage, Ersatz, Zimmer: Mustervertrag (PDF)', href: MUSTERVERTRAG },
+  { titel: 'Tagessatz, 125 € je Fahrt, neun Feiertage, Wechseltag, Krankheitstage, Ersatz, Zimmer, Arbeitszeit und freie Zeit (§ 1 Nr. 9): Mustervertrag (PDF)', href: MUSTERVERTRAG },
   { titel: <a href="/anbieter-vergleich" className={ANGABE}>Einstiegspreise anderer Anbieter mit Quelle und Stand</a> },
   { titel: <a href="/erfahrungen" className={ANGABE}>Kundenstimmen im Wortlaut mit Herkunft</a> },
   { titel: 'Bestpreisgarantie mit allen Bedingungen', href: GARANTIE },
@@ -273,7 +273,8 @@ export default function Kosten() {
             </Text>
             <Text>
               Der Name „24-Stunden-Pflege“ beschreibt, dass die Betreuungskraft mit im Haus wohnt und bei Bedarf auch nachts
-              da ist. Sie hat geregelte Arbeitszeiten mit Pausen und Ruhezeiten.
+              da ist. Der Vertrag mit Primundus begrenzt ihre Arbeitszeit, und außerhalb der Arbeitszeit kann sie das Haus
+              verlassen<P n={2} />.
             </Text>
             <Text>
               Der Grundpreis gilt für eine Person, die allein oder mit Rollator geht und nachts keine Hilfe braucht. Er gilt,
