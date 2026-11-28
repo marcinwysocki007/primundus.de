@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { KontaktBand } from '@/components/ArticleCTA'
 import {
-  Abschnitt, Fragen, Gegenueber, Gruppen, Kasten, Liste, RatgeberKopf, RatgeberRumpf, RechnerKasten, Tabelle, Text, Zwischentitel,
+  Abschnitt, Fragen, Gegenueber, Gruppen, Kasten, Liste, RatgeberKopf, StandardUnterzeile, RatgeberRumpf, RechnerKasten, Tabelle, Text, Zwischentitel,
 } from '@/components/vorlage/Ratgeber'
 import { P, Q, Quellenkasten } from '@/components/vorlage/Quellen'
 import { LeistungsAmpel } from '@/components/grafik/LeistungsAmpel'
@@ -110,12 +110,15 @@ const schemaMarkup = [
 const LINK = 'text-pm-taupe-ink underline decoration-pm-taupe/40 underline-offset-4 hover:decoration-pm-taupe-ink transition-colors'
 
 // Antwort direkt unter der H1 (Platz `nachTitel`, Schrift wie die Unterzeile)
+// Antwort-Absatz unter dem Knopf (28.11.2026): Martins Regel vom 23.09. „Knopf, Gesichter, Sterne direkt unter der H1“.
+// Über dem Knopf schob die doppelt so lange Antwort ihn am iPhone 13 auf ca. 660 px, beim Erstbesuch unter die
+// Cookie-Leiste (553 px). Wortlaut unverändert, nur die Reihenfolge.
 const ANTWORT = (
-  <p className="text-[18px] md:text-[20px] leading-[1.55] text-pm-body max-w-[36rem] [text-wrap:pretty]">
+  <>
     Bei der 24-Stunden-Pflege zieht eine Betreuungskraft zu Ihrem Angehörigen und lebt mit im Haushalt. Sie hilft beim
     Waschen, Anziehen und Essen, führt den Haushalt und ist bei Bedarf auch nachts da, arbeitet aber nicht rund um die Uhr.
     Spritzen, Verbände und andere Behandlungspflege übernimmt weiter ein Pflegedienst.
-  </p>
+  </>
 )
 
 // „Auf einen Blick“ als Inhaltsverzeichnis: je Zeile Grund + Sprung (Reihenfolge wie im Entwurf)
@@ -330,7 +333,9 @@ export default function VierUndZwanzigStundenPflege() {
           ]}
           augenbraue="6× Testsieger DIE WELT"
           titel={H1}
-          nachTitel={ANTWORT}
+          unterzeile={<StandardUnterzeile />}
+          einleitungTitel="Was ist 24-Stunden-Pflege?"
+          einleitung={ANTWORT}
           aktualisiert={AKTUALISIERT.sichtbar}
           lesezeit="13 Min."
           autor={{ geaendert: 'Seite neu gegliedert, neu sind die Abschnitte zu Grenzen und Erfahrungen, die Checkliste und die verlinkten Quellen.' }}

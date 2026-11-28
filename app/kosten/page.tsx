@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import { KontaktBand } from '@/components/ArticleCTA'
 import {
-  Abschnitt, Fragen, Gruppen, HakenListe, Kasten, Liste, MehrDazu, RatgeberKopf, RatgeberRumpf, RechnerKasten, Text, Zwischentitel, zusammenhalten,
+  Abschnitt, Fragen, Gruppen, HakenListe, Kasten, Liste, MehrDazu, RatgeberKopf, StandardUnterzeile, RatgeberRumpf, RechnerKasten, Text, Zwischentitel, zusammenhalten,
 } from '@/components/vorlage/Ratgeber'
 import { P, Q, Quellenkasten, type QuelleEintrag } from '@/components/vorlage/Quellen'
 import { HeimVsZuhause, KostenAufteilung, Preisfaktoren } from '@/components/grafik/Grafik'
@@ -226,7 +226,11 @@ export default function Kosten() {
           titel={H1}
           knopf={{ href: RECHNER, text: 'Preis & Pflegekräfte ansehen' }}
           knopfOben
-          unterzeile={
+          // 28.11.2026: Rechner-Zeile über dem Knopf wie bisher (Martin 23.09.: kein Preis im ersten Absatz, Knopf direkt
+          // unter der H1); die Antwort mit dem Preis steht darunter, Wortlaut unverändert.
+          unterzeile={<StandardUnterzeile />}
+          einleitungTitel="Was kostet 24-Stunden-Pflege?"
+          einleitung={
             <>
               Bei Primundus kostet die 24-Stunden-Pflege ab 2.150 € im Monat. Bei Pflegegrad 3 zahlen Sie nach Pflegegeld,
               Entlastungsbudget und Steuerermäßigung ab ca. 923 € selbst. Ihren eigenen Preis sehen Sie in 2 Minuten, die
