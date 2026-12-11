@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { KontaktBand } from '@/components/ArticleCTA'
 import { Sicher } from '@/components/Sicher'
 import {
+  StandardUnterzeile,
   Abschnitt, DunklerAbschnitt, Fragen, Kasten, MehrDazu, Punkte, RatgeberKopf, RatgeberRumpf, RechnerKasten, Schritte, Tabelle, Text,
   Zwischentitel,
 } from '@/components/vorlage/Ratgeber'
@@ -181,6 +182,10 @@ export default function Pflegegeld() {
             'Beratungsbesuch je Halbjahr Pflicht, sonst kürzt die Kasse',
             'Keine Erhöhung 2026 und 2027; nächste Anpassung 1. Januar 2028 (§ 30 SGB XI)',
           ]}
+          knopf={{ href: 'https://kostenrechner.primundus.de/?start=1&src=apex-pflegegeld', text: 'Preis & Pflegekräfte ansehen' }}
+          knopfOben
+          unterzeile={<StandardUnterzeile />}
+          einleitungTitel="Was Pflegegeld ist"
         />
 
         <RatgeberRumpf abschnitte={SECTIONS}>

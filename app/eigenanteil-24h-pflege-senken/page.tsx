@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { KontaktBand } from '@/components/ArticleCTA'
 import {
+  StandardUnterzeile,
   Abschnitt, Fragen, HakenListe, Kasten, MehrDazu, Punkte, RatgeberKopf, RatgeberRumpf, Tabelle, Text, Vorspann,
 } from '@/components/vorlage/Ratgeber'
 import { Weiterlesen } from '@/components/Weiterlesen'
@@ -88,6 +89,10 @@ export default function EigenanteilSenken() {
           einleitung="24h-Pflege kostet ab 2.150 Euro im Monat — aber wer alle verfügbaren Leistungen kennt und kombiniert, senkt den tatsächlichen Eigenanteil bei Pflegegrad 3 auf ab ca. 923 Euro. Viele Familien verschenken hunderte Euro monatlich weil sie nicht alle Möglichkeiten nutzen."
           aktualisiert={AKTUALISIERT.sichtbar}
           lesezeit="6 Min."
+          knopf={{ href: 'https://kostenrechner.primundus.de/?start=1&src=apex-eigenanteil-24h-pflege-senken', text: 'Preis & Pflegekräfte ansehen' }}
+          knopfOben
+          unterzeile={<StandardUnterzeile />}
+          einleitungTitel="Wie viel Sie selbst zahlen"
         />
 
         <RatgeberRumpf abschnitte={SECTIONS}>

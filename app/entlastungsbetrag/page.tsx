@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { KontaktBand } from '@/components/ArticleCTA'
 import {
+  StandardUnterzeile,
   Abschnitt, DunklerAbschnitt, Fragen, Kasten, MehrDazu, Punkte, RatgeberKopf, RatgeberRumpf, Schritte, Tabelle, Text,
 } from '@/components/vorlage/Ratgeber'
 import { Weiterlesen } from '@/components/Weiterlesen'
@@ -95,6 +96,10 @@ export default function Entlastungsbetrag() {
                 '2026 identisch zu 2025 — nächste Anpassung frühestens 2028',
                 'Viele Anbieter unbekannt — Pflegekasse nach anerkannten Diensten fragen',
               ]}
+          knopf={{ href: 'https://kostenrechner.primundus.de/?start=1&src=apex-entlastungsbetrag', text: 'Preis & Pflegekräfte ansehen' }}
+          knopfOben
+          unterzeile={<StandardUnterzeile />}
+          einleitungTitel="Was der Entlastungsbetrag ist"
         />
 
         <RatgeberRumpf abschnitte={SECTIONS}>

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { KontaktBand } from '@/components/ArticleCTA'
 import {
+  StandardUnterzeile,
   Abschnitt, DunklerAbschnitt, Fragen, Kasten, MehrDazu, Punkte, RatgeberKopf, RatgeberRumpf, Tabelle, Text, Vorspann,
 } from '@/components/vorlage/Ratgeber'
 import { Weiterlesen } from '@/components/Weiterlesen'
@@ -84,6 +85,10 @@ export default function PflegegradNachSchlaganfall() {
           einleitung="Nach einem Schlaganfall ändert sich oft alles innerhalb von Stunden. Der Pflegegrad bestimmt welche Kassenzuschüsse zur Verfügung stehen — und sollte so früh wie möglich beantragt werden, da er rückwirkend ab Antragsdatum gilt. Welcher Pflegegrad realistisch ist, hängt vom tatsächlichen Ausmaß der Folgeschäden ab."
           aktualisiert={AKTUALISIERT.sichtbar}
           lesezeit="6 Min."
+          knopf={{ href: 'https://kostenrechner.primundus.de/?start=1&src=apex-pflegegrad-nach-schlaganfall', text: 'Preis & Pflegekräfte ansehen' }}
+          knopfOben
+          unterzeile={<StandardUnterzeile />}
+          einleitungTitel="Früh beantragen lohnt sich"
         />
 
         <RatgeberRumpf abschnitte={SECTIONS}>

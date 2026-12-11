@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { KontaktBand } from '@/components/ArticleCTA'
 import {
+  StandardUnterzeile,
   Abschnitt, Fragen, Gegenueber, Liste, MehrDazu, RatgeberKopf, RatgeberRumpf, RechnerKasten, Tabelle, Text,
 } from '@/components/vorlage/Ratgeber'
 import { ArticleProgressBar } from '@/components/ArticleProgressBar'
@@ -107,6 +108,10 @@ export default function Page() {
             'Entlastungsbetrag: 131 € im Monat, in der Regel nicht für die Betreuungskraft',
             'Bayern: Landespflegegeld 500 € im Jahr zusätzlich',
           ]}
+          knopf={{ href: 'https://kostenrechner.primundus.de/?start=1&src=apex-pflegegeld-und-24h-pflege-kombi', text: 'Preis & Pflegekräfte ansehen' }}
+          knopfOben
+          unterzeile={<StandardUnterzeile />}
+          einleitungTitel="Gibt es Pflegegeld bei 24-Stunden-Pflege?"
         />
 
         <RatgeberRumpf abschnitte={SECTIONS}>

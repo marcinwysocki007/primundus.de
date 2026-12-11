@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { KontaktBand } from '@/components/ArticleCTA'
 import {
+  StandardUnterzeile,
   Abschnitt, DunklerAbschnitt, Fragen, HakenListe, MehrDazu, Punkte, RatgeberKopf, RatgeberRumpf, Tabelle, Text,
 } from '@/components/vorlage/Ratgeber'
 import { Weiterlesen } from '@/components/Weiterlesen'
@@ -93,6 +94,10 @@ export default function HerzinsuffizienzPflege() {
                 'Kassenzuschüsse: 347–800 €/Monat + 3.539 €/Jahr Entlastungsbudget',
                 'Notfallzeichen kennen: Plötzliche Gewichtszunahme, Atemnot, Unterschenkelödeme',
               ]}
+          knopf={{ href: 'https://kostenrechner.primundus.de/?start=1&src=apex-herzinsuffizienz-pflege', text: 'Preis & Pflegekräfte ansehen' }}
+          knopfOben
+          unterzeile={<StandardUnterzeile />}
+          einleitungTitel="Pflege zu Hause bei Herzschwäche"
         />
 
         <RatgeberRumpf abschnitte={SECTIONS}>

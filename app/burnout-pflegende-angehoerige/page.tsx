@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { KontaktBand } from '@/components/ArticleCTA'
 import {
+  StandardUnterzeile,
   Abschnitt, DunklerAbschnitt, Fragen, MehrDazu, Punkte, RatgeberKopf, RatgeberRumpf, Text,
 } from '@/components/vorlage/Ratgeber'
 import { Weiterlesen } from '@/components/Weiterlesen'
@@ -94,6 +95,10 @@ export default function BurnoutPflegendeAngehoerige() {
                 'Pflegestützpunkte und Selbsthilfegruppen kostenlos nutzen',
                 'Eigene Gesundheit schützen = beste Pflege für den Angehörigen',
               ]}
+          knopf={{ href: 'https://kostenrechner.primundus.de/?start=1&src=apex-burnout-pflegende-angehoerige', text: 'Preis & Pflegekräfte ansehen' }}
+          knopfOben
+          unterzeile={<StandardUnterzeile />}
+          einleitungTitel="Wenn die Pflege zu viel wird"
         />
 
         <RatgeberRumpf abschnitte={SECTIONS}>

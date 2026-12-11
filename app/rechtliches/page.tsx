@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { KontaktBand } from '@/components/ArticleCTA'
-import { Abschnitt, Kasten, MehrDazu, Punkte, RatgeberKopf, RatgeberRumpf, Text, Vorspann } from '@/components/vorlage/Ratgeber'
+import { StandardUnterzeile, Abschnitt, Kasten, MehrDazu, Punkte, RatgeberKopf, RatgeberRumpf, Text, Vorspann } from '@/components/vorlage/Ratgeber'
 import { ArticleTOC } from '@/components/ArticleTOC'
 
 // Übersicht in der Seitenvorlage (19.09.2026, scripts/codemods/17-uebersichten.py; Muster /finanzierung). Linklisten
@@ -60,6 +60,10 @@ export default function Rechtliches() {
           augenbraue="Ratgeber"
           titel="Rechtliches zur 24-Stunden-Pflege: Beschäftigung, Verträge, Vollmachten und Steuern"
           einleitung="Rechtssichere Beschäftigung, Verträge, Vollmachten und Steuern: alle rechtlichen Themen rund um die 24-Stunden-Pflege."
+          knopf={{ href: 'https://kostenrechner.primundus.de/?start=1&src=apex-rechtliches', text: 'Preis & Pflegekräfte ansehen' }}
+          knopfOben
+          unterzeile={<StandardUnterzeile />}
+          einleitungTitel="Was Sie hier finden"
         />
 
         <RatgeberRumpf abschnitte={SECTIONS}>

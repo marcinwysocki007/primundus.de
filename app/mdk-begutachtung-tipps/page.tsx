@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { KontaktBand } from '@/components/ArticleCTA'
 import {
+  StandardUnterzeile,
   Abschnitt, Fragen, HakenListe, Kasten, Punkte, RatgeberKopf, RatgeberRumpf, Schritte, Text, Vorspann, Werte,
 } from '@/components/vorlage/Ratgeber'
 import { Weiterlesen } from '@/components/Weiterlesen'
@@ -88,6 +89,10 @@ export default function MdkBegutachtungTipps() {
           einleitung="Die MDK-Begutachtung (seit 2021: Medizinischer Dienst, kurz MD) entscheidet über den Pflegegrad und damit über hunderte Euro monatlich an Kassenzuschüssen. Viele Familien unterschätzen wie wichtig die Vorbereitung ist. Der Gutachter sieht den Pflegebedürftigen einmal, für etwa eine Stunde. Was in dieser Stunde gesagt und gezeigt wird, zählt."
           aktualisiert={AKTUALISIERT.sichtbar}
           lesezeit="8 Min."
+          knopf={{ href: 'https://kostenrechner.primundus.de/?start=1&src=apex-mdk-begutachtung-tipps', text: 'Preis & Pflegekräfte ansehen' }}
+          knopfOben
+          unterzeile={<StandardUnterzeile />}
+          einleitungTitel="Warum die Vorbereitung zählt"
         />
 
         <RatgeberRumpf abschnitte={SECTIONS}>

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { KontaktBand } from '@/components/ArticleCTA'
 import {
+  StandardUnterzeile,
   Abschnitt, Fragen, Gruppen, Kasten, Liste, MehrDazu, Punkte, RatgeberKopf, RatgeberRumpf, Tabelle, Text,
 } from '@/components/vorlage/Ratgeber'
 import { Weiterlesen } from '@/components/Weiterlesen'
@@ -91,6 +92,10 @@ export default function FoerderungenNachBundesland() {
           einleitung="Viele Familien kennen die Pflegekassen-Zuschüsse — aber nicht alle wissen: Darüber hinaus gibt es KfW-Förderkredite für Wohnraumanpassung, steuerliche Absetzbarkeit, und in mehreren Bundesländern eigene Landeszuschüsse. Wer alle Förderungen kombiniert, kann den Eigenanteil bei der 24h-Pflege erheblich senken."
           aktualisiert={AKTUALISIERT.sichtbar}
           lesezeit="7 Min."
+          knopf={{ href: 'https://kostenrechner.primundus.de/?start=1&src=apex-foerderungen-nach-bundesland', text: 'Preis & Pflegekräfte ansehen' }}
+          knopfOben
+          unterzeile={<StandardUnterzeile />}
+          einleitungTitel="Mehr Förderung als nur die Pflegekasse"
         />
 
         <RatgeberRumpf abschnitte={SECTIONS}>

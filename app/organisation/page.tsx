@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { KontaktBand } from '@/components/ArticleCTA'
-import { Abschnitt, MehrDazu, Punkte, RatgeberKopf, RatgeberRumpf } from '@/components/vorlage/Ratgeber'
+import { StandardUnterzeile, Abschnitt, MehrDazu, Punkte, RatgeberKopf, RatgeberRumpf } from '@/components/vorlage/Ratgeber'
 import { ArticleTOC } from '@/components/ArticleTOC'
 
 // Übersicht in der Seitenvorlage (19.09.2026, scripts/codemods/17-uebersichten.py; Muster /finanzierung). Linklisten
@@ -62,6 +62,10 @@ export default function Organisation() {
           augenbraue="Ratgeber"
           titel="Organisation der 24-Stunden-Pflege: Pflegekraft finden, Verträge, Wechsel und Notfall"
           einleitung="Von der Suche nach der passenden Betreuungskraft bis zum laufenden Einsatz: alle Ratgeber zur Organisation der 24-Stunden-Pflege."
+          knopf={{ href: 'https://kostenrechner.primundus.de/?start=1&src=apex-organisation', text: 'Preis & Pflegekräfte ansehen' }}
+          knopfOben
+          unterzeile={<StandardUnterzeile />}
+          einleitungTitel="Was Sie hier finden"
         />
 
         <RatgeberRumpf abschnitte={SECTIONS}>

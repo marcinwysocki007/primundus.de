@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { KontaktBand } from '@/components/ArticleCTA'
-import { Abschnitt, Punkte, RatgeberKopf, RatgeberRumpf } from '@/components/vorlage/Ratgeber'
+import { StandardUnterzeile, Abschnitt, Punkte, RatgeberKopf, RatgeberRumpf } from '@/components/vorlage/Ratgeber'
 import { HeimVsZuhause } from '@/components/grafik/Grafik'
 import { ArticleTOC } from '@/components/ArticleTOC'
 
@@ -62,6 +62,10 @@ export default function Vergleiche() {
           augenbraue="Ratgeber"
           titel="Pflege vergleichen: Pflegeheim, Pflegedienst und 24-Stunden-Pflege, mit Kosten und Anbietern"
           einleitung="Pflegeheim, ambulanter Pflegedienst, Tagespflege oder Betreuungskraft zu Hause: alle Vergleiche mit konkreten Zahlen."
+          knopf={{ href: 'https://kostenrechner.primundus.de/?start=1&src=apex-vergleiche', text: 'Preis & Pflegekräfte ansehen' }}
+          knopfOben
+          unterzeile={<StandardUnterzeile />}
+          einleitungTitel="Was Sie hier finden"
         />
 
         <RatgeberRumpf abschnitte={SECTIONS}>

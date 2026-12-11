@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { KontaktBand } from '@/components/ArticleCTA'
 import {
+  StandardUnterzeile,
   Abschnitt, Fragen, MehrDazu, Punkte, RatgeberKopf, RatgeberRumpf, Tabelle, Text,
 } from '@/components/vorlage/Ratgeber'
 import { Weiterlesen } from '@/components/Weiterlesen'
@@ -93,6 +94,10 @@ export default function MultipleSklerosePflege() {
                 'Pflegegrad 1–5 je nach Einschränkungsgrad und Verlauf',
                 'Kassenzuschüsse: bis 990 €/Monat Pflegegeld + 3.539 €/Jahr Entlastungsbudget',
               ]}
+          knopf={{ href: 'https://kostenrechner.primundus.de/?start=1&src=apex-multiple-sklerose-pflege', text: 'Preis & Pflegekräfte ansehen' }}
+          knopfOben
+          unterzeile={<StandardUnterzeile />}
+          einleitungTitel="Pflege bei MS: so unterschiedlich wie der Verlauf"
         />
 
         <RatgeberRumpf abschnitte={SECTIONS}>

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { KontaktBand } from '@/components/ArticleCTA'
 import {
+  StandardUnterzeile,
   Abschnitt, DunklerAbschnitt, Fragen, MehrDazu, Punkte, RatgeberKopf, RatgeberRumpf, Schritte, Tabelle, Text,
 } from '@/components/vorlage/Ratgeber'
 import { Weiterlesen } from '@/components/Weiterlesen'
@@ -95,6 +96,10 @@ export default function VorsorgevollmachtErstellen() {
                 'Für Pflege unverzichtbar: Pflegegrad beantragen, Verträge unterschreiben',
                 'Jederzeit widerrufbar — solange man geschäftsfähig ist',
               ]}
+          knopf={{ href: 'https://kostenrechner.primundus.de/?start=1&src=apex-vorsorgevollmacht-erstellen', text: 'Preis & Pflegekräfte ansehen' }}
+          knopfOben
+          unterzeile={<StandardUnterzeile />}
+          einleitungTitel="Wozu eine Vorsorgevollmacht dient"
         />
 
         <RatgeberRumpf abschnitte={SECTIONS}>

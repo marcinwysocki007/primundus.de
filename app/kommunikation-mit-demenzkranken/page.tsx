@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { KontaktBand } from '@/components/ArticleCTA'
 import {
+  StandardUnterzeile,
   Abschnitt, DunklerAbschnitt, Fragen, Gegenueber, MehrDazu, Punkte, RatgeberKopf, RatgeberRumpf,
 } from '@/components/vorlage/Ratgeber'
 import { Weiterlesen } from '@/components/Weiterlesen'
@@ -86,6 +87,10 @@ export default function KommunikationMitDemenzkranken() {
           einleitung="Mit einem demenzkranken Menschen zu kommunizieren bedeutet: In seine Welt einsteigen statt ihn in unsere zu holen. Korrekturen, Konfrontationen mit der Realität und Ungeduld führen zu Distress ohne jeden Nutzen. Fünf Grundprinzipien verändern die tägliche Kommunikation grundlegend — und erleichtern den Alltag für alle Beteiligten."
           aktualisiert={AKTUALISIERT.sichtbar}
           lesezeit="7 Min."
+          knopf={{ href: 'https://kostenrechner.primundus.de/?start=1&src=apex-kommunikation-mit-demenzkranken', text: 'Preis & Pflegekräfte ansehen' }}
+          knopfOben
+          unterzeile={<StandardUnterzeile />}
+          einleitungTitel="In seine Welt einsteigen"
         />
 
         <RatgeberRumpf abschnitte={SECTIONS}>

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { KontaktBand } from '@/components/ArticleCTA'
 import {
+  StandardUnterzeile,
   Abschnitt, DunklerAbschnitt, Fragen, Kasten, MehrDazu, Punkte, RatgeberKopf, RatgeberRumpf, Tabelle, Text, Werte,
 } from '@/components/vorlage/Ratgeber'
 import { Weiterlesen } from '@/components/Weiterlesen'
@@ -95,6 +96,10 @@ export default function PflegekraftLegalBeschaeftigen() {
                 'A1-Bescheinigung: belegt die legale Entsendung aus dem EU-Heimatland',
                 'Primundus: Ausschließlich Entsendemodell — vollständige Rechtssicherheit',
               ]}
+          knopf={{ href: 'https://kostenrechner.primundus.de/?start=1&src=apex-pflegekraft-legal-beschaeftigen', text: 'Preis & Pflegekräfte ansehen' }}
+          knopfOben
+          unterzeile={<StandardUnterzeile />}
+          einleitungTitel="Drei Wege, zwei davon legal"
         />
 
         <RatgeberRumpf abschnitte={SECTIONS}>

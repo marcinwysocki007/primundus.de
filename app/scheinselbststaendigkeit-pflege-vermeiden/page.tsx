@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { KontaktBand } from '@/components/ArticleCTA'
 import {
+  StandardUnterzeile,
   Abschnitt, DunklerAbschnitt, Fragen, Kasten, MehrDazu, Punkte, RatgeberKopf, RatgeberRumpf, Text, Vorspann,
 } from '@/components/vorlage/Ratgeber'
 import { Weiterlesen } from '@/components/Weiterlesen'
@@ -88,6 +89,10 @@ export default function ScheinselbststaendigkeitVermeiden() {
           einleitung={"Tausende Familien beschäftigen \"selbstständige Pflegekräfte\" ohne zu wissen dass sie damit ein erhebliches rechtliches Risiko eingehen. Scheinselbstständigkeit bedeutet: Die Behörden werten das Verhältnis als verstecktes Arbeitsverhältnis — und fordern alle Sozialversicherungsbeiträge nach. Rückwirkend. Für bis zu vier Jahre."}
           aktualisiert={AKTUALISIERT.sichtbar}
           lesezeit="6 Min."
+          knopf={{ href: 'https://kostenrechner.primundus.de/?start=1&src=apex-scheinselbststaendigkeit-pflege', text: 'Preis & Pflegekräfte ansehen' }}
+          knopfOben
+          unterzeile={<StandardUnterzeile />}
+          einleitungTitel="Ein Risiko, das viele Familien nicht kennen"
         />
 
         <RatgeberRumpf abschnitte={SECTIONS}>

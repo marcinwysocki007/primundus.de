@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { KontaktBand } from '@/components/ArticleCTA'
 import {
+  StandardUnterzeile,
   Abschnitt, DunklerAbschnitt, Fragen, Kasten, Liste, MehrDazu, Punkte, RatgeberKopf, RatgeberRumpf, RechnerKasten, Schritte,
   Text, Zwischentitel,
 } from '@/components/vorlage/Ratgeber'
@@ -170,6 +171,10 @@ export default function PflegekraftAusRumaenien() {
             { href: '#legal', titel: 'Legal', text: 'Entsendung, eigene Anstellung oder Selbstständigkeit, und wo das Risiko für Sie liegt' },
             { href: '#pruefliste', titel: 'Prüfliste', text: 'zehn Fragen, die ein seriöser Anbieter ohne Zögern beantwortet' },
           ]}
+          knopf={{ href: 'https://kostenrechner.primundus.de/?start=1&src=apex-pflegekraft-aus-rumaenien', text: 'Preis & Pflegekräfte ansehen' }}
+          knopfOben
+          unterzeile={<StandardUnterzeile />}
+          einleitungTitel="Was eine Pflegekraft aus Rumänien bei Ihnen macht"
         />
 
         <RatgeberRumpf abschnitte={SECTIONS} src={SRC} neutral>

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { KontaktBand } from '@/components/ArticleCTA'
 import {
+  StandardUnterzeile,
   Abschnitt, Fragen, Gruppen, Kasten, Liste, Punkte, RatgeberKopf, RatgeberRumpf, Schritte, Text,
 } from '@/components/vorlage/Ratgeber'
 import { Weiterlesen } from '@/components/Weiterlesen'
@@ -94,6 +95,10 @@ export default function PflegemangelMeldenBeschwerden() {
           einleitung="Wer Pflegemängel erlebt — schlechte Versorgung, Vernachlässigung, unwürdige Behandlung — hat das Recht etwas dagegen zu tun. Dieser Ratgeber zeigt wann und wie man Beschwerden einreicht, an wen man sich wendet, und welche Stellen in Deutschland zuständig sind."
           aktualisiert={AKTUALISIERT.sichtbar}
           lesezeit="5 Min."
+          knopf={{ href: 'https://kostenrechner.primundus.de/?start=1&src=apex-pflegemangel-melden-beschwerden', text: 'Preis & Pflegekräfte ansehen' }}
+          knopfOben
+          unterzeile={<StandardUnterzeile />}
+          einleitungTitel="Sie haben das Recht, sich zu beschweren"
         />
 
         <RatgeberRumpf abschnitte={SECTIONS}>

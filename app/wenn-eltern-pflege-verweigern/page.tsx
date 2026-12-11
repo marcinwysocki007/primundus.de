@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { KontaktBand } from '@/components/ArticleCTA'
 import {
+  StandardUnterzeile,
   Abschnitt, Fragen, Punkte, RatgeberKopf, RatgeberRumpf, Schritte, Text,
 } from '@/components/vorlage/Ratgeber'
 import { Weiterlesen } from '@/components/Weiterlesen'
@@ -85,6 +86,10 @@ export default function WennElternPflegeVerweigern() {
           einleitung={"\"Ich brauche keine Hilfe\" — drei Wörter die pflegende Kinder verzweifeln lassen. Gleichzeitig sehen sie wie der Vater immer schwächer wird, die Mutter Medikamente vergisst, die Wohnung verwahrlost. Die Ablehnung von Pflege ist häufig — und fast immer versteht man sie erst wenn man den wahren Grund dahinter kennt."}
           aktualisiert={AKTUALISIERT.sichtbar}
           lesezeit="7 Min."
+          knopf={{ href: 'https://kostenrechner.primundus.de/?start=1&src=apex-wenn-eltern-pflege-verweigern', text: 'Preis & Pflegekräfte ansehen' }}
+          knopfOben
+          unterzeile={<StandardUnterzeile />}
+          einleitungTitel="Wenn Eltern Hilfe ablehnen"
         />
 
         <RatgeberRumpf abschnitte={SECTIONS}>

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { KontaktBand } from '@/components/ArticleCTA'
 import {
+  StandardUnterzeile,
   Abschnitt, Fragen, Kasten, Liste, Punkte, RatgeberKopf, RatgeberRumpf, Text,
 } from '@/components/vorlage/Ratgeber'
 import { Weiterlesen } from '@/components/Weiterlesen'
@@ -79,6 +80,10 @@ export default function Page() {
           einleitung="24-Stunden-Pflege ist für viele die beste Lösung, aber nicht für alle. Hier sind die Nachteile offen aufgelistet und was Sie dagegen tun können."
           aktualisiert={AKTUALISIERT.sichtbar}
           lesezeit="5 Min."
+          knopf={{ href: 'https://kostenrechner.primundus.de/?start=1&src=apex-nachteile-24h-pflege', text: 'Preis & Pflegekräfte ansehen' }}
+          knopfOben
+          unterzeile={<StandardUnterzeile />}
+          einleitungTitel="Nicht für jeden die richtige Lösung"
         />
 
         <RatgeberRumpf abschnitte={SECTIONS}>

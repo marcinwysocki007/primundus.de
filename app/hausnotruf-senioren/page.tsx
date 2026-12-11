@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { KontaktBand } from '@/components/ArticleCTA'
 import {
+  StandardUnterzeile,
   Abschnitt, Fragen, Gruppen, HakenListe, Kasten, MehrDazu, RatgeberKopf, RatgeberRumpf, Text,
 } from '@/components/vorlage/Ratgeber'
 import { Weiterlesen } from '@/components/Weiterlesen'
@@ -93,6 +94,10 @@ export default function HausnotrufSenioren() {
                 'Mit 24h-Betreuungskraft: Kraft wohnt im Haus — Notruf als zusätzliche Absicherung',
                 'Anbieter: DRK, Malteser, Johanniter, DUSSMANN, viele weitere',
               ]}
+          knopf={{ href: 'https://kostenrechner.primundus.de/?start=1&src=apex-hausnotruf-senioren', text: 'Preis & Pflegekräfte ansehen' }}
+          knopfOben
+          unterzeile={<StandardUnterzeile />}
+          einleitungTitel="Was ein Hausnotruf kostet und leistet"
         />
 
         <RatgeberRumpf abschnitte={SECTIONS}>

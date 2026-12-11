@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { KontaktBand } from '@/components/ArticleCTA'
 import {
+  StandardUnterzeile,
   Abschnitt, DunklerAbschnitt, Fragen, HakenListe, MehrDazu, Punkte, RatgeberKopf, RatgeberRumpf, Schritte, Tabelle, Text,
 } from '@/components/vorlage/Ratgeber'
 import { Weiterlesen } from '@/components/Weiterlesen'
@@ -107,6 +108,10 @@ export default function BegutachtungVorbereiten() {
                 'Nichts beschönigen: Aus Scham minimieren kostet monatlich hunderte Euro',
                 'Nach Bescheid: Innerhalb eines Monats Widerspruch wenn Einstufung zu niedrig',
               ]}
+          knopf={{ href: 'https://kostenrechner.primundus.de/?start=1&src=apex-pflegegrad-begutachtung-vorbere', text: 'Preis & Pflegekräfte ansehen' }}
+          knopfOben
+          unterzeile={<StandardUnterzeile />}
+          einleitungTitel="Gut vorbereitet zur Begutachtung"
         />
 
         <RatgeberRumpf abschnitte={SECTIONS}>

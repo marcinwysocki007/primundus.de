@@ -4,6 +4,7 @@ import { Weiterlesen } from '@/components/Weiterlesen'
 import { ArticleProgressBar } from '@/components/ArticleProgressBar'
 import { ArticleTOC } from '@/components/ArticleTOC'
 import {
+  StandardUnterzeile,
   RatgeberKopf, RatgeberRumpf, Abschnitt, DunklerAbschnitt, Text, Punkte,
   Kasten, HakenListe, Gegenueber, Tabelle, MehrDazu, Fragen, RechnerKasten, Zwischentitel,
 } from '@/components/vorlage/Ratgeber'
@@ -134,6 +135,10 @@ export default function DemenzPflegeZuhause() {
             'Pflegegrad 2 bis 5 je nach Phase; Orientierung und Verhalten zählen seit 2017 voll',
             'Pflegeheim erst, wenn die Sicherheit zu Hause nicht mehr zu halten ist',
           ]}
+          knopf={{ href: RECHNER, text: 'Preis & Pflegekräfte ansehen' }}
+          knopfOben
+          unterzeile={<StandardUnterzeile />}
+          einleitungTitel="Zu Hause bleiben mit Demenz"
         />
 
         <RatgeberRumpf abschnitte={SECTIONS}>

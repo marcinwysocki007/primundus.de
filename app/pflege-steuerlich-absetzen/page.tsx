@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { KontaktBand } from '@/components/ArticleCTA'
 import {
+  StandardUnterzeile,
   Abschnitt, Fragen, MehrDazu, Punkte, RatgeberKopf, RatgeberRumpf, Schritte, Tabelle, Text,
 } from '@/components/vorlage/Ratgeber'
 import { Weiterlesen } from '@/components/Weiterlesen'
@@ -95,6 +96,10 @@ export default function PflegeSteuerlichAbsetzen() {
                 'Voraussetzung: Überweisung (kein Barzahlung) + Rechnung aufbewahren',
                 'Eintrag: Anlage Haushaltsnahe Aufwendungen der Einkommensteuererklärung',
               ]}
+          knopf={{ href: 'https://kostenrechner.primundus.de/?start=1&src=apex-pflege-steuerlich-absetzen', text: 'Preis & Pflegekräfte ansehen' }}
+          knopfOben
+          unterzeile={<StandardUnterzeile />}
+          einleitungTitel="Wie viel Sie von der Steuer absetzen"
         />
 
         <RatgeberRumpf abschnitte={SECTIONS}>

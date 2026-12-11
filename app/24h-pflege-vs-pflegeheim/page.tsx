@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { KontaktBand } from '@/components/ArticleCTA'
 import {
+  StandardUnterzeile,
   Abschnitt, Fragen, Kasten, Liste, Punkte, RatgeberKopf, RatgeberRumpf, Text,
 } from '@/components/vorlage/Ratgeber'
 import { Weiterlesen } from '@/components/Weiterlesen'
@@ -79,6 +80,10 @@ export default function Page() {
           einleitung="Pflegeheim oder 24h-Pflege zuhause — das ist die wichtigste Entscheidung wenn Pflege nötig wird. Dieser Vergleich zeigt alle relevanten Unterschiede: Kosten, Betreuungsqualität, Alltag und emotionale Aspekte."
           aktualisiert={AKTUALISIERT.sichtbar}
           lesezeit="8 Min."
+          knopf={{ href: 'https://kostenrechner.primundus.de/?start=1&src=apex-24h-pflege-vs-pflegeheim', text: 'Preis & Pflegekräfte ansehen' }}
+          knopfOben
+          unterzeile={<StandardUnterzeile />}
+          einleitungTitel="Was dieser Vergleich zeigt"
         />
 
         <RatgeberRumpf abschnitte={SECTIONS}>

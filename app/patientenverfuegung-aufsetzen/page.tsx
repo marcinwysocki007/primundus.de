@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { KontaktBand } from '@/components/ArticleCTA'
 import {
+  StandardUnterzeile,
   Abschnitt, Fragen, Kasten, MehrDazu, Punkte, RatgeberKopf, RatgeberRumpf, Schritte, Tabelle, Text,
 } from '@/components/vorlage/Ratgeber'
 import { Weiterlesen } from '@/components/Weiterlesen'
@@ -94,6 +95,10 @@ export default function PatientenverfuegungAufsetzen() {
                 'Ergänzung durch Vorsorgevollmacht empfohlen — für Entscheidungen die die PV nicht regelt',
                 'Bundesgesundheitsministerium bietet kostenloses Muster-Dokument an',
               ]}
+          knopf={{ href: 'https://kostenrechner.primundus.de/?start=1&src=apex-patientenverfuegung-aufsetzen', text: 'Preis & Pflegekräfte ansehen' }}
+          knopfOben
+          unterzeile={<StandardUnterzeile />}
+          einleitungTitel="Was eine Patientenverfügung regelt"
         />
 
         <RatgeberRumpf abschnitte={SECTIONS}>

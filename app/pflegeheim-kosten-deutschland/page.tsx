@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { KontaktBand } from '@/components/ArticleCTA'
 import { Sicher } from '@/components/Sicher'
 import {
+  StandardUnterzeile,
   Abschnitt, Fragen, Gegenueber, Kasten, MehrDazu, Punkte, RatgeberKopf, RatgeberRumpf, RechnerKasten, Tabelle, Text, Zwischentitel,
 } from '@/components/vorlage/Ratgeber'
 import { HeimVsZuhause, KostenAufteilung } from '@/components/grafik/Grafik'
@@ -138,6 +139,10 @@ export default function PflegeheimKosten() {
             'Reicht die Rente nicht: Sozialamt; 10.000 € Vermögen bleiben, Kinder erst ab 100.000 € Einkommen',
             'Zu Hause mit Betreuungskraft: bei Pflegegrad 3 ab ca. 923 € selbst zu tragen',
           ]}
+          knopf={{ href: RECHNER, text: 'Preis & Pflegekräfte ansehen' }}
+          knopfOben
+          unterzeile={<StandardUnterzeile />}
+          einleitungTitel="Was ein Heimplatz 2026 kostet"
         />
 
         <RatgeberRumpf abschnitte={SECTIONS}>

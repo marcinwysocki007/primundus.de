@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { KontaktBand } from '@/components/ArticleCTA'
 import {
+  StandardUnterzeile,
   Abschnitt, Fragen, MehrDazu, Punkte, RatgeberKopf, RatgeberRumpf, Text,
 } from '@/components/vorlage/Ratgeber'
 import { Weiterlesen } from '@/components/Weiterlesen'
@@ -86,6 +87,10 @@ export default function OsteoporosePflegeZuhause() {
                 '24h-Kraft: immer anwesend, kennt Sturzrisiken, handelt sofort bei Sturz',
               ]}
           blickTitel="Auf einen Blick — Pflege bei Osteoporose"
+          knopf={{ href: 'https://kostenrechner.primundus.de/?start=1&src=apex-osteoporose-pflege-zuhause', text: 'Preis & Pflegekräfte ansehen' }}
+          knopfOben
+          unterzeile={<StandardUnterzeile />}
+          einleitungTitel="Sturzschutz ist das wichtigste Ziel"
         />
 
         <RatgeberRumpf abschnitte={SECTIONS}>

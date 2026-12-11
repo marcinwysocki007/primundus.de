@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { KontaktBand } from '@/components/ArticleCTA'
-import { Abschnitt, Punkte, RatgeberKopf, RatgeberRumpf, Text } from '@/components/vorlage/Ratgeber'
+import { StandardUnterzeile, Abschnitt, Punkte, RatgeberKopf, RatgeberRumpf, Text } from '@/components/vorlage/Ratgeber'
 import { MartaBand } from '@/components/vertrauen/Vertrauen'
 import { ArticleTOC } from '@/components/ArticleTOC'
 
@@ -63,6 +63,10 @@ export default function Krankheiten() {
           augenbraue="Ratgeber"
           titel="Pflege zu Hause bei Krankheiten: Ratgeber zu Demenz, Parkinson und mehr"
           einleitung="Jede Erkrankung stellt andere Anforderungen an die Pflege zu Hause. Hier finden Sie alle Ratgeber zu einzelnen Krankheiten, von Demenz über Parkinson und Schlaganfall bis zur Palliativpflege."
+          knopf={{ href: 'https://kostenrechner.primundus.de/?start=1&src=apex-krankheiten', text: 'Preis & Pflegekräfte ansehen' }}
+          knopfOben
+          unterzeile={<StandardUnterzeile />}
+          einleitungTitel="Was Sie hier finden"
         />
 
         <RatgeberRumpf abschnitte={SECTIONS}>

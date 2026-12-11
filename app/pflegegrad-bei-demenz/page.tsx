@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { KontaktBand } from '@/components/ArticleCTA'
 import {
+  StandardUnterzeile,
   Abschnitt, DunklerAbschnitt, Fragen, MehrDazu, Punkte, RatgeberKopf, RatgeberRumpf, Tabelle, Text,
 } from '@/components/vorlage/Ratgeber'
 import { Weiterlesen } from '@/components/Weiterlesen'
@@ -95,6 +96,10 @@ export default function PflegegradBeiDemenz() {
                 'Begutachtung: Vertrauensperson muss kognitive Defizite explizit schildern',
                 'Demenzdiagnose allein reicht nicht — Auswirkung auf Alltag entscheidet',
               ]}
+          knopf={{ href: 'https://kostenrechner.primundus.de/?start=1&src=apex-pflegegrad-bei-demenz', text: 'Preis & Pflegekräfte ansehen' }}
+          knopfOben
+          unterzeile={<StandardUnterzeile />}
+          einleitungTitel="Welcher Pflegegrad bei Demenz üblich ist"
         />
 
         <RatgeberRumpf abschnitte={SECTIONS}>

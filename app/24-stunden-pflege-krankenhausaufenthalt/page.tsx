@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { KontaktBand } from '@/components/ArticleCTA'
 import {
+  StandardUnterzeile,
   Abschnitt, Gegenueber, Kasten, MehrDazu, Punkte, RatgeberKopf, RatgeberRumpf, Text,
 } from '@/components/vorlage/Ratgeber'
 import { Weiterlesen } from '@/components/Weiterlesen'
@@ -126,6 +127,10 @@ export default function KrankenhausPage() {
           einleitung="Es sind die Fragen, die Familien nachts wachhalten — und auf die man bei den meisten Anbietern keine öffentliche Antwort findet: Was passiert, wenn Mutter plötzlich ins Krankenhaus muss? Was, wenn die Betreuungskraft selbst krank wird? Und was kostet es, wenn die Chemie einfach nicht stimmt? Hier sind unsere Antworten — schriftlich, konkret und mit Zahlen. Genau so, wie Sie es von jedem Anbieter verlangen sollten."
           aktualisiert={AKTUALISIERT.sichtbar}
           lesezeit="5 Min."
+          knopf={{ href: 'https://kostenrechner.primundus.de/?start=1&src=apex-24-stunden-pflege-krankenhausau', text: 'Preis & Pflegekräfte ansehen' }}
+          knopfOben
+          unterzeile={<StandardUnterzeile />}
+          einleitungTitel="Was passiert, wenn etwas dazwischenkommt?"
         />
 
         <RatgeberRumpf abschnitte={SECTIONS}>

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { KontaktBand } from '@/components/ArticleCTA'
 import {
+  StandardUnterzeile,
   Abschnitt, DunklerAbschnitt, Fragen, Gruppen, Punkte, RatgeberKopf, RatgeberRumpf, Schritte, Text, Zwischentitel,
 } from '@/components/vorlage/Ratgeber'
 import { Weiterlesen } from '@/components/Weiterlesen'
@@ -100,6 +101,10 @@ export default function PflegekraftFinden() {
                 'Persönlichkeit: Telefonat vorab möglich, entscheidend ist die Passung zur Pflegesituation',
                 'Start: Anreise schon in 3 Tagen möglich',
               ]}
+          knopf={{ href: 'https://kostenrechner.primundus.de/?start=1&src=apex-pflegekraft-finden', text: 'Preis & Pflegekräfte ansehen' }}
+          knopfOben
+          unterzeile={<StandardUnterzeile />}
+          einleitungTitel="Sie wählen selbst aus"
         />
 
         <RatgeberRumpf abschnitte={SECTIONS}>

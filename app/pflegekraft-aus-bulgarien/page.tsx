@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { KontaktBand } from '@/components/ArticleCTA'
 import {
+  StandardUnterzeile,
   Abschnitt, Fragen, Gruppen, Kasten, Liste, MehrDazu, RatgeberKopf, RatgeberRumpf, RechnerKasten, Text, Zwischentitel,
 } from '@/components/vorlage/Ratgeber'
 import { Weiterlesen } from '@/components/Weiterlesen'
@@ -132,6 +133,10 @@ export default function PflegekraftAusBulgarien() {
             { href: '#legal', titel: 'Legal', text: 'Entsendung mit A1-Bescheinigung, Anstellung bei Ihnen oder Selbstständigkeit' },
             { href: '#kosten', titel: 'Angebot prüfen', text: 'vier Fragen an jedes Angebot, bevor Sie unterschreiben' },
           ]}
+          knopf={{ href: 'https://kostenrechner.primundus.de/?start=1&src=apex-pflegekraft-aus-bulgarien', text: 'Preis & Pflegekräfte ansehen' }}
+          knopfOben
+          unterzeile={<StandardUnterzeile />}
+          einleitungTitel="Was eine Pflegekraft aus Bulgarien bei Ihnen macht"
         />
 
         <RatgeberRumpf abschnitte={SECTIONS} src={SRC} neutral>

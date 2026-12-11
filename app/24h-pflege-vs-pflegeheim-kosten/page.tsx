@@ -3,6 +3,7 @@ import { Sicher } from '@/components/Sicher'
 import dynamic from 'next/dynamic'
 import { KontaktBand } from '@/components/ArticleCTA'
 import {
+  StandardUnterzeile,
   Abschnitt, DunklerAbschnitt, Fragen, Kasten, MehrDazu, RatgeberKopf, RatgeberRumpf, Tabelle, Text,
 } from '@/components/vorlage/Ratgeber'
 import { Weiterlesen } from '@/components/Weiterlesen'
@@ -121,8 +122,7 @@ export default function VsKosten() {
           einleitung="Der Pflegeheim-Eigenanteil im ersten Heimjahr liegt 2026 bundesweit bei durchschnittlich 3.364 Euro pro Monat — und stieg im Juli 2026 um weitere 256 Euro. Bei der 24h-Pflege zuhause bleiben bei Pflegegrad 3 nach Pflegegeld, Entlastungsbudget und Steuerermäßigung ab ca. 923 Euro. Wer nur die Bruttokosten vergleicht, trifft die falsche Entscheidung."
           aktualisiert={AKTUALISIERT.sichtbar}
           lesezeit="7 Min."
-          knopf={{ href: 'https://kostenrechner.primundus.de/?start=1&src=ort-vs-pflegeheim-kosten', text: 'Preis & Betreuungskräfte ansehen' }}
-          knopfSchlicht
+          knopf={{ href: 'https://kostenrechner.primundus.de/?start=1&src=ort-vs-pflegeheim-kosten', text: 'Preis & Pflegekräfte ansehen' }}
           blick={[
                 'Pflegeheim-Eigenanteil 2026: Ø 3.364 €/Monat (1. Jahr) — steigt jährlich',
                 '24h-Pflege zuhause: ab 2.150 €/Monat bei Primundus',
@@ -131,6 +131,9 @@ export default function VsKosten() {
                 'Pflegeheim kann nach 2+ Jahren durch Kassenzuschläge günstiger werden',
                 'Vertraute Umgebung gibt Orientierung und Halt — gesundheitlicher Mehrwert',
               ]}
+          knopfOben
+          unterzeile={<StandardUnterzeile />}
+          einleitungTitel="Was beide Wege im Monat kosten"
         />
 
         <RatgeberRumpf abschnitte={SECTIONS}>

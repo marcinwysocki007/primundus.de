@@ -4,6 +4,7 @@ import { Weiterlesen } from '@/components/Weiterlesen'
 import { ArticleProgressBar } from '@/components/ArticleProgressBar'
 import { ArticleTOC } from '@/components/ArticleTOC'
 import {
+  StandardUnterzeile,
   RatgeberKopf, RatgeberRumpf, Abschnitt, DunklerAbschnitt, Text, Punkte, Kasten, HakenListe, Gegenueber, Tabelle, MehrDazu, Fragen,
   RechnerKasten, Zwischentitel,
 } from '@/components/vorlage/Ratgeber'
@@ -128,6 +129,10 @@ export default function SchlaganfallPflegeZuhause() {
             'Betreuungskraft im Haus ab 2.150 € im Monat, bei Pflegegrad 3 ab ca. 923 € selbst zu tragen',
             'Anreise in 3 Tagen möglich, auch direkt aus Klinik oder Reha',
           ]}
+          knopf={{ href: RECHNER, text: 'Preis & Pflegekräfte ansehen' }}
+          knopfOben
+          unterzeile={<StandardUnterzeile />}
+          einleitungTitel="Die meisten werden zu Hause versorgt"
         />
 
         <RatgeberRumpf abschnitte={SECTIONS}>

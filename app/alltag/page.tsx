@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { KontaktBand } from '@/components/ArticleCTA'
-import { Abschnitt, Punkte, RatgeberKopf, RatgeberRumpf } from '@/components/vorlage/Ratgeber'
+import { StandardUnterzeile, Abschnitt, Punkte, RatgeberKopf, RatgeberRumpf } from '@/components/vorlage/Ratgeber'
 import { ArticleTOC } from '@/components/ArticleTOC'
 
 // Übersicht in der Seitenvorlage (19.09.2026, scripts/codemods/17-uebersichten.py; Muster /finanzierung). Linklisten
@@ -61,6 +61,10 @@ export default function Alltag() {
           augenbraue="Ratgeber"
           titel="Alltag & Angehörige"
           einleitung="Pflege betrifft den ganzen Alltag, den der Pflegebedürftigen und den ihrer Angehörigen. Hier finden Sie alle Ratgeber dazu: Entlastung für Angehörige, Vorsorge, Wohnen und Sicherheit, Beschäftigung."
+          knopf={{ href: 'https://kostenrechner.primundus.de/?start=1&src=apex-alltag', text: 'Preis & Pflegekräfte ansehen' }}
+          knopfOben
+          unterzeile={<StandardUnterzeile />}
+          einleitungTitel="Was Sie hier finden"
         />
 
         <RatgeberRumpf abschnitte={SECTIONS}>

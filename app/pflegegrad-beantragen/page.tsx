@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { KontaktBand } from '@/components/ArticleCTA'
 import {
+  StandardUnterzeile,
   Abschnitt, DunklerAbschnitt, Fragen, Kasten, MehrDazu, Punkte, RatgeberKopf, RatgeberRumpf, Schritte, Tabelle, Text, Werte, Zwischentitel,
 } from '@/components/vorlage/Ratgeber'
 import { Weiterlesen } from '@/components/Weiterlesen'
@@ -155,6 +156,10 @@ export default function PflegegradBeantragen() {
                 'Pflegetagebuch führen: stärkstes Hilfsmittel für höhere Einstufung',
                 'Ablehnung oder zu niedrige Einstufung: Widerspruch innerhalb eines Monats möglich',
               ]}
+          knopf={{ href: 'https://kostenrechner.primundus.de/?start=1&src=apex-pflegegrad-beantragen', text: 'Preis & Pflegekräfte ansehen' }}
+          knopfOben
+          unterzeile={<StandardUnterzeile />}
+          einleitungTitel="So läuft der Antrag ab"
         />
 
         <RatgeberRumpf abschnitte={SECTIONS}>

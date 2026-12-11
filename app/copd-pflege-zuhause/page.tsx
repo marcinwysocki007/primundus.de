@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { KontaktBand } from '@/components/ArticleCTA'
 import {
+  StandardUnterzeile,
   Abschnitt, Fragen, Gegenueber, Kasten, Punkte, RatgeberKopf, RatgeberRumpf, Text,
 } from '@/components/vorlage/Ratgeber'
 import { Weiterlesen } from '@/components/Weiterlesen'
@@ -103,6 +104,10 @@ export default function Page() {
           einleitung="Wer einen Menschen mit COPD pflegt, kennt die ständige Sorge: Reicht die Luft heute? Kommt sie die Treppe noch hoch? Was, wenn nachts die Atemnot kommt — und niemand da ist? Dieser Ratgeber zeigt, welche pflegerische Unterstützung im Alltag wirklich hilft, wo die Grenzen von Angehörigen und Betreuungskräften liegen und wann Sie ärztliche Hilfe holen müssen."
           aktualisiert={AKTUALISIERT.sichtbar}
           lesezeit="8 Min."
+          knopf={{ href: 'https://kostenrechner.primundus.de/?start=1&src=apex-copd-pflege-zuhause', text: 'Preis & Pflegekräfte ansehen' }}
+          knopfOben
+          unterzeile={<StandardUnterzeile />}
+          einleitungTitel="Pflege bei COPD: was wirklich hilft"
         />
 
         <RatgeberRumpf abschnitte={SECTIONS}>

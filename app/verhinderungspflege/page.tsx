@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { KontaktBand } from '@/components/ArticleCTA'
 import {
+  StandardUnterzeile,
   Abschnitt, DunklerAbschnitt, Fragen, Kasten, MehrDazu, Punkte, RatgeberKopf, RatgeberRumpf, Schritte, Tabelle, Text, Vorspann, Werte,
 } from '@/components/vorlage/Ratgeber'
 import { Weiterlesen } from '@/components/Weiterlesen'
@@ -87,6 +88,10 @@ export default function Verhinderungspflege() {
           einleitung="Verhinderungspflege gibt es weiter. Seit 1. Juli 2025 rechnet die Pflegekasse sie zusammen mit der Kurzzeitpflege auf einen gemeinsamen Jahresbetrag von bis zu 3.539 Euro an, oft Entlastungsbudget genannt (§ 42a SGB XI). 2026 ist das erste volle Kalenderjahr mit dieser Regel — wer das Budget nicht kennt, verschenkt bares Geld."
           aktualisiert={AKTUALISIERT.sichtbar}
           lesezeit="6 Min."
+          knopf={{ href: 'https://kostenrechner.primundus.de/?start=1&src=apex-verhinderungspflege', text: 'Preis & Pflegekräfte ansehen' }}
+          knopfOben
+          unterzeile={<StandardUnterzeile />}
+          einleitungTitel="Gibt es Verhinderungspflege noch?"
         />
 
         <RatgeberRumpf abschnitte={SECTIONS}>
