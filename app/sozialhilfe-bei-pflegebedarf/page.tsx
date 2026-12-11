@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { KontaktBand } from '@/components/ArticleCTA'
 import {
-  Abschnitt, Fragen, Kasten, Punkte, RatgeberKopf, RatgeberRumpf, Schritte, Tabelle, Text, Vorspann,
+  Abschnitt, Fragen, Kasten, Punkte, RatgeberKopf, RatgeberRumpf, Schritte, StandardUnterzeile, Tabelle, Text, Vorspann,
 } from '@/components/vorlage/Ratgeber'
 import { Weiterlesen } from '@/components/Weiterlesen'
 import { ArticleProgressBar } from '@/components/ArticleProgressBar'
@@ -10,6 +10,7 @@ import { aktualisiertAm } from '@/lib/lastmod'
 import { PERSON_MARTA_ID } from '@/lib/schema'
 
 const AKTUALISIERT = aktualisiertAm('sozialhilfe-bei-pflegebedarf', '11. Dezember 2026')
+const RECHNER = 'https://kostenrechner.primundus.de/?start=1&src=apex-sozialhilfe'
 
 const SECTIONS = [
   { id: 'was-ist', title: 'Was ist Sozialhilfe in der Pflege?' },
@@ -102,6 +103,10 @@ export default function SozialhilfeBeiPflegebedarf() {
           einleitung="Wenn Rente, Ersparnisse und Pflegekasse-Leistungen die Pflegekosten nicht decken, greift die Hilfe zur Pflege nach §61 SGB XII. Ob und wie viel das Sozialamt zahlt, entscheidet es nach Prüfung von Einkommen und Vermögen im Einzelfall. Und seit 2020 gilt: Von Kindern holt sich das Sozialamt erst dann Geld zurück, wenn ihr jährliches Gesamteinkommen 100.000 Euro übersteigt."
           aktualisiert={AKTUALISIERT.sichtbar}
           lesezeit="6 Min."
+          knopf={{ href: RECHNER, text: 'Preis & Pflegekräfte ansehen' }}
+          knopfOben
+          unterzeile={<StandardUnterzeile />}
+          einleitungTitel="Wann das Sozialamt mitzahlt"
         />
 
         <RatgeberRumpf abschnitte={SECTIONS}>
