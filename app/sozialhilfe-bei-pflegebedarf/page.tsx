@@ -9,7 +9,7 @@ import { ArticleTOC } from '@/components/ArticleTOC'
 import { aktualisiertAm } from '@/lib/lastmod'
 import { PERSON_MARTA_ID } from '@/lib/schema'
 
-const AKTUALISIERT = aktualisiertAm('sozialhilfe-bei-pflegebedarf', '27. Oktober 2026')
+const AKTUALISIERT = aktualisiertAm('sozialhilfe-bei-pflegebedarf', '11. Dezember 2026')
 
 const SECTIONS = [
   { id: 'was-ist', title: 'Was ist Sozialhilfe in der Pflege?' },
@@ -34,6 +34,26 @@ export const metadata: Metadata = {
   },
 }
 
+const FRAGEN = [
+  {
+    q: 'Was ist Hilfe zur Pflege?',
+    a: 'Hilfe zur Pflege ist die Sozialhilfe für pflegebedürftige Menschen (§ 61 SGB XII). Sie greift, wenn die Leistungen der Pflegekasse und das anrechenbare Einkommen und Vermögen nicht reichen. Ob und wie viel das Sozialamt zahlt, entscheidet es nach Prüfung im Einzelfall.',
+  },
+  {
+    q: 'Müssen Kinder für die Pflege der Eltern zahlen?',
+    a: 'Dem Sozialamt gegenüber nur, wenn ihr jährliches Gesamteinkommen über 100.000 € liegt (Angehörigen-Entlastungsgesetz, seit 2020). Darunter holt sich das Sozialamt kein Geld von den Kindern zurück.',
+  },
+  {
+    q: 'Muss man das Haus verkaufen für die Pflege?',
+    a: 'Nicht, wenn das Haus angemessen ist, die pflegebedürftige Person allein oder mit Angehörigen darin wohnt und nach ihrem Tod Angehörige darin wohnen sollen (§ 90 Abs. 2 Nr. 8 SGB XII). Ob das zutrifft, prüft das Amt im Einzelfall. Hat das Sozialamt geholfen, besteht die Gefahr einer Rückzahlung aus dem Erbe, auch bei Pflege zu Hause: Die Erben ersetzen aus dem Nachlass, auch aus dem Haus, was das Amt in den letzten zehn Jahren gezahlt hat (§ 102 SGB XII). Kleine Nachlässe bleiben frei, und für Angehörige, die mit der Person zusammengelebt und sie gepflegt haben, gilt ein höherer Freibetrag.',
+  },
+  {
+    q: 'Gilt Hilfe zur Pflege auch für 24h-Pflege zuhause?',
+    a: 'Ja, das Sozialamt kann auch eine Betreuung zu Hause mitfinanzieren und entscheidet im Einzelfall. Hilfe zu Hause hat Vorrang vor dem Heim. Auf ein Heim darf das Amt nur verweisen, wenn der Umzug zumutbar ist und die Pflege zu Hause unverhältnismäßig mehr kostet (§ 13 SGB XII). Zuerst zählen die Leistungen der Pflegekasse. Was Pflegekasse, Finanzamt und Sozialamt zahlen, steht im Ratgeber Kostenübernahme bei der 24-Stunden-Pflege.',
+    link: { wort: 'Kostenübernahme bei der 24-Stunden-Pflege', href: '/24-stunden-pflege-kostenuebernahme' },
+  },
+]
+
 const schemaMarkup = [
   {
     '@context': 'https://schema.org',
@@ -57,10 +77,7 @@ const schemaMarkup = [
   {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: [
-      { '@type': 'Question', name: 'Müssen Kinder für die Pflege der Eltern zahlen?', acceptedAnswer: { '@type': 'Answer', text: 'Nur wenn das jährliche Gesamteinkommen über 100.000 € liegt (seit Angehörigen-Entlastungsgesetz 2020). Darunter zahlen Kinder nichts — das Sozialamt trägt die Kosten.' } },
-      { '@type': 'Question', name: 'Was ist Hilfe zur Pflege?', acceptedAnswer: { '@type': 'Answer', text: 'Hilfe zur Pflege ist die Sozialhilfeleistung die greift wenn Rente, Vermögen und Pflegekasse-Leistungen die Pflegekosten nicht decken. Das Sozialamt übernimmt dann den nicht gedeckten Teil — nach Prüfung von Einkommen und Vermögen.' } },
-    ],
+    mainEntity: FRAGEN.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
   },
 ]
 
@@ -82,7 +99,7 @@ export default function SozialhilfeBeiPflegebedarf() {
           ]}
           augenbraue="Ratgeber Finanzierung"
           titel="Sozialhilfe bei Pflegebedarf: Hilfe zur Pflege beantragen und ob Kinder zahlen müssen"
-          einleitung="Wenn Rente, Ersparnisse und Pflegekasse-Leistungen die Pflegekosten nicht decken, greift die Hilfe zur Pflege nach §61 SGB XII. Das Sozialamt übernimmt den nicht gedeckten Teil. Und seit 2020 gilt: Kinder müssen erst dann für elterliche Pflegekosten aufkommen wenn ihr jährliches Gesamteinkommen 100.000 Euro übersteigt."
+          einleitung="Wenn Rente, Ersparnisse und Pflegekasse-Leistungen die Pflegekosten nicht decken, greift die Hilfe zur Pflege nach §61 SGB XII. Ob und wie viel das Sozialamt zahlt, entscheidet es nach Prüfung von Einkommen und Vermögen im Einzelfall. Und seit 2020 gilt: Von Kindern holt sich das Sozialamt erst dann Geld zurück, wenn ihr jährliches Gesamteinkommen 100.000 Euro übersteigt."
           aktualisiert={AKTUALISIERT.sichtbar}
           lesezeit="6 Min."
         />
@@ -90,50 +107,50 @@ export default function SozialhilfeBeiPflegebedarf() {
         <RatgeberRumpf abschnitte={SECTIONS}>
           <Vorspann>
             <Kasten titel="Wichtige Änderung seit 2020: Angehörigen-Entlastungsgesetz" ton="gruen">
-              <Text>Seit dem Angehörigen-Entlastungsgesetz (Januar 2020) müssen Kinder erst dann Elternunterhalt für Pflegekosten zahlen wenn ihr jährliches Gesamteinkommen über 100.000 € liegt. Darunter bleibt das Sozialamt beim Elternteil und fragt nicht bei den Kindern an.</Text>
+              <Text>Seit dem Angehörigen-Entlastungsgesetz (Januar 2020) holt sich das Sozialamt Elternunterhalt für Pflegekosten von Kindern erst zurück, wenn ihr jährliches Gesamteinkommen über 100.000 € liegt. Das Amt geht davon aus, dass es darunter liegt; Auskunft von den Kindern verlangt es erst bei konkreten Anhaltspunkten für mehr.</Text>
             </Kasten>
           </Vorspann>
 
           <Abschnitt id="was-ist" titel="Was ist Hilfe zur Pflege (§61 SGB XII)?">
             <Text>
-              Hilfe zur Pflege ist eine nachrangige Sozialhilfeleistung — das heißt: Sie greift erst wenn alle anderen Mittel ausgeschöpft sind. Die Reihenfolge:
+              Hilfe zur Pflege ist eine nachrangige Sozialhilfeleistung. Sie greift, wenn die Leistungen der Pflegekasse und das anrechenbare Einkommen und Vermögen nicht reichen. Die Reihenfolge:
             </Text>
             <Schritte
               schritte={[
-                { title: 'Rente und eigenes Einkommen des Pflegebedürftigen' },
-                { title: 'Pflegekasse-Leistungen (Pflegegeld, Sachleistungen)' },
+                { title: 'Leistungen der Pflegekasse (Pflegegeld, Sachleistungen)' },
+                { title: 'Rente und eigenes Einkommen (zu Hause ein angemessener Teil über der Einkommensgrenze, bei längerem Heimaufenthalt auch darunter)' },
                 { title: 'Vermögen des Pflegebedürftigen (mit Freibetrag)' },
-                { title: 'Unterhaltsansprüche gegen Kinder (nur über 100.000 €/Jahr)' },
-                { title: 'Dann erst: Hilfe zur Pflege durch das Sozialamt' },
+                { title: 'Dann: Hilfe zur Pflege durch das Sozialamt' },
+                { title: 'Danach erst: Rückgriff auf Kinder mit über 100.000 € Jahreseinkommen (§ 94 SGB XII)' },
               ]}
             />
             <Text>
-              Das Sozialamt übernimmt dann die Differenz zwischen den verfügbaren Mitteln und den tatsächlichen Pflegekosten — in der Regel für Heimkosten oder anerkannte ambulante Pflegeleistungen.
+              Eine Betreuung zu Hause kann das Sozialamt ebenso mitfinanzieren wie einen Heimplatz. Ob und in welcher Höhe, entscheidet es im Einzelfall. Hilfe zu Hause hat Vorrang vor dem Heim; auf ein Heim darf das Amt nur verweisen, wenn der Umzug zumutbar ist und die Pflege zu Hause unverhältnismäßig mehr kostet (§ 13 SGB XII).
             </Text>
           </Abschnitt>
 
           <Abschnitt id="voraussetzungen" titel="Voraussetzungen & Vermögen">
             <Punkte
               punkte={[
-                { title: 'Einkommen', desc: 'Das gesamte Einkommen des Pflegebedürftigen wird angerechnet (Rente, Zinsen, Mieteinnahmen). Ein kleiner Barbetrag (ca. 130 €/Monat) verbleibt für persönliche Bedürfnisse.' },
-                { title: 'Vermögen', desc: 'Vermögen über dem Schonbetrag wird eingesetzt. Schonvermögen: ca. 10.000 € für den Pflegebedürftigen. Das Elternhaus ist Schonvermögen wenn der Ehepartner noch darin wohnt oder es selbst bewohnt wird.' },
-                { title: 'Selbst bewohntes Haus', desc: 'Solange der Pflegebedürftige oder nahe Angehörige das Haus bewohnen, ist es Schonvermögen und wird nicht verwertet. Erst bei vollstationärer Pflege kann das Sozialamt nach dem Tod Ansprüche geltend machen.' },
-                { title: 'Pflegegrad', desc: 'Ab Pflegegrad 1 besteht grundsätzlich Anspruch auf Hilfe zur Pflege wenn die eigenen Mittel nicht reichen.' },
+                { title: 'Einkommen', desc: 'Bei Pflege zu Hause rechnet das Sozialamt das Einkommen der pflegebedürftigen Person und ihres Ehepartners gegen eine Einkommensgrenze (§ 85 SGB XII). Vom Teil darüber muss ein angemessener Anteil in die Pflege fließen (§ 87). Lebt die Person voraussichtlich länger im Heim, verlangt das Amt in angemessenem Umfang auch Einkommen unter der Grenze (§ 88 Abs. 1). Ihr bleibt dann ein Barbetrag für persönliche Bedürfnisse (§ 27b SGB XII).' },
+                { title: 'Vermögen', desc: 'Vermögen über dem Schonbetrag wird eingesetzt. Schonvermögen: 10.000 € je Person, bei Ehepaaren 20.000 €.' },
+                { title: 'Selbst bewohntes Haus', desc: <>Das Gesetz schützt ein angemessenes Haus oder eine Eigentumswohnung, wenn die pflegebedürftige Person allein oder mit Angehörigen darin wohnt und nach ihrem Tod Angehörige darin wohnen sollen (§ 90 Abs. 2 Nr. 8 SGB XII). Ob das zutrifft, prüft das Amt im Einzelfall. <strong>Hinweis:</strong> Es besteht die Gefahr einer Rückzahlung aus dem Erbe, wenn das Sozialamt geholfen hat, mit folgenden Konsequenzen für die Familie: Die Erben ersetzen dem Amt aus dem Nachlass, auch aus dem geschützten Haus, was es in den letzten zehn Jahren gezahlt hat. Kleine Nachlässe bleiben frei, und für Angehörige, die mit der pflegebedürftigen Person zusammengelebt und sie gepflegt haben, gilt ein höherer Freibetrag (§ 102 SGB XII).</> },
+                { title: 'Pflegegrad', desc: 'Hilfe zur Pflege gibt es zu Hause wie im Heim ab Pflegegrad 2. Bei Pflegegrad 1 zahlt das Amt nur einzelne Leistungen wie Pflegehilfsmittel und den Entlastungsbetrag (§ 63 SGB XII).' },
               ]}
             />
           </Abschnitt>
 
           <Abschnitt id="unterhalt" titel="Müssen Kinder für die Pflege der Eltern zahlen?">
             <Text>
-              Grundsätzlich sind Kinder ihren Eltern gegenüber unterhaltspflichtig. Das Angehörigen-Entlastungsgesetz (seit Januar 2020) hat dies jedoch erheblich eingeschränkt:
+              Grundsätzlich sind Kinder ihren Eltern gegenüber unterhaltspflichtig. Das Angehörigen-Entlastungsgesetz (seit Januar 2020) schränkt ein, wann sich das Sozialamt dieses Geld von ihnen zurückholt:
             </Text>
             <Tabelle
               titel=""
               kopf={['Situation', 'Pflicht der Kinder']}
               zeilen={[
-                ['Jährliches Gesamteinkommen des Kindes bis 100.000 €', 'Kein Elternunterhalt — Sozialamt fragt nicht an'],
-                ['Jährliches Gesamteinkommen des Kindes über 100.000 €', 'Elternunterhalt möglich — nur aus dem Einkommen, das über einem Selbstbehalt liegt'],
-                ['Vermögen des Kindes', 'Wird grundsätzlich nicht angetastet (nur Einkommen wird geprüft)'],
+                ['Jährliches Gesamteinkommen des Kindes bis 100.000 €', 'Kein Rückgriff des Sozialamts; es fragt in der Regel nicht bei den Kindern an'],
+                ['Jährliches Gesamteinkommen des Kindes über 100.000 €', 'Rückgriff möglich; wie viel, richtet sich nach dem Unterhaltsrecht'],
+                ['Vermögen des Kindes', 'Unter der Grenze ohne Bedeutung; darüber entscheidet das Unterhaltsrecht'],
                 ['Geschwister', 'Jedes Kind wird separat beurteilt — keine Solidarhaftung'],
               ]}
               betont={1}
@@ -143,24 +160,17 @@ export default function SozialhilfeBeiPflegebedarf() {
           <Abschnitt id="antrag" titel="Antrag stellen — so geht es">
             <Schritte
               schritte={[
-                { title: 'Zuständiges Sozialamt ermitteln', desc: 'Das Sozialamt am Wohnort des Pflegebedürftigen ist zuständig.' },
-                { title: 'Antrag auf Hilfe zur Pflege stellen', desc: 'Formloser Antrag oder Antrag auf dem Formular des Sozialamts. Datum notieren — Leistungen gelten ab Antragsdatum.' },
+                { title: 'Zuständiges Sozialamt ermitteln', desc: 'Zuständig ist das Sozialamt der Stadt oder des Landkreises, in Bayern der Bezirk. Geht Ihr Antrag an ein anderes Sozialamt oder an Ihre Gemeinde, leitet diese Stelle ihn weiter. Dann zählt der Tag, an dem er bei dieser ersten Stelle ankam.' },
+                { title: 'Antrag auf Hilfe zur Pflege stellen', desc: 'Ein formloser Brief reicht. Leistungen gibt es ab dem Tag, an dem das Amt von Ihrem Bedarf erfährt, nicht rückwirkend (§ 18 SGB XII). Schreiben Sie deshalb, bevor die Pflegekosten entstehen, und notieren Sie das Datum.' },
                 { title: 'Einkommens- und Vermögensnachweise vorlegen', desc: 'Renten-, Konten- und Vermögensnachweise. Das Sozialamt prüft die Bedürftigkeit.' },
                 { title: 'Pflegekasse-Bescheid vorlegen', desc: 'Pflegegrad und Leistungsbescheid miteinreichen.' },
-                { title: 'Sozialamt übernimmt Differenz', desc: 'Das Sozialamt zahlt den Differenzbetrag direkt an den Leistungsanbieter.' },
+                { title: 'Bescheid abwarten', desc: 'Das Sozialamt entscheidet im Einzelfall, ob und wie viel es zahlt. Gegen den Bescheid können Sie Widerspruch einlegen; die Frist steht im Bescheid.' },
               ]}
             />
           </Abschnitt>
 
           <Abschnitt id="faq" titel="Häufige Fragen">
-            <Fragen
-              fragen={[
-                { q: 'Was ist Hilfe zur Pflege?', a: 'Die Sozialhilfeleistung nach §61 SGB XII — greift wenn Rente, Vermögen und Pflegekasse nicht reichen. Das Sozialamt übernimmt den Differenzbetrag zwischen verfügbaren Mitteln und Pflegekosten.' },
-                { q: 'Müssen Kinder für die Pflege der Eltern zahlen?', a: 'Nur wenn das jährliche Gesamteinkommen über 100.000 € liegt (seit Angehörigen-Entlastungsgesetz 2020). Darunter zahlen Kinder nichts — das Sozialamt trägt die Kosten.' },
-                { q: 'Muss man das Haus verkaufen für die Pflege?', a: 'Nicht solange es selbst bewohnt wird oder nahe Angehörige darin wohnen — es ist Schonvermögen. Erst nach Tod des Pflegebedürftigen kann das Sozialamt beim Pflegeheim-Finanzierung Regressforderungen stellen.' },
-                { q: 'Gilt Hilfe zur Pflege auch für 24h-Pflege zuhause?', a: 'In der Regel nicht — Hilfe zur Pflege wird meist für stationäre Pflegeheimkosten gewährt. Für häusliche 24h-Pflege empfiehlt sich zuerst alle Kassenzuschüsse und Steuervorteile auszuschöpfen.' },
-              ]}
-            />
+            <Fragen fragen={FRAGEN} />
           </Abschnitt>
 
 
