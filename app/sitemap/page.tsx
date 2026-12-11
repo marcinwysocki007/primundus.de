@@ -13,7 +13,7 @@ const sections = [
     title: 'Hauptseiten',
     links: [
       { label: 'Startseite', href: '/' },
-      { label: 'Was ist 24-Stunden-Pflege?', href: '/was-ist-24-stunden-pflege' },
+      { label: 'Was ist 24-Stunden-Pflege?', href: '/24-stunden-pflege' },
       { label: 'Kosten & Finanzierung', href: '/kosten' },
       { label: 'Leistungen', href: '/leistungen' },
       { label: 'Ablauf & Schritte', href: '/ablauf' },

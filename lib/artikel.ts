@@ -111,7 +111,6 @@ export const ARTIKEL: Artikel[] = [
   { slug: 'verhinderungspflege', titel: "Verhinderungspflege", rubrik: 'finanzierung' },
   { slug: 'vorsorgevollmacht-erstellen', titel: "Vorsorgevollmacht erstellen", rubrik: 'alltag' },
   { slug: 'vorteile-24h-pflege', titel: "Vorteile der 24h-Pflege", rubrik: 'ratgeber' },
-  { slug: 'was-ist-24-stunden-pflege', titel: "Was ist 24-Stunden-Pflege?", rubrik: 'ratgeber' },
   { slug: 'wenn-eltern-pflege-verweigern', titel: "Wenn Eltern Pflege verweigern", rubrik: 'alltag' },
   { slug: 'werkvertrag-pflegekraft-muster', titel: "Werkvertrag Pflegekraft", rubrik: 'rechtliches' },
   { slug: 'widerspruch-pflegekasse-einlegen', titel: "Widerspruch einlegen", rubrik: 'pflegegrade' },

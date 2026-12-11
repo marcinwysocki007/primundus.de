@@ -211,7 +211,6 @@ const THEMEN = [
   {
     title: 'Grundlagen',
     links: [
-      { href: '/was-ist-24-stunden-pflege', text: 'Was ist 24h-Pflege?' },
       { href: '/wann-brauche-ich-24h-pflege', text: 'Wann brauche ich 24h-Pflege?' },
       { href: '/vorteile-24h-pflege', text: 'Vorteile der 24h-Pflege' },
       { href: '/nachteile-24h-pflege', text: 'Nachteile ehrlich betrachtet' },

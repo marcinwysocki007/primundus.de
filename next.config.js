@@ -52,6 +52,10 @@ const nextConfig = {
       // Tote Kreis-/Bezirksseiten auf die Stadtseite (24.09.2026, Martin „go"): null Impressionen in 180 Tagen,
       // während die Kreis-Anfrage auf der Stadtseite landet (Memory landkreise-auf-stadtseiten; Charlottenburg
       // 96 Impressionen auf /24h-pflege-berlin). Seiten gelöscht, STAEDTE bereinigt, Nachbarorte-Links folgen.
+      // 11.12.2026: /was-ist-24-stunden-pflege in die Neufassung von /24-stunden-pflege zusammengelegt (Martin: „Ja,
+      // lass uns loslegen“). Die alte Seite hatte 0 Klicks, stand für „24 stunden pflege“ auf Platz ca. 90 neben der
+      // Hauptseite (ca. 23) und zog den Durchschnitt; die Neufassung beantwortet „Was ist 24-Stunden-Pflege?“ oben.
+      { source: '/was-ist-24-stunden-pflege', destination: '/24-stunden-pflege', permanent: true },
       { source: '/24h-pflege-alzey-worms', destination: '/24h-pflege-worms', permanent: true },
       { source: '/24h-pflege-charlottenburg', destination: '/24h-pflege-berlin', permanent: true },
       { source: '/24h-pflege-hochtaunuskreis', destination: '/24h-pflege-bad-homburg', permanent: true },

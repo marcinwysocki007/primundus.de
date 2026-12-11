@@ -31,7 +31,6 @@ const hubs = [
 ]
 
 const artikel = [
-  'was-ist-24-stunden-pflege',
   '24h-pflege-vs-pflegeheim',
   '24h-pflege-vs-ambulante-pflege',
   'wann-brauche-ich-24h-pflege',

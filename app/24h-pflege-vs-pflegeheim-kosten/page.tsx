@@ -219,7 +219,7 @@ export default function VsKosten() {
           >
             <MehrDazu
               label="Was zuhause möglich ist:"
-              links={[{ href: "/was-ist-24-stunden-pflege", text: "Was ist 24-Stunden-Pflege? — alle Fakten" }, { href: "/kosten", text: "Kosten der 24h-Pflege im Detail" }]}
+              links={[{ href: "/24-stunden-pflege", text: "Was ist 24-Stunden-Pflege? — alle Fakten" }, { href: "/kosten", text: "Kosten der 24h-Pflege im Detail" }]}
             />
           </DunklerAbschnitt>
 
