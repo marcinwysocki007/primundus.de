@@ -33,7 +33,7 @@ import { PERSON_MARTA_ID } from '@/lib/schema'
 // Ein Datum auf der Seite: AKTUALISIERT (Autorzeile und Abrufdatum der Quellen). Die Grafiken laufen hier ohne
 // „Stand September 2026“ (stand={false}); das Datenjahr der vdek-Zahl (1. Juli 2026) beschreibt die Quelle.
 
-const AKTUALISIERT = aktualisiertAm('kosten', '28. November 2026')
+const AKTUALISIERT = aktualisiertAm('kosten', '11. Dezember 2026')
 const RECHNER = 'https://kostenrechner.primundus.de/?start=1&src=apex-kosten'
 const MUSTERVERTRAG = 'https://kundenportal.primundus.de/primundus-mustervertrag.pdf'
 const CHECKLISTE_PDF = '/downloads/kosten-checkliste-24-stunden-pflege.pdf'

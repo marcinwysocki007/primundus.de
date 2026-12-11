@@ -10,7 +10,7 @@ import { aktualisiertAm } from '@/lib/lastmod'
 // Tabelle nach Pflegegrad), dazu die Grafik „Wer zahlt was" der Hauptseite und ein Absatz, wie sich die Zuschüsse zum Eigenanteil
 // verrechnen. Beträge 2026 = 2025 (GKV-Spitzenverband), Entlastungsbetrag nur für anerkannte Alltagshilfen.
 
-const AKTUALISIERT = aktualisiertAm('finanzierung', '27. Oktober 2026')
+const AKTUALISIERT = aktualisiertAm('finanzierung', '11. Dezember 2026')
 const RECHNER = 'https://kostenrechner.primundus.de/?start=1&src=apex-finanzierung'
 const LINK = 'font-semibold text-pm-ink underline decoration-pm-taupe/40 underline-offset-4 hover:decoration-pm-taupe-ink transition-colors'
 
@@ -153,6 +153,15 @@ export default function FinanzierungPage() {
                 { title: l('/pflege-steuerlich-absetzen', 'Pflege steuerlich absetzen'), desc: 'Bis zu 4.000 € Ersparnis im Jahr: was absetzbar ist und wie Sie es angeben.' },
                 { title: l('/eigenanteil-24h-pflege-senken', 'Eigenanteil der 24h-Pflege senken'), desc: 'Alle Möglichkeiten 2026, den monatlichen Eigenanteil zu verringern.' },
                 { title: l('/sozialhilfe-bei-pflegebedarf', 'Sozialhilfe bei Pflegebedarf'), desc: 'Wenn das Einkommen nicht reicht: Hilfe zur Pflege im Überblick.' },
+                {
+                  // Gegenlink Deutsche Familienversicherung (Linkaufbau Nr. 123, Martin 11.12.2026: „einfach machen“)
+                  title: (
+                    <a href="https://www.deutsche-familienversicherung.de/ratgeber/pflege/elternunterhalt/" target="_blank" rel="noopener" className={LINK}>
+                      Elternunterhalt: wann Kinder zahlen müssen
+                    </a>
+                  ),
+                  desc: 'Seit 2020 werden Kinder in der Regel erst bei mehr als 100.000 € Jahreseinkommen zum Elternunterhalt herangezogen. Externer Ratgeber der Deutschen Familienversicherung zu Grenze, Berechnung und Freibeträgen.',
+                },
                 { title: l('/foerderungen-nach-bundesland', 'Förderungen nach Bundesland'), desc: 'Landespflegegeld und Programme der Länder, etwa 500 € im Jahr in Bayern ab Pflegegrad 2.' },
                 { title: l('/pflegehilfsmittel-beantragen', 'Pflegehilfsmittel beantragen'), desc: '42 € im Monat für Verbrauchsmittel: was dazugehört und wie Sie es beantragen.' },
                 { title: l('/wohnraumanpassung-foerderung', 'Wohnraumanpassung: Förderung beantragen'), desc: 'Bis zu 4.180 € je Maßnahme, welche Umbauten gefördert werden.' },
