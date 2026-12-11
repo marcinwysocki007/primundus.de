@@ -38,7 +38,12 @@ const AUSGESCHLOSSEN = new Set(['24h-pflege-anbieter-vergleich'])
 // "Startseite > 24-Stunden-Pflege" umgehaengt; damit fiel es aus dem Register und die
 // Rubrik /organisation verlor den Link auf eine Geldseite. Die Brotkrume bleibt wie
 // entworfen, die Liste bleibt vollstaendig (Regel: interne Linklisten nie kuerzen).
-const RUBRIK_ERSATZ = new Map([['pflegekraft-aus-polen', 'organisation']])
+// 11.12.2026: /24-stunden-pflege-kostenuebernahme haengt seit der Neufassung sichtbar und im Schema unter
+// "Startseite > Kosten" und fiel damit aus der Rubrik /finanzierung. Gleicher Fall wie oben.
+const RUBRIK_ERSATZ = new Map([
+  ['pflegekraft-aus-polen', 'organisation'],
+  ['24-stunden-pflege-kostenuebernahme', 'finanzierung'],
+])
 
 // Vorher-Stand, um stille Verluste zu melden: Seit dem Umbau auf gemeinsame Vorlagen
 // (20.09.) koennen Seiten aus dem Register fallen, ohne dass es jemandem auffaellt.

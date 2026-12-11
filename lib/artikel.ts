@@ -7,7 +7,7 @@ export interface Artikel {
 }
 
 export const ARTIKEL: Artikel[] = [
-  { slug: '24-stunden-pflege-kostenuebernahme', titel: "Kostenübernahme 24-Stunden-Pflege", rubrik: 'finanzierung' },
+  { slug: '24-stunden-pflege-kostenuebernahme', titel: "Kostenübernahme", rubrik: 'finanzierung' },
   { slug: '24-stunden-pflege-krankenhausaufenthalt', titel: "Krankenhaus, Ausfall, Wechsel", rubrik: 'organisation' },
   { slug: '24-stunden-pflege-wirkliche-kosten', titel: "Die ehrliche Gesamtrechnung", rubrik: 'finanzierung' },
   { slug: '24h-pflege-checkliste', titel: "24h-Pflege Checkliste", rubrik: 'ratgeber' },
